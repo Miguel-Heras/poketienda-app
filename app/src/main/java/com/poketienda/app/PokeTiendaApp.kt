@@ -4,9 +4,11 @@ import android.app.Application
 import android.content.Context
 import com.poketienda.app.data.red.AuthApi
 import com.poketienda.app.data.red.AuthInterceptor
+import com.poketienda.app.data.red.CategoriaApi
 import com.poketienda.app.data.red.SaludApi
 import com.poketienda.app.data.red.crearRetrofit
 import com.poketienda.app.data.repositorio.AuthRepositorio
+import com.poketienda.app.data.repositorio.CategoriaRepositorio
 import com.poketienda.app.data.sesion.SesionStore
 import com.poketienda.app.data.sesion.almacenSesion
 import kotlinx.coroutines.CoroutineScope
@@ -33,4 +35,6 @@ class ContenedorApp(contexto: Context) {
         authApi = retrofit.create(AuthApi::class.java),
         sesion = sesion,
     )
+
+    val categorias = CategoriaRepositorio(retrofit.create(CategoriaApi::class.java))
 }

@@ -53,10 +53,10 @@ Bloquea a todas las pantallas.
 |---|---|---|---|---|---|---|
 | T-12 | Login con indicador del servidor | H1, H10 | RF-6 a RF-11 | T-07, T-11 | CP-RF06-01 a CP-RF11-01 pasan. El 23/12 pasaron CP-RF06-01, CP-RF08-01, CP-RF09-01 y CP-RF10-01 en un celular. PR #4. Faltan CP-RF11-01 y CP-RF07-01, que necesita la lista de productos (T-18). | 🔄 |
 | T-13 | Registro con entrada automática | H2 | RF-12 a RF-15 | T-12 | CP-RF12-01 a CP-RF15-01 pasan. Pasaron el 23/12 en un celular. PR #4. | ✅ |
-| T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. Pasaron el 23/12 en un celular. Falta el PR. | 🔄 |
-| T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. El 23/12 pasó CP-RF18-01 en un celular. Falta CP-RF05-01, que necesita guardar un producto (T-21). | 🔄 |
-| T-16 | Categorías: lista y alta | H8 | RF-37, RF-38, RF-41 | T-12 | CP-RF37-01 a CP-RF38-02 y CP-RF41-01 pasan. | ⬜ |
-| T-17 | Categorías: editar y eliminar según el rol | H8 | RF-39, RF-40, RF-42, RF-43 | T-16 | CP-RF39-01 a CP-RF40-02, CP-RF42-01 y CP-RF43-01 pasan. | ⬜ |
+| T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. Pasaron el 23/12 en un celular. PR #5. | ✅ |
+| T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. El 23/12 pasó CP-RF18-01 en un celular. PR #5. Falta CP-RF05-01, que necesita guardar un producto (T-21). | 🔄 |
+| T-16 | Categorías: lista y alta | H8 | RF-37, RF-38, RF-41 | T-12 | CP-RF37-01 a CP-RF38-02 y CP-RF41-01 pasan. Pasaron el 23/12 en un celular. Falta el PR. | 🔄 |
+| T-17 | Categorías: editar y eliminar según el rol | H8 | RF-39, RF-40, RF-42, RF-43 | T-16 | CP-RF39-01 a CP-RF40-02, CP-RF42-01 y CP-RF43-01 pasan. El 23/12 pasaron CP-RF39-01 y CP-RF40-01 en un celular. CP-RF40-02 necesita un producto (T-21); CP-RF42-01 y CP-RF43-01, el detalle (T-20). | 🔄 |
 | T-18 | Catálogo: lista, recarga y estado vacío | H4 | RF-19, RF-21 a RF-23 | T-12 | CP-RF19-01 y CP-RF21-01 a CP-RF23-01 pasan. | ⬜ |
 | T-19 | Catálogo: búsqueda y chips | H4 | RF-20 | T-18, T-16 | `FiltrosTest` y CP-RF20-01 pasan. | ⬜ |
 | T-20 | Detalle con datos de PokéAPI | H5 | RF-24, RF-25, RF-27 | T-18 | CP-RF24-01, CP-RF25-01 y CP-RF27-01 pasan. | ⬜ |
@@ -76,12 +76,13 @@ Bloquea a todas las pantallas.
 
 ## Fase 4 · Opcional (puntos extra)
 
-Solo si T-26 está terminada.
+Solo si T-26 está terminada. **Excepción:** T-31 va después de T-23.
 
 | ID | Tarea | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|
 | T-29 | Interruptor de tema en Perfil | RF-53 | T-14 | CP-RF53-01 pasa. | ⬜ |
 | T-30 | Widget con Jetpack Glance | RF-54 | T-18 | CP-RF54-01 pasa. | ⬜ |
+| T-31 | Ícono de cada categoría según su nombre | RF-55 | T-17, T-23 | CP-RF55-01 pasa. | ⬜ |
 
 ---
 
@@ -118,4 +119,4 @@ Si Railway se atrasa, se avanza con el backend local: pon la IP de tu computador
 | RF-46 a RF-49 | T-07, T-10, T-24 |
 | RF-50 | T-11 |
 | RF-51, RF-52 | T-09, T-10, T-25 |
-| RF-53, RF-54 | T-29, T-30 |
+| RF-53, RF-54, RF-55 | T-29, T-30, T-31 |

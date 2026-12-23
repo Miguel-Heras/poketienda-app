@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -27,6 +28,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.poketienda.app.ContenedorApp
 import com.poketienda.app.data.sesion.EstadoSesion
+import com.poketienda.app.ui.categorias.CategoriasPantalla
+import com.poketienda.app.ui.categorias.CategoriasViewModel
 import com.poketienda.app.ui.componentes.Cargando
 import com.poketienda.app.ui.login.LoginPantalla
 import com.poketienda.app.ui.login.LoginViewModel
@@ -42,13 +45,18 @@ fun NavegacionApp(sesion: EstadoSesion, contenedor: ContenedorApp) {
     val avisos = remember { SnackbarHostState() }
     // Vive más que cada grupo: un aviso del Registro se sigue viendo al abrir Productos
     val alcance = rememberCoroutineScope()
-    val avisar: (String) -> Unit = { mensaje -> alcance.launch { avisos.showSnackbar(mensaje) } }
+    val avisar: (String) -> Unit = { mensaje ->
+        avisos.currentSnackbarData?.dismiss() // el aviso nuevo no espera a que termine el anterior
+        // Un mensaje largo, como el de RF-43, no se alcanza a leer en 4 segundos
+        val duracion = if (mensaje.length > 50) SnackbarDuration.Long else SnackbarDuration.Short
+        alcance.launch { avisos.showSnackbar(mensaje, duration = duracion) }
+    }
     // Sin este fondo, al cambiar de pantalla se vería el de la ventana, que siempre es claro
     Surface(Modifier.fillMaxSize()) {
         when (sesion) {
             EstadoSesion.Cargando -> Cargando()
             is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, sesion.vencida, avisos, avisar) }
-            is EstadoSesion.Activa -> Grupo { PantallasPrivadas(contenedor, avisos) }
+            is EstadoSesion.Activa -> Grupo { PantallasPrivadas(contenedor, sesion.usuario.esAdmin, avisos, avisar) }
         }
     }
 }
@@ -102,7 +110,12 @@ private fun PantallasPublicas(
 }
 
 @Composable
-private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostState) {
+private fun PantallasPrivadas(
+    contenedor: ContenedorApp,
+    esAdmin: Boolean,
+    avisos: SnackbarHostState,
+    alAvisar: (String) -> Unit,
+) {
     val navegador = rememberNavController()
     NavHost(
         navController = navegador,
@@ -136,7 +149,13 @@ private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostSta
             )
         }
         composable(Rutas.CATEGORIAS) {
-            CategoriasTemporal(avisos, barraInferior = { BarraInferior(Pestana.CATEGORIAS, navegador::irA) })
+            CategoriasPantalla(
+                viewModel = viewModel { CategoriasViewModel(contenedor.categorias) },
+                esAdmin = esAdmin,
+                avisos = avisos,
+                alAvisar = alAvisar,
+                barraInferior = { BarraInferior(Pestana.CATEGORIAS, navegador::irA) },
+            )
         }
         composable(Rutas.PERFIL) {
             PerfilPantalla(

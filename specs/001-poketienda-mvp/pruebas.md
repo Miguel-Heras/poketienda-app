@@ -101,14 +101,14 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF37-01 | Correcto | Abrir Categorías con datos y sin datos. | Tarjetas con nombre, descripción y pasillo, por orden alfabético. Sin datos, mensaje y botón para crear. | ⬜ |
-| CP-RF38-01 | Correcto | Crear "Peluches" con el botón flotante. | La hoja se cierra, aparece en la lista y muestra "Categoría creada correctamente". | ⬜ |
-| CP-RF38-02 | Error | Guardar la hoja con un campo vacío. | "Este campo es obligatorio". No se envía nada. | ⬜ |
-| CP-RF39-01 | Correcto | Como `ADMIN`, cambiar solo el pasillo de una categoría. | Se actualiza y muestra "Categoría actualizada correctamente". | ⬜ |
-| CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ⬜ |
+| CP-RF37-01 | Correcto | Abrir Categorías con datos y sin datos. | Tarjetas con nombre, descripción y pasillo, por orden alfabético. Sin datos, mensaje y botón para crear. | ✅ 23/12 |
+| CP-RF38-01 | Correcto | Crear "Peluches" con el botón flotante. | La hoja se cierra, aparece en la lista y muestra "Categoría creada correctamente". | ✅ 23/12 |
+| CP-RF38-02 | Error | Guardar la hoja con un campo vacío. | "Este campo es obligatorio". No se envía nada. | ✅ 23/12 |
+| CP-RF39-01 | Correcto | Como `ADMIN`, cambiar solo el pasillo de una categoría. | Se actualiza y muestra "Categoría actualizada correctamente". | ✅ 23/12 |
+| CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ✅ 23/12 |
 | CP-RF40-02 | Error | Como `ADMIN`, eliminar una categoría con productos. | "No se puede eliminar la categoría porque tiene productos asociados". Sigue en la lista. | ⬜ |
-| CP-RF41-01 | Error | Crear "peluches" cuando ya existe "Peluches". | Mensaje del backend dentro de la hoja. Los datos siguen escritos. | ⬜ |
-| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ |
+| CP-RF41-01 | Error | Crear "peluches" cuando ya existe "Peluches". | Mensaje del backend dentro de la hoja. Los datos siguen escritos. | ✅ 23/12 |
+| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías. Falta el detalle del producto (T-20). |
 | CP-RF43-01 | Error | Entrar como `ADMIN`, cambiar esa cuenta a `VENDEDOR` en la base y eliminar un producto. | Mensaje de permiso y "Si cambiaron tu rol, vuelve a iniciar sesión". La sesión sigue abierta. | ⬜ |
 
 ## 8. Perfil y comportamiento general (RF-44 a RF-52)
@@ -125,12 +125,13 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF51-01 | Correcto | Sin internet y sin caché, ver una tarjeta; revisar `res/drawable`. | Aparece el vector de reemplazo. Todos los recursos de interfaz son `.xml`. | ⬜ |
 | CP-RF52-01 | Límite | Poner la letra del sistema al máximo y activar TalkBack. | No se corta ningún botón y TalkBack lee cada ícono que se puede tocar. | ⬜ |
 
-## 9. Opcionales (RF-53 y RF-54)
+## 9. Opcionales (RF-53 a RF-55)
 
 | Caso | Pasos | Resultado esperado | Estado |
 |---|---|---|---|
 | CP-RF53-01 | Elegir tema oscuro, cerrar sesión y reabrir la app. | El tema oscuro se conserva. Con "Del sistema" sigue al celular. | ⬜ |
 | CP-RF54-01 | Agregar el widget, crear un producto y tocar el acceso para agregar. | El conteo se actualiza y se abre el formulario, o el Login si no hay sesión. | ⬜ |
+| CP-RF55-01 | Ver en Categorías "Peluches", "CARTAS", "Ropa" y "Varios". | Las tres primeras tienen su propio ícono, sin importar mayúsculas ni acentos. "Varios" tiene el general. | ⬜ |
 
 ## Defectos
 
@@ -162,4 +163,4 @@ Llénala en T-26. Un RF pasa solo si pasan todos sus casos.
 | RF-44, RF-45 | CP-RF44-01, CP-RF45-01 | ⬜ |
 | RF-46 a RF-49 | CP-RF46-01, CP-RF47-01, CP-RF48-01, CP-RF49-01 | ⬜ |
 | RF-50 a RF-52 | CP-RF50-01, CP-RF51-01, CP-RF52-01 | ⬜ |
-| RF-53, RF-54 (opcionales) | CP-RF53-01, CP-RF54-01 | ⬜ |
+| RF-53 a RF-55 (opcionales) | CP-RF53-01, CP-RF54-01, CP-RF55-01 | ⬜ |
