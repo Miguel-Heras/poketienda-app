@@ -63,11 +63,11 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF19-01 | Correcto | Abrir Productos con 3 o más productos. | Tarjetas con imagen, nombre, precio (`$299.90`), stock y categoría. El más nuevo va primero. | ⬜ |
+| CP-RF19-01 | Correcto | Abrir Productos con 3 o más productos. | Tarjetas con imagen, nombre, precio (`$299.90`), stock y categoría. El más nuevo va primero. | ✅ 23/12 |
 | CP-RF20-01 | Correcto | Buscar `PIKA`, luego elegir otra categoría y después "Todas". | Filtra sin importar mayúsculas ni acentos y combina búsqueda con categoría. | ⬜ |
 | CP-RF21-01 | Correcto | Con un filtro activo, crear un producto desde Postman y deslizar hacia abajo. | La lista se actualiza y el filtro sigue activo. | ⬜ |
-| CP-RF21-02 | Error | Con la lista cargada, activar el modo avión y deslizar hacia abajo. | La lista sigue visible y un Snackbar dice "No se pudo conectar al servidor". | ⬜ |
-| CP-RF22-01 | Límite | Abrir Productos sin ningún producto en la base. | "Aún no hay productos" con botón que abre el formulario. | ⬜ |
+| CP-RF21-02 | Error | Con la lista cargada, activar el modo avión y deslizar hacia abajo. | La lista sigue visible y un Snackbar dice "No se pudo conectar al servidor". | ✅ 23/12 |
+| CP-RF22-01 | Límite | Abrir Productos sin ningún producto en la base. | "Aún no hay productos" con botón que abre el formulario. | ✅ 23/12 |
 | CP-RF22-02 | Límite | Buscar `zzzz`. | "Sin resultados" con botón para limpiar los filtros. | ⬜ |
 | CP-RF23-01 | Correcto | Tocar el botón flotante. | Abre el formulario vacío. | ⬜ |
 
@@ -106,7 +106,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF38-02 | Error | Guardar la hoja con un campo vacío. | "Este campo es obligatorio". No se envía nada. | ✅ 23/12 |
 | CP-RF39-01 | Correcto | Como `ADMIN`, cambiar solo el pasillo de una categoría. | Se actualiza y muestra "Categoría actualizada correctamente". | ✅ 23/12 |
 | CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ✅ 23/12 |
-| CP-RF40-02 | Error | Como `ADMIN`, eliminar una categoría con productos. | "No se puede eliminar la categoría porque tiene productos asociados". Sigue en la lista. | ⬜ |
+| CP-RF40-02 | Error | Como `ADMIN`, eliminar una categoría con productos. | "No se puede eliminar la categoría porque tiene productos asociados". Sigue en la lista. | ✅ 23/12 |
 | CP-RF41-01 | Error | Crear "peluches" cuando ya existe "Peluches". | Mensaje del backend dentro de la hoja. Los datos siguen escritos. | ✅ 23/12 |
 | CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías. Falta el detalle del producto (T-20). |
 | CP-RF43-01 | Error | Entrar como `ADMIN`, cambiar esa cuenta a `VENDEDOR` en la base y eliminar un producto. | Mensaje de permiso y "Si cambiaron tu rol, vuelve a iniciar sesión". La sesión sigue abierta. | ⬜ |
