@@ -125,12 +125,13 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF51-01 | Correcto | Sin internet y sin caché, ver una tarjeta; revisar `res/drawable`. | Aparece el vector de reemplazo. Todos los recursos de interfaz son `.xml`. | ⬜ |
 | CP-RF52-01 | Límite | Poner la letra del sistema al máximo y activar TalkBack. | No se corta ningún botón y TalkBack lee cada ícono que se puede tocar. | ⬜ |
 
-## 9. Opcionales (RF-53 y RF-54)
+## 9. Opcionales (RF-53 a RF-55)
 
 | Caso | Pasos | Resultado esperado | Estado |
 |---|---|---|---|
 | CP-RF53-01 | Elegir tema oscuro, cerrar sesión y reabrir la app. | El tema oscuro se conserva. Con "Del sistema" sigue al celular. | ⬜ |
 | CP-RF54-01 | Agregar el widget, crear un producto y tocar el acceso para agregar. | El conteo se actualiza y se abre el formulario, o el Login si no hay sesión. | ⬜ |
+| CP-RF55-01 | Ver en Categorías "Peluches", "CARTAS", "Ropa" y "Varios". | Las tres primeras tienen su propio ícono, sin importar mayúsculas ni acentos. "Varios" tiene el general. | ⬜ |
 
 ## Defectos
 
@@ -162,4 +163,4 @@ Llénala en T-26. Un RF pasa solo si pasan todos sus casos.
 | RF-44, RF-45 | CP-RF44-01, CP-RF45-01 | ⬜ |
 | RF-46 a RF-49 | CP-RF46-01, CP-RF47-01, CP-RF48-01, CP-RF49-01 | ⬜ |
 | RF-50 a RF-52 | CP-RF50-01, CP-RF51-01, CP-RF52-01 | ⬜ |
-| RF-53, RF-54 (opcionales) | CP-RF53-01, CP-RF54-01 | ⬜ |
+| RF-53 a RF-55 (opcionales) | CP-RF53-01, CP-RF54-01, CP-RF55-01 | ⬜ |

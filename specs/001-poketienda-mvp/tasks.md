@@ -76,12 +76,13 @@ Bloquea a todas las pantallas.
 
 ## Fase 4 · Opcional (puntos extra)
 
-Solo si T-26 está terminada.
+Solo si T-26 está terminada. **Excepción:** T-31 va después de T-23.
 
 | ID | Tarea | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|
 | T-29 | Interruptor de tema en Perfil | RF-53 | T-14 | CP-RF53-01 pasa. | ⬜ |
 | T-30 | Widget con Jetpack Glance | RF-54 | T-18 | CP-RF54-01 pasa. | ⬜ |
+| T-31 | Ícono de cada categoría según su nombre | RF-55 | T-17, T-23 | CP-RF55-01 pasa. | ⬜ |
 
 ---
 
@@ -118,4 +119,4 @@ Si Railway se atrasa, se avanza con el backend local: pon la IP de tu computador
 | RF-46 a RF-49 | T-07, T-10, T-24 |
 | RF-50 | T-11 |
 | RF-51, RF-52 | T-09, T-10, T-25 |
-| RF-53, RF-54 | T-29, T-30 |
+| RF-53, RF-54, RF-55 | T-29, T-30, T-31 |

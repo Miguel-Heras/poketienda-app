@@ -1,5 +1,7 @@
 # Spec 001 — PokéTienda: app Android de inventario
 
+**Versión 1.5** — 23 de diciembre de 2026. Cambio: se agrega un ícono por categoría como opcional (RF-55).
+
 **Versión 1.4** — 23 de diciembre de 2026. Cambio: el docente exige Java 17 y Retrofit 2 (*Requisitos no funcionales*).
 
 **Versión 1.3** — 23 de diciembre de 2026. Cambio: el indicador de carga es una Pokébola girando y no un `CircularProgressIndicator` (RF-46).
@@ -51,7 +53,7 @@ El primer `ADMIN` se asigna en la base de datos (ver el README del backend). La 
 - **H8:** Como usuario quiero gestionar las categorías para organizar los productos.
 - **H9:** Como usuario quiero ver mis datos y cerrar sesión para proteger mi cuenta.
 - **H10:** Como usuario quiero saber si hay conexión con el servidor para entender por qué algo falla.
-- **H11 (opcional):** Como usuario quiero elegir el tema y tener un widget para usar la app con más comodidad.
+- **H11 (opcional):** Como usuario quiero elegir el tema, tener un widget y reconocer cada categoría por su ícono para usar la app con más comodidad.
 
 ## Requisitos funcionales (criterios de aceptación en EARS)
 
@@ -143,6 +145,7 @@ Entre corchetes va la historia de la que sale cada requisito. EL SISTEMA es la a
 
 - **RF-53 [H11]:** EL SISTEMA ofrece en Perfil tres opciones de tema: del sistema (predeterminada), claro y oscuro. La elección se conserva al cerrar sesión.
 - **RF-54 [H11]:** EL SISTEMA ofrece un widget hecho con Jetpack Glance que muestra el último conteo de productos y un acceso para agregar uno.
+- **RF-55 [H11]:** EL SISTEMA muestra en cada tarjeta de Categorías un ícono vectorial según el nombre de la categoría (peluches, cartas, ropa…), sin distinguir mayúsculas ni acentos. SI el nombre no corresponde a ninguno de la tabla *Íconos por categoría* de `docs/recursos-graficos.md`, ENTONCES muestra uno general. Lo elige la app; el backend no cambia.
 
 ## Trazabilidad
 
@@ -158,7 +161,7 @@ Entre corchetes va la historia de la que sale cada requisito. EL SISTEMA es la a
 | H8 Categorías | RF-37 a RF-42 | Los 5 de `/api/categorias` | Categorías |
 | H9 Perfil | RF-44, RF-45 | Ninguno (datos de la sesión) | Perfil |
 | H10 Conexión | RF-1 a RF-3, RF-6, RF-7 | `GET /api/health` | Login |
-| H11 Opcional | RF-53, RF-54 | Ninguno | Perfil y widget |
+| H11 Opcional | RF-53 a RF-55 | Ninguno | Perfil, widget y Categorías |
 | Todas | RF-43, RF-46 a RF-52 | Todos | Todas |
 
 ## Endpoints (13)
