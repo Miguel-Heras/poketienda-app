@@ -53,9 +53,9 @@ Bloquea a todas las pantallas.
 |---|---|---|---|---|---|---|
 | T-12 | Login con indicador del servidor | H1, H10 | RF-6 a RF-11 | T-07, T-11 | CP-RF06-01 a CP-RF11-01 pasan. El 23/12 pasaron CP-RF06-01, CP-RF08-01, CP-RF09-01 y CP-RF10-01 en un celular. PR #4. Faltan CP-RF11-01 y CP-RF07-01, que necesita la lista de productos (T-18). | 🔄 |
 | T-13 | Registro con entrada automática | H2 | RF-12 a RF-15 | T-12 | CP-RF12-01 a CP-RF15-01 pasan. Pasaron el 23/12 en un celular. PR #4. | ✅ |
-| T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. Pasaron el 23/12 en un celular. Falta el PR. | 🔄 |
-| T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. El 23/12 pasó CP-RF18-01 en un celular. Falta CP-RF05-01, que necesita guardar un producto (T-21). | 🔄 |
-| T-16 | Categorías: lista y alta | H8 | RF-37, RF-38, RF-41 | T-12 | CP-RF37-01 a CP-RF38-02 y CP-RF41-01 pasan. | ⬜ |
+| T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. Pasaron el 23/12 en un celular. PR #5. | ✅ |
+| T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. El 23/12 pasó CP-RF18-01 en un celular. PR #5. Falta CP-RF05-01, que necesita guardar un producto (T-21). | 🔄 |
+| T-16 | Categorías: lista y alta | H8 | RF-37, RF-38, RF-41 | T-12 | CP-RF37-01 a CP-RF38-02 y CP-RF41-01 pasan. Pasaron el 23/12 en un celular. Falta el PR. | 🔄 |
 | T-17 | Categorías: editar y eliminar según el rol | H8 | RF-39, RF-40, RF-42, RF-43 | T-16 | CP-RF39-01 a CP-RF40-02, CP-RF42-01 y CP-RF43-01 pasan. | ⬜ |
 | T-18 | Catálogo: lista, recarga y estado vacío | H4 | RF-19, RF-21 a RF-23 | T-12 | CP-RF19-01 y CP-RF21-01 a CP-RF23-01 pasan. | ⬜ |
 | T-19 | Catálogo: búsqueda y chips | H4 | RF-20 | T-18, T-16 | `FiltrosTest` y CP-RF20-01 pasan. | ⬜ |
