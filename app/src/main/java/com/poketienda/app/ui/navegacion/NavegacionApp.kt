@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -29,6 +30,8 @@ import com.poketienda.app.data.sesion.EstadoSesion
 import com.poketienda.app.ui.componentes.Cargando
 import com.poketienda.app.ui.login.LoginPantalla
 import com.poketienda.app.ui.login.LoginViewModel
+import com.poketienda.app.ui.perfil.PerfilPantalla
+import com.poketienda.app.ui.perfil.PerfilViewModel
 import com.poketienda.app.ui.registro.RegistroPantalla
 import com.poketienda.app.ui.registro.RegistroViewModel
 import kotlinx.coroutines.launch
@@ -44,7 +47,7 @@ fun NavegacionApp(sesion: EstadoSesion, contenedor: ContenedorApp) {
     Surface(Modifier.fillMaxSize()) {
         when (sesion) {
             EstadoSesion.Cargando -> Cargando()
-            is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, avisos, avisar) }
+            is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, sesion.vencida, avisos, avisar) }
             is EstadoSesion.Activa -> Grupo { PantallasPrivadas(contenedor, avisos) }
         }
     }
@@ -62,10 +65,12 @@ private fun Grupo(contenido: @Composable () -> Unit) {
 @Composable
 private fun PantallasPublicas(
     contenedor: ContenedorApp,
+    sesionVencida: Boolean,
     avisos: SnackbarHostState,
     alConfirmar: (String) -> Unit,
 ) {
     val navegador = rememberNavController()
+    val crearLogin: CreationExtras.() -> LoginViewModel = { LoginViewModel(contenedor.auth, sesionVencida) }
     NavHost(
         navController = navegador,
         startDestination = Rutas.LOGIN,
@@ -74,14 +79,14 @@ private fun PantallasPublicas(
     ) {
         composable(Rutas.LOGIN) {
             LoginPantalla(
-                viewModel = viewModel { LoginViewModel(contenedor.auth) },
+                viewModel = viewModel(initializer = crearLogin),
                 avisos = avisos,
                 alRegistrarse = { navegador.abrir(Rutas.REGISTRO) },
             )
         }
         composable(Rutas.REGISTRO) { entrada ->
             val entradaLogin = remember(entrada) { navegador.getBackStackEntry(Rutas.LOGIN) }
-            val login = viewModel(entradaLogin) { LoginViewModel(contenedor.auth) } // el que ya usa el Login
+            val login = viewModel(entradaLogin, initializer = crearLogin) // el que ya usa el Login
             RegistroPantalla(
                 viewModel = viewModel { RegistroViewModel(contenedor.auth) },
                 avisos = avisos,
@@ -134,10 +139,10 @@ private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostSta
             CategoriasTemporal(avisos, barraInferior = { BarraInferior(Pestana.CATEGORIAS, navegador::irA) })
         }
         composable(Rutas.PERFIL) {
-            PerfilTemporal(
+            PerfilPantalla(
+                viewModel = viewModel { PerfilViewModel(contenedor.sesion) },
                 avisos = avisos,
                 barraInferior = { BarraInferior(Pestana.PERFIL, navegador::irA) },
-                alCerrarSesion = contenedor.sesion::cerrar,
             )
         }
     }
