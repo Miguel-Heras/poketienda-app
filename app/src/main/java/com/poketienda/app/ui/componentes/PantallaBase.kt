@@ -22,7 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.poketienda.app.R
 import com.poketienda.app.ui.tema.TemaPokeTienda
 import com.poketienda.app.ui.tema.esOscuro
@@ -89,13 +89,17 @@ fun PantallaBase(
     )
 }
 
-/** La hora y la batería se ven sobre la barra roja: en tema claro, Android las pondría oscuras. */
+/**
+ * La hora y la batería se ven sobre la barra roja: en tema claro, Android las pondría oscuras.
+ * Lo decide la pantalla que queda al frente, también si se cancela el gesto de Atrás.
+ */
 @Composable
 private fun IconosBarraDeEstado(blancos: Boolean) {
     val ventana = LocalActivity.current?.window ?: return // en la vista previa no hay actividad
     val vista = LocalView.current
-    LaunchedEffect(blancos) {
+    LifecycleResumeEffect(blancos) {
         WindowCompat.getInsetsController(ventana, vista).isAppearanceLightStatusBars = !blancos
+        onPauseOrDispose { }
     }
 }
 
