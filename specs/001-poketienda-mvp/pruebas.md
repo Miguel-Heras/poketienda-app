@@ -38,7 +38,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF01-01 | Correcto | 1. Cambiar `API_BASE_URL` en `local.properties`. 2. Compilar. 3. Buscar `http` en `app/src/main/java`. | La app usa la URL nueva y no hay ninguna URL de la API en el código. | ⬜ |
 | CP-RF02-01 | Error | Compilar tres veces: sin `API_BASE_URL`, sin `/` final y con `http://localhost:8080/`. | Las tres se detienen con un mensaje que dice cómo corregirlo. | ✅ 23/12 |
 | CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ |
-| CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ⬜ |
+| CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ✅ 23/12 |
 | CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ |
 | CP-RF06-01 | Correcto | Abrir el Login con internet, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ⬜ |
 | CP-RF07-01 | Límite | Agregar temporalmente `delay(8_000)` al listar en `ProductoRepositorio` y abrir Productos. | A los 5 segundos aparece "El servidor está despertando…". Al final carga la lista. | ⬜ |

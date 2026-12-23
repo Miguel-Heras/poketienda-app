@@ -283,6 +283,11 @@ fun crearRetrofit(baseUrl: String, auth: Interceptor, depurar: Boolean): Retrofi
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(40, TimeUnit.SECONDS) // margen para que Railway despierte la API y esta consulte PokéAPI
         .addInterceptor(auth)
+        .addInterceptor { cadena ->
+            // Si la conexión se corta, OkHttp repite la petición por su cuenta: un alta quedaría duplicada
+            val esAlta = cadena.request().method == "POST"
+            (if (esAlta) cadena.withRetryOnConnectionFailure(false) else cadena).proceed(cadena.request())
+        }
         .apply {
             if (depurar) addInterceptor(HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.BASIC // BODY mostraría contraseñas y tokens en Logcat
@@ -416,7 +421,7 @@ No se agregan otras dependencias sin anotarlas aquí con su motivo.
 
 | Archivo | Qué comprueba |
 |---|---|
-| `RedTest` | El token viaja en las rutas protegidas; el 401 del login no cierra la sesión y los demás sí; una edición envía solo los cambios; el HTML de la plataforma y la falta de conexión dan un mensaje claro |
+| `RedTest` | El token viaja en las rutas protegidas; el 401 del login no cierra la sesión y los demás sí; una edición envía solo los cambios; un alta sin respuesta no se envía dos veces; el HTML de la plataforma y la falta de conexión dan un mensaje claro |
 | `JwtTest` | Token vigente, vencido y dañado |
 | `ValidacionesTest` | Cada regla de la tabla de validaciones de la spec |
 | `FiltrosTest` | Búsqueda sin acentos ni mayúsculas, combinada con la categoría |
