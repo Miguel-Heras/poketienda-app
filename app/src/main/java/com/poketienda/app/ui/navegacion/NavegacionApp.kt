@@ -1,0 +1,139 @@
+package com.poketienda.app.ui.navegacion
+
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.poketienda.app.ContenedorApp
+import com.poketienda.app.data.sesion.EstadoSesion
+import com.poketienda.app.ui.componentes.Cargando
+import kotlinx.coroutines.launch
+
+/** Elige el grupo de pantallas según la sesión. Mientras se lee, no aparece el Login (RF-17). */
+@Composable
+fun NavegacionApp(sesion: EstadoSesion, contenedor: ContenedorApp) {
+    val avisos = remember { SnackbarHostState() }
+    // Sin este fondo, al cambiar de pantalla se vería el de la ventana, que siempre es claro
+    Surface(Modifier.fillMaxSize()) {
+        when (sesion) {
+            EstadoSesion.Cargando -> Cargando()
+            is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, avisos) }
+            is EstadoSesion.Activa -> Grupo { PantallasPrivadas(contenedor, avisos) }
+        }
+    }
+}
+
+/**
+ * Cada grupo tiene su historial y sus ViewModel, y se descartan al cambiar de grupo: Atrás no
+ * regresa a una pantalla privada (RF-45) y no quedan datos de la sesión anterior.
+ */
+@Composable
+private fun Grupo(contenido: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalViewModelStoreOwner provides rememberViewModelStoreOwner(), content = contenido)
+}
+
+@Composable
+private fun PantallasPublicas(contenedor: ContenedorApp, avisos: SnackbarHostState) {
+    val navegador = rememberNavController()
+    val alcance = rememberCoroutineScope()
+    NavHost(
+        navController = navegador,
+        startDestination = Rutas.LOGIN,
+        enterTransition = { fadeIn(tween(DURACION_MS)) },
+        exitTransition = { fadeOut(tween(DURACION_MS)) },
+    ) {
+        composable(Rutas.LOGIN) {
+            LoginTemporal(
+                avisos = avisos,
+                alRegistrarse = { navegador.abrir(Rutas.REGISTRO) },
+                alEntrarDePrueba = { alcance.launch { entrarDePrueba(contenedor.sesion) } },
+            )
+        }
+        composable(Rutas.REGISTRO) {
+            RegistroTemporal(avisos, alVolver = dropUnlessResumed { navegador.popBackStack() })
+        }
+    }
+}
+
+@Composable
+private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostState) {
+    val navegador = rememberNavController()
+    NavHost(
+        navController = navegador,
+        startDestination = Rutas.PRODUCTOS,
+        // Entre pestañas no hay animación, para que la barra inferior no parpadee
+        enterTransition = { if (entrePestanas()) EnterTransition.None else fadeIn(tween(DURACION_MS)) },
+        exitTransition = { if (entrePestanas()) ExitTransition.None else fadeOut(tween(DURACION_MS)) },
+    ) {
+        composable(Rutas.PRODUCTOS) {
+            ProductosTemporal(
+                avisos = avisos,
+                barraInferior = { BarraInferior(Pestana.PRODUCTOS, navegador::irA) },
+                alAbrir = { id -> navegador.abrir(Rutas.detalle(id)) },
+                alAgregar = { navegador.abrir(Rutas.formulario()) },
+            )
+        }
+        composable(Rutas.DETALLE) { entrada ->
+            val id = entrada.arguments?.getString("id").orEmpty()
+            DetalleTemporal(
+                id = id,
+                avisos = avisos,
+                alVolver = dropUnlessResumed { navegador.popBackStack() },
+                alEditar = { navegador.abrir(Rutas.formulario(id)) },
+            )
+        }
+        composable(Rutas.FORMULARIO, arguments = listOf(navArgument("id") { nullable = true })) { entrada ->
+            FormularioTemporal(
+                id = entrada.arguments?.getString("id"),
+                avisos = avisos,
+                alVolver = dropUnlessResumed { navegador.popBackStack() },
+            )
+        }
+        composable(Rutas.CATEGORIAS) {
+            CategoriasTemporal(avisos, barraInferior = { BarraInferior(Pestana.CATEGORIAS, navegador::irA) })
+        }
+        composable(Rutas.PERFIL) {
+            PerfilTemporal(
+                avisos = avisos,
+                barraInferior = { BarraInferior(Pestana.PERFIL, navegador::irA) },
+                alCerrarSesion = contenedor.sesion::cerrar,
+            )
+        }
+    }
+}
+
+private const val DURACION_MS = 200
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.entrePestanas(): Boolean {
+    val rutas = Pestana.entries.map { it.ruta }
+    return initialState.destination.route in rutas && targetState.destination.route in rutas
+}
+
+/** Un doble toque no abre dos veces la misma pantalla. */
+private fun NavController.abrir(ruta: String) = navigate(ruta) { launchSingleTop = true }
+
+/** Cambia de pestaña y conserva la posición y los filtros de la anterior. */
+private fun NavController.irA(pestana: Pestana) = navigate(pestana.ruta) {
+    popUpTo(Rutas.PRODUCTOS) { saveState = true }
+    launchSingleTop = true
+    restoreState = true
+}

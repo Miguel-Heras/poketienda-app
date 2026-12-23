@@ -58,12 +58,15 @@ Icon(
 | `il_sin_resultados.xml` | search_off | 96 dp | "Sin resultados" |
 | `il_sin_conexion.xml` | cloud_off | 96 dp | Estado de error |
 | `il_sin_imagen.xml` | image | 96 dp | Producto sin sprite, mientras carga o si falla |
+| `il_pokebola.xml` | — (dibujo propio, con sus colores) | 96 dp | Indicador de carga (RF-46) |
 
 ## Ícono de la app
 
 Se crea con clic derecho en `res` → **New → Image Asset** (Launcher Icons), a partir de un vector propio.
 
 Usa un dibujo original, por ejemplo una bolsa o una caja. El logotipo de Pokémon y la Poké Ball son marcas registradas; para un trabajo escolar los sprites de PokéAPI bastan.
+
+**Excepción:** el indicador de carga sí tiene forma de Pokébola (`il_pokebola.xml`), por decisión del equipo el 23 de diciembre de 2026. Vale para este trabajo escolar; si la app se publicara, habría que cambiarlo.
 
 ## Sprites de Pokémon
 

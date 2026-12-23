@@ -1,0 +1,27 @@
+package com.poketienda.app
+
+import android.app.Application
+import android.content.Context
+import com.poketienda.app.data.red.AuthInterceptor
+import com.poketienda.app.data.red.crearRetrofit
+import com.poketienda.app.data.sesion.SesionStore
+import com.poketienda.app.data.sesion.almacenSesion
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import retrofit2.Retrofit
+
+class PokeTiendaApp : Application() {
+    val contenedor by lazy { ContenedorApp(this) }
+}
+
+/** Crea una sola instancia de cada pieza para toda la app (plan.md, sección 1). */
+class ContenedorApp(contexto: Context) {
+    val sesion = SesionStore(contexto.almacenSesion, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+
+    val retrofit: Retrofit = crearRetrofit(
+        baseUrl = BuildConfig.API_BASE_URL,
+        auth = AuthInterceptor(tokenActual = { sesion.token }, alRechazarToken = sesion::cerrarSiEs),
+        depurar = BuildConfig.DEBUG,
+    )
+}
