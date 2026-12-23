@@ -52,7 +52,7 @@ Bloquea a todas las pantallas.
 | ID | Tarea | Historia | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|---|
 | T-12 | Login con indicador del servidor | H1, H10 | RF-6 a RF-11 | T-07, T-11 | CP-RF06-01 a CP-RF11-01 pasan. El 23/12 pasaron CP-RF06-01, CP-RF08-01, CP-RF09-01 y CP-RF10-01 en un celular. Faltan CP-RF11-01 y CP-RF07-01, que necesita la lista de productos (T-18). | 🔄 |
-| T-13 | Registro con entrada automática | H2 | RF-12 a RF-15 | T-12 | CP-RF12-01 a CP-RF15-01 pasan. | ⬜ |
+| T-13 | Registro con entrada automática | H2 | RF-12 a RF-15 | T-12 | CP-RF12-01 a CP-RF15-01 pasan. El 23/12 pasaron CP-RF12-01 y CP-RF14-01 en un celular. Faltan CP-RF13-01 y CP-RF15-01 con la API real. | 🔄 |
 | T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. | ⬜ |
 | T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. | ⬜ |
 | T-16 | Categorías: lista y alta | H8 | RF-37, RF-38, RF-41 | T-12 | CP-RF37-01 a CP-RF38-02 y CP-RF41-01 pasan. | ⬜ |

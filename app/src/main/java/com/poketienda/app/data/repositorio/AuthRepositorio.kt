@@ -3,6 +3,7 @@ package com.poketienda.app.data.repositorio
 import com.poketienda.app.data.red.AuthApi
 import com.poketienda.app.data.red.LoginPeticion
 import com.poketienda.app.data.red.RESPUESTA_INESPERADA
+import com.poketienda.app.data.red.RegistroPeticion
 import com.poketienda.app.data.red.Resultado
 import com.poketienda.app.data.red.SaludApi
 import com.poketienda.app.data.red.UsuarioDto
@@ -20,6 +21,13 @@ class AuthRepositorio(
         val resultado = llamarApi { saludApi.consultar() }
         return resultado is Resultado.Exito && resultado.datos.status == "OK"
     }
+
+    /** Crea la cuenta y devuelve el mensaje de la API. No abre la sesión: el registro no trae token (RF-13). */
+    suspend fun registrar(nombre: String, email: String, contrasena: String): Resultado<String> =
+        when (val r = llamarApi { authApi.registrar(RegistroPeticion(nombre.trim(), email.trim(), contrasena)) }) {
+            is Resultado.Error -> r
+            is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Usuario registrado correctamente")
+        }
 
     /** Si las credenciales son correctas, guarda la sesión; con eso la app abre Productos (RF-8, RF-16). */
     suspend fun iniciarSesion(email: String, contrasena: String): Resultado<Unit> {

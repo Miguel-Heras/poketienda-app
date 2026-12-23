@@ -51,6 +51,9 @@ class LoginViewModel(private val auth: AuthRepositorio) : ViewModel() {
     fun cambiarContrasena(valor: String) =
         _ui.update { it.copy(contrasena = valor, errorContrasena = null, errorEnvio = null) }
 
+    /** Deja listo el correo de una cuenta recién creada (RF-13). */
+    fun prepararCon(email: String) = _ui.update { LoginUi(servidor = it.servidor, email = email) }
+
     fun iniciarSesion() {
         val datos = _ui.value
         if (datos.enviando) return

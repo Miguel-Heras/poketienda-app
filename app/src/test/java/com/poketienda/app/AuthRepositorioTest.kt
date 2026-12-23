@@ -22,7 +22,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-/** Inicio de sesión e indicador del servidor: RF-6, RF-8, RF-10 y RF-11. */
+/** Registro, inicio de sesión e indicador del servidor: RF-6, RF-8, RF-10, RF-11, RF-13 y RF-15. */
 class AuthRepositorioTest {
 
     private val servidor = MockWebServer()
@@ -87,6 +87,36 @@ class AuthRepositorioTest {
 
         repeat(2) { assertEquals(RESPUESTA_INESPERADA, auth.iniciarSesion("ana@correo.com", "secreta123")) }
         assertEquals(EstadoSesion.SinSesion(), sesion.estado.value)
+    }
+
+    @Test
+    fun `registrar crea la cuenta sin abrir la sesion`() = runBlocking {
+        responder(
+            201,
+            """{"exito":true,"mensaje":"Usuario registrado correctamente",
+               "usuario":{"id":"u1","nombre":"Ana","email":"ana@correo.com","rol":"VENDEDOR"}}""",
+        )
+
+        val resultado = auth.registrar(" Ana ", " ana@correo.com ", " con espacios ")
+
+        assertEquals(Resultado.Exito("Usuario registrado correctamente"), resultado)
+        assertEquals(EstadoSesion.SinSesion(), sesion.estado.value)
+        val peticion = servidor.takeRequest()
+        assertEquals("/api/auth/register", peticion.url.encodedPath)
+        assertEquals(
+            """{"nombre":"Ana","email":"ana@correo.com","password":" con espacios "}""",
+            peticion.body?.utf8(),
+        )
+    }
+
+    @Test
+    fun `un correo repetido da el mensaje de la API`() = runBlocking {
+        responder(400, """{"exito":false,"mensaje":"El email ya está registrado"}""")
+
+        assertEquals(
+            Resultado.Error(400, "El email ya está registrado"),
+            auth.registrar("Ana", "ana@correo.com", "secreta123"),
+        )
     }
 
     @Test

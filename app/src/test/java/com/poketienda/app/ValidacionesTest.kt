@@ -23,4 +23,16 @@ class ValidacionesTest {
         assertEquals("Escribe tu contraseña", Validaciones.contrasenaLogin(""))
         assertNull(Validaciones.contrasenaLogin("abc"))
     }
+
+    @Test
+    fun `la contrasena del registro lleva 8 caracteres o mas`() {
+        for (corta in listOf("", "1234567")) assertEquals("Usa al menos 8 caracteres", Validaciones.contrasenaRegistro(corta))
+        for (valida in listOf("12345678", "con espacios")) assertNull(Validaciones.contrasenaRegistro(valida))
+    }
+
+    @Test
+    fun `un campo obligatorio no acepta solo espacios`() {
+        for (vacio in listOf("", "   ")) assertEquals("Este campo es obligatorio", Validaciones.obligatorio(vacio))
+        assertNull(Validaciones.obligatorio(" Ana "))
+    }
 }

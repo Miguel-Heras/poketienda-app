@@ -26,21 +26,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.poketienda.app.R
+import com.poketienda.app.ui.componentes.AvisoDespertando
 import com.poketienda.app.ui.componentes.BotonCarga
 import com.poketienda.app.ui.componentes.CampoTexto
+import com.poketienda.app.ui.componentes.MensajeError
 import com.poketienda.app.ui.componentes.PantallaBase
-import com.poketienda.app.ui.componentes.TEXTO_DESPERTANDO
-import com.poketienda.app.ui.componentes.tardaMucho
 import com.poketienda.app.ui.tema.TemaPokeTienda
 import com.poketienda.app.ui.tema.fondoBarra
 
@@ -87,14 +83,7 @@ private fun ContenidoLogin(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             IndicadorServidor(ui.servidor, alComprobar)
-            if (tardaMucho(ui.enviando || ui.servidor == EstadoServidor.COMPROBANDO)) {
-                Text(
-                    text = TEXTO_DESPERTANDO,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+            AvisoDespertando(ui.enviando || ui.servidor == EstadoServidor.COMPROBANDO)
             Image(
                 painter = painterResource(R.drawable.ic_launcher_foreground),
                 contentDescription = null,
@@ -127,14 +116,7 @@ private fun ContenidoLogin(
                 opcionesTeclado = KeyboardOptions(imeAction = ImeAction.Done),
                 accionesTeclado = KeyboardActions(onDone = { entrar() }),
             )
-            if (ui.errorEnvio != null) {
-                Text(
-                    text = ui.errorEnvio,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, // TalkBack lo lee al aparecer
-                    color = MaterialTheme.colorScheme.error,
-                    textAlign = TextAlign.Center,
-                )
-            }
+            MensajeError(ui.errorEnvio)
             BotonCarga("Iniciar sesión", entrar, Modifier.fillMaxWidth(), cargando = ui.enviando)
             TextButton(onClick = alRegistrarse, enabled = !ui.enviando) { Text("Crear una cuenta") }
         }

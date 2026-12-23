@@ -9,4 +9,11 @@ object Validaciones {
 
     fun contrasenaLogin(valor: String): String? =
         if (valor.isEmpty()) "Escribe tu contraseña" else null
+
+    fun contrasenaRegistro(valor: String): String? =
+        if (valor.length < 8) "Usa al menos 8 caracteres" else null
+
+    /** Nombre, ubicación, pasillo y descripción de la categoría. */
+    fun obligatorio(valor: String): String? =
+        if (valor.isBlank()) "Este campo es obligatorio" else null
 }

@@ -22,15 +22,8 @@ import com.poketienda.app.R
 import com.poketienda.app.ui.componentes.BotonCarga
 import com.poketienda.app.ui.componentes.PantallaBase
 
-// TEMPORAL: pantallas vacías para probar la navegación (T-11). Cada tarea de T-13 a T-22 reemplaza
+// TEMPORAL: pantallas vacías para probar la navegación (T-11). Cada tarea de T-14 a T-22 reemplaza
 // la suya, y este archivo se borra con la última. Nada de aquí consulta la API.
-
-@Composable
-fun RegistroTemporal(avisos: SnackbarHostState, alVolver: () -> Unit) {
-    PantallaBase(titulo = "Crear cuenta", avisos = avisos, alVolver = alVolver) { margenes ->
-        Centrado(margenes) { Text("Registro (T-13)") }
-    }
-}
 
 @Composable
 fun ProductosTemporal(
