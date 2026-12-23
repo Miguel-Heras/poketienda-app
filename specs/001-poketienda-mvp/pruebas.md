@@ -104,11 +104,11 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF37-01 | Correcto | Abrir Categorías con datos y sin datos. | Tarjetas con nombre, descripción y pasillo, por orden alfabético. Sin datos, mensaje y botón para crear. | ✅ 23/12 |
 | CP-RF38-01 | Correcto | Crear "Peluches" con el botón flotante. | La hoja se cierra, aparece en la lista y muestra "Categoría creada correctamente". | ✅ 23/12 |
 | CP-RF38-02 | Error | Guardar la hoja con un campo vacío. | "Este campo es obligatorio". No se envía nada. | ✅ 23/12 |
-| CP-RF39-01 | Correcto | Como `ADMIN`, cambiar solo el pasillo de una categoría. | Se actualiza y muestra "Categoría actualizada correctamente". | ⬜ |
-| CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ⬜ |
+| CP-RF39-01 | Correcto | Como `ADMIN`, cambiar solo el pasillo de una categoría. | Se actualiza y muestra "Categoría actualizada correctamente". | ✅ 23/12 |
+| CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ✅ 23/12 |
 | CP-RF40-02 | Error | Como `ADMIN`, eliminar una categoría con productos. | "No se puede eliminar la categoría porque tiene productos asociados". Sigue en la lista. | ⬜ |
 | CP-RF41-01 | Error | Crear "peluches" cuando ya existe "Peluches". | Mensaje del backend dentro de la hoja. Los datos siguen escritos. | ✅ 23/12 |
-| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ |
+| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías. Falta el detalle del producto (T-20). |
 | CP-RF43-01 | Error | Entrar como `ADMIN`, cambiar esa cuenta a `VENDEDOR` en la base y eliminar un producto. | Mensaje de permiso y "Si cambiaron tu rol, vuelve a iniciar sesión". La sesión sigue abierta. | ⬜ |
 
 ## 8. Perfil y comportamiento general (RF-44 a RF-52)

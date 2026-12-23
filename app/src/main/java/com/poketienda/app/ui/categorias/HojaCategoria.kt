@@ -3,6 +3,7 @@ package com.poketienda.app.ui.categorias
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -28,10 +29,12 @@ import com.poketienda.app.R
 import com.poketienda.app.ui.componentes.AvisoDespertando
 import com.poketienda.app.ui.componentes.BotonCarga
 import com.poketienda.app.ui.componentes.CampoTexto
+import com.poketienda.app.ui.componentes.Cargando
+import com.poketienda.app.ui.componentes.EstadoError
 import com.poketienda.app.ui.componentes.MensajeError
 import com.poketienda.app.ui.tema.TemaPokeTienda
 
-/** Formulario de una categoría (RF-38). Mientras guarda no se puede cerrar. */
+/** Formulario de alta y edición (RF-38, RF-39). Mientras guarda no se puede cerrar. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HojaCategoria(
@@ -40,6 +43,7 @@ fun HojaCategoria(
     alCambiarDescripcion: (String) -> Unit,
     alCambiarPasillo: (String) -> Unit,
     alGuardar: () -> Unit,
+    alReintentar: () -> Unit,
     alCerrar: () -> Unit,
 ) {
     ModalBottomSheet(
@@ -51,9 +55,15 @@ fun HojaCategoria(
             shouldDismissOnClickOutside = !ui.guardando,
         ),
     ) {
-        ContenidoHoja(ui, alCambiarNombre, alCambiarDescripcion, alCambiarPasillo, alGuardar)
+        when {
+            ui.cargando -> Cargando(Modifier.height(ALTO_SIN_CAMPOS))
+            ui.errorCarga != null -> EstadoError(ui.errorCarga, alReintentar, Modifier.height(ALTO_SIN_CAMPOS))
+            else -> ContenidoHoja(ui, alCambiarNombre, alCambiarDescripcion, alCambiarPasillo, alGuardar)
+        }
     }
 }
+
+private val ALTO_SIN_CAMPOS = 280.dp
 
 @Composable
 private fun ContenidoHoja(
@@ -77,7 +87,8 @@ private fun ContenidoHoja(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Nueva categoría", style = MaterialTheme.typography.titleLarge)
+        val titulo = if (ui.editando == null) "Nueva categoría" else "Editar categoría"
+        Text(titulo, style = MaterialTheme.typography.titleLarge)
         CampoTexto(
             valor = ui.nombre,
             alCambiar = alCambiarNombre,
@@ -109,7 +120,13 @@ private fun ContenidoHoja(
         )
         AvisoDespertando(ui.guardando)
         MensajeError(ui.errorEnvio)
-        BotonCarga("Guardar", guardar, Modifier.fillMaxWidth(), cargando = ui.guardando)
+        BotonCarga(
+            texto = "Guardar",
+            alTocar = guardar,
+            modifier = Modifier.fillMaxWidth(),
+            cargando = ui.guardando,
+            habilitado = ui.sePuedeGuardar,
+        )
     }
 }
 

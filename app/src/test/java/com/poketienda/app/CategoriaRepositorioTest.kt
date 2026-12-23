@@ -15,7 +15,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
-/** Lista y alta de categorías: RF-37, RF-38 y RF-41. */
+/** Categorías: RF-37 a RF-41 y RF-43. */
 class CategoriaRepositorioTest {
 
     private val servidor = MockWebServer()
@@ -79,5 +79,36 @@ class CategoriaRepositorioTest {
         responder(400, """{"exito":false,"mensaje":"$mensaje"}""")
 
         assertEquals(Resultado.Error(400, mensaje), categorias.crear("peluches", "Otros", "A2"))
+    }
+
+    @Test
+    fun `actualizar envia solo los campos que cambiaron`() = runBlocking {
+        val original = Categoria("c1", "Peluches", "Oficiales", "A1")
+        responder(200, """{"exito":true,"mensaje":"Categoría actualizada correctamente"}""")
+
+        assertEquals(
+            Resultado.Exito("Categoría actualizada correctamente"),
+            categorias.actualizar(original, " Peluches ", "Oficiales", "B2"),
+        )
+        val peticion = servidor.takeRequest()
+        assertEquals("PUT /api/categorias/actualizar/c1", "${peticion.method} ${peticion.url.encodedPath}")
+        assertEquals("""{"codigoPasillo":"B2"}""", peticion.body?.utf8())
+    }
+
+    @Test
+    fun `una categoria con productos no se elimina y da el mensaje de la API`() = runBlocking {
+        val mensaje = "No se puede eliminar la categoría porque tiene productos asociados"
+        responder(409, """{"exito":false,"mensaje":"$mensaje"}""")
+
+        assertEquals(Resultado.Error(409, mensaje), categorias.eliminar("c1"))
+    }
+
+    @Test
+    fun `un 403 sugiere volver a iniciar sesion`() = runBlocking {
+        val esperado = Resultado.Error(403, "No tienes permisos. Si cambiaron tu rol, vuelve a iniciar sesión")
+        repeat(2) { responder(403, """{"exito":false,"mensaje":"No tienes permisos"}""") }
+
+        assertEquals(esperado, categorias.eliminar("c1"))
+        assertEquals(esperado, categorias.actualizar(Categoria("c1", "A", "B", "C"), "Z", "B", "C"))
     }
 }

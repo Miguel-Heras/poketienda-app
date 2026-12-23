@@ -14,6 +14,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -33,6 +34,7 @@ import com.poketienda.app.R
 import com.poketienda.app.modelo.Categoria
 import com.poketienda.app.ui.EstadoUi
 import com.poketienda.app.ui.componentes.Cargando
+import com.poketienda.app.ui.componentes.DialogoConfirmar
 import com.poketienda.app.ui.componentes.EstadoError
 import com.poketienda.app.ui.componentes.EstadoVacio
 import com.poketienda.app.ui.componentes.PantallaBase
@@ -41,6 +43,7 @@ import com.poketienda.app.ui.tema.TemaPokeTienda
 @Composable
 fun CategoriasPantalla(
     viewModel: CategoriasViewModel,
+    esAdmin: Boolean,
     avisos: SnackbarHostState,
     alAvisar: (String) -> Unit,
     barraInferior: @Composable () -> Unit,
@@ -62,7 +65,10 @@ fun CategoriasPantalla(
         barraInferior = barraInferior,
         alReintentar = viewModel::cargar,
         alRecargar = viewModel::recargar,
-        alAgregar = viewModel::abrirHoja,
+        alAgregar = viewModel::agregar,
+        // RF-42: un vendedor no ve estas dos acciones
+        alEditar = if (esAdmin) viewModel::editar else null,
+        alEliminar = if (esAdmin) viewModel::pedirEliminar else null,
     )
     ui.hoja?.let {
         HojaCategoria(
@@ -71,7 +77,18 @@ fun CategoriasPantalla(
             alCambiarDescripcion = viewModel::cambiarDescripcion,
             alCambiarPasillo = viewModel::cambiarPasillo,
             alGuardar = viewModel::guardar,
+            alReintentar = viewModel::reintentarHoja,
             alCerrar = viewModel::cerrarHoja,
+        )
+    }
+    ui.porEliminar?.let {
+        DialogoConfirmar(
+            titulo = "Eliminar categoría",
+            mensaje = "Se eliminará \"${it.nombre}\". Esta acción no se puede deshacer.",
+            textoConfirmar = "Eliminar",
+            alConfirmar = viewModel::eliminar,
+            alCancelar = viewModel::cancelarEliminar,
+            cargando = ui.eliminando,
         )
     }
 }
@@ -85,6 +102,8 @@ private fun ContenidoCategorias(
     alReintentar: () -> Unit,
     alRecargar: () -> Unit,
     alAgregar: () -> Unit,
+    alEditar: ((Categoria) -> Unit)?,
+    alEliminar: ((Categoria) -> Unit)?,
 ) {
     PantallaBase(
         titulo = "Categorías",
@@ -103,7 +122,7 @@ private fun ContenidoCategorias(
             EstadoUi.Vacio, is EstadoUi.Exito ->
                 PullToRefreshBox(ui.recargando, onRefresh = alRecargar, modifier = modifier.fillMaxSize()) {
                     if (lista is EstadoUi.Exito) {
-                        ListaCategorias(lista.datos)
+                        ListaCategorias(lista.datos, alEditar, alEliminar)
                     } else {
                         EstadoVacio(
                             ilustracion = R.drawable.il_sin_categorias,
@@ -119,19 +138,27 @@ private fun ContenidoCategorias(
 }
 
 @Composable
-private fun ListaCategorias(categorias: List<Categoria>) {
+private fun ListaCategorias(
+    categorias: List<Categoria>,
+    alEditar: ((Categoria) -> Unit)?,
+    alEliminar: ((Categoria) -> Unit)?,
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         // Abajo queda sitio para que el botón flotante no tape la última tarjeta
         contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        items(categorias, key = { it.id }) { TarjetaCategoria(it) }
+        items(categorias, key = { it.id }) { TarjetaCategoria(it, alEditar, alEliminar) }
     }
 }
 
 @Composable
-private fun TarjetaCategoria(categoria: Categoria) {
+private fun TarjetaCategoria(
+    categoria: Categoria,
+    alEditar: ((Categoria) -> Unit)?,
+    alEliminar: ((Categoria) -> Unit)?,
+) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(categoria.nombre, style = MaterialTheme.typography.titleMedium)
@@ -143,27 +170,50 @@ private fun TarjetaCategoria(categoria: Categoria) {
                     modifier = Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.primary,
                 )
-                Text("Pasillo ${categoria.codigoPasillo}", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    text = "Pasillo ${categoria.codigoPasillo}",
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                if (alEditar != null) {
+                    IconButton(onClick = { alEditar(categoria) }) {
+                        Icon(painterResource(R.drawable.ic_editar), contentDescription = "Editar ${categoria.nombre}")
+                    }
+                }
+                if (alEliminar != null) {
+                    IconButton(onClick = { alEliminar(categoria) }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_eliminar),
+                            contentDescription = "Eliminar ${categoria.nombre}",
+                            tint = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun VistaPrevia(lista: EstadoUi<List<Categoria>>) = TemaPokeTienda {
-    ContenidoCategorias(CategoriasUi(lista), remember { SnackbarHostState() }, {}, {}, {}, {})
+private fun VistaPrevia(lista: EstadoUi<List<Categoria>>, esAdmin: Boolean = false) = TemaPokeTienda {
+    val accion: ((Categoria) -> Unit)? = if (esAdmin) ({}) else null
+    ContenidoCategorias(CategoriasUi(lista), remember { SnackbarHostState() }, {}, {}, {}, {}, accion, accion)
 }
+
+private val DE_MUESTRA = EstadoUi.Exito(
+    listOf(
+        Categoria("1", "Peluches", "Peluches oficiales de todos los tamaños", "A1"),
+        Categoria("2", "Tazas", "Tazas y vasos de cerámica con diseños de cada región, aptos para microondas", "B2"),
+    ),
+)
 
 @PreviewLightDark
 @Composable
-private fun CategoriasVista() = VistaPrevia(
-    EstadoUi.Exito(
-        listOf(
-            Categoria("1", "Peluches", "Peluches oficiales de todos los tamaños", "A1"),
-            Categoria("2", "Tazas", "Tazas y vasos de cerámica con diseños de cada región, aptos para microondas", "B2"),
-        ),
-    ),
-)
+private fun CategoriasVendedorVista() = VistaPrevia(DE_MUESTRA)
+
+@PreviewLightDark
+@Composable
+private fun CategoriasAdminVista() = VistaPrevia(DE_MUESTRA, esAdmin = true)
 
 @PreviewLightDark
 @Composable

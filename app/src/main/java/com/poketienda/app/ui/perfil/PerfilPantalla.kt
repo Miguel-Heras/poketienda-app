@@ -50,9 +50,10 @@ private fun ContenidoPerfil(
     alCerrarSesion: () -> Unit,
 ) {
     // Los permisos son los de la tabla de roles de la spec
-    val (rol, permisos) = when (usuario.rol) {
-        "ADMIN" -> "Administrador" to "Puedes hacer todo, también eliminar productos y editar o eliminar categorías."
-        else -> "Vendedor" to "Puedes consultar todo, crear categorías y crear o editar productos."
+    val (rol, permisos) = if (usuario.esAdmin) {
+        "Administrador" to "Puedes hacer todo, también eliminar productos y editar o eliminar categorías."
+    } else {
+        "Vendedor" to "Puedes consultar todo, crear categorías y crear o editar productos."
     }
 
     PantallaBase(titulo = "Perfil", avisos = avisos, barraInferior = barraInferior) { margenes ->
