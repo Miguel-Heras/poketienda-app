@@ -22,10 +22,12 @@ data class LoginUi(
     /** Lo que respondió la API: credenciales incorrectas, demasiados intentos, sin conexión… */
     val errorEnvio: String? = null,
     val enviando: Boolean = false,
+    /** Avisa por qué se volvió al Login (RF-5, RF-18). Se quita al intentar entrar. */
+    val sesionVencida: Boolean = false,
 )
 
-class LoginViewModel(private val auth: AuthRepositorio) : ViewModel() {
-    private val _ui = MutableStateFlow(LoginUi())
+class LoginViewModel(private val auth: AuthRepositorio, sesionVencida: Boolean) : ViewModel() {
+    private val _ui = MutableStateFlow(LoginUi(sesionVencida = sesionVencida))
     val ui: StateFlow<LoginUi> = _ui.asStateFlow()
 
     init {
@@ -61,7 +63,13 @@ class LoginViewModel(private val auth: AuthRepositorio) : ViewModel() {
         val errorContrasena = Validaciones.contrasenaLogin(datos.contrasena)
         val valido = errorEmail == null && errorContrasena == null
         _ui.update {
-            it.copy(errorEmail = errorEmail, errorContrasena = errorContrasena, errorEnvio = null, enviando = valido)
+            it.copy(
+                errorEmail = errorEmail,
+                errorContrasena = errorContrasena,
+                errorEnvio = null,
+                enviando = valido,
+                sesionVencida = it.sesionVencida && !valido,
+            )
         }
         if (!valido) return // RF-9: no se envía nada
 

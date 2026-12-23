@@ -39,7 +39,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF02-01 | Error | Compilar tres veces: sin `API_BASE_URL`, sin `/` final y con `http://localhost:8080/`. | Las tres se detienen con un mensaje que dice cómo corregirlo. | ✅ 23/12 |
 | CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ |
 | CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ✅ 23/12 |
-| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ |
+| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ Necesita el formulario (T-21). |
 | CP-RF06-01 | Correcto | Abrir el Login con internet, apagar el Wi-Fi, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ✅ 23/12 |
 | CP-RF07-01 | Límite | Agregar temporalmente `delay(8_000)` al listar en `ProductoRepositorio` y abrir Productos. | A los 5 segundos aparece "El servidor está despertando…". Al final carga la lista. | ⬜ |
 
@@ -57,7 +57,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF15-01 | Error | Registrar un correo existente, escrito en mayúsculas. | "El email ya está registrado". Los datos siguen escritos. | ✅ 23/12 |
 | CP-RF16-01 | Correcto | Iniciar sesión, cerrar la app desde recientes y abrirla. | Entra directo a Productos y Perfil conserva los datos. | ✅ 23/12 |
 | CP-RF17-01 | Correcto | Repetir CP-RF16-01 mirando el arranque. | Se ve la pantalla de carga; el Login no aparece ni un instante. | ✅ 23/12 |
-| CP-RF18-01 | Límite | Con sesión abierta, mandar la app a segundo plano, simular token vencido y volver. | Muestra el Login con el aviso de sesión vencida. | ⬜ |
+| CP-RF18-01 | Límite | Con sesión abierta, mandar la app a segundo plano, simular token vencido y volver. | Muestra el Login con el aviso de sesión vencida. | ✅ 23/12 |
 
 ## 4. Catálogo (RF-19 a RF-23)
 
