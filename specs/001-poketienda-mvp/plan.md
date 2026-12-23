@@ -423,6 +423,7 @@ No se agregan otras dependencias sin anotarlas aquí con su motivo.
 |---|---|
 | `RedTest` | El token viaja en las rutas protegidas; el 401 del login no cierra la sesión y los demás sí; una edición envía solo los cambios; un alta sin respuesta no se envía dos veces; el HTML de la plataforma y la falta de conexión dan un mensaje claro |
 | `JwtTest` | Token vigente, vencido y dañado |
+| `SesionStoreTest` | La sesión sigue ahí al reabrir la app; una vencida se borra y avisa; un 401 atrasado no cierra la sesión nueva; un fallo del disco no cierra la app |
 | `ValidacionesTest` | Cada regla de la tabla de validaciones de la spec |
 | `FiltrosTest` | Búsqueda sin acentos ni mayúsculas, combinada con la categoría |
 
