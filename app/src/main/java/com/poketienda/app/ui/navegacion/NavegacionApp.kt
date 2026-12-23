@@ -128,7 +128,7 @@ private fun PantallasPrivadas(
     ) {
         composable(Rutas.PRODUCTOS) {
             ProductosPantalla(
-                viewModel = viewModel { ProductosViewModel(contenedor.productos) },
+                viewModel = viewModel { ProductosViewModel(contenedor.productos, contenedor.categorias) },
                 avisos = avisos,
                 alAvisar = alAvisar,
                 barraInferior = { BarraInferior(Pestana.PRODUCTOS, navegador::irA) },

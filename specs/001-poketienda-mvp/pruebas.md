@@ -64,11 +64,11 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
 | CP-RF19-01 | Correcto | Abrir Productos con 3 o más productos. | Tarjetas con imagen, nombre, precio (`$299.90`), stock y categoría. El más nuevo va primero. | ✅ 23/12 |
-| CP-RF20-01 | Correcto | Buscar `PIKA`, luego elegir otra categoría y después "Todas". | Filtra sin importar mayúsculas ni acentos y combina búsqueda con categoría. | ⬜ |
-| CP-RF21-01 | Correcto | Con un filtro activo, crear un producto desde Postman y deslizar hacia abajo. | La lista se actualiza y el filtro sigue activo. | ⬜ |
+| CP-RF20-01 | Correcto | Buscar `PIKA`, luego elegir otra categoría y después "Todas". | Filtra sin importar mayúsculas ni acentos y combina búsqueda con categoría. | ✅ 23/12 |
+| CP-RF21-01 | Correcto | Con un filtro activo, crear un producto desde Postman y deslizar hacia abajo. | La lista se actualiza y el filtro sigue activo. | ✅ 23/12 |
 | CP-RF21-02 | Error | Con la lista cargada, activar el modo avión y deslizar hacia abajo. | La lista sigue visible y un Snackbar dice "No se pudo conectar al servidor". | ✅ 23/12 |
 | CP-RF22-01 | Límite | Abrir Productos sin ningún producto en la base. | "Aún no hay productos" con botón que abre el formulario. | ✅ 23/12 |
-| CP-RF22-02 | Límite | Buscar `zzzz`. | "Sin resultados" con botón para limpiar los filtros. | ⬜ |
+| CP-RF22-02 | Límite | Buscar `zzzz`. | "Sin resultados" con botón para limpiar los filtros. | ✅ 23/12 |
 | CP-RF23-01 | Correcto | Tocar el botón flotante. | Abre el formulario vacío. | ⬜ |
 
 ## 5. Detalle y eliminación (RF-24 a RF-27)

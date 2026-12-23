@@ -69,6 +69,7 @@ frontend/
         │       │   ├── login/             LoginPantalla · LoginViewModel · IndicadorServidor
         │       │   ├── registro/          RegistroPantalla · RegistroViewModel
         │       │   ├── productos/         ProductosPantalla · ProductosViewModel · TarjetaProducto
+        │       │   │                      BarraFiltros · Filtros
         │       │   ├── detalle/           DetallePantalla · DetalleViewModel
         │       │   ├── formulario/        FormularioPantalla · FormularioViewModel · SelectorCategoria
         │       │   ├── categorias/        CategoriasPantalla · CategoriasViewModel · HojaCategoria
