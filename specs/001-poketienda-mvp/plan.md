@@ -397,7 +397,7 @@ La actividad lleva `android:screenOrientation="portrait"` y `android:windowSoftI
 
 ## 11. Dependencias
 
-Combinación comprobada el 22 de diciembre de 2026 con el Android Studio y el SDK 37.0 de esta computadora: un proyecto mínimo compiló y sus pruebas unitarias pasaron. No se generó el APK ni se ejecutó en un celular.
+Combinación comprobada el 22 de diciembre de 2026 con el Android Studio y el SDK 37.0 de esta computadora: un proyecto mínimo compiló y sus pruebas unitarias pasaron. No se generó el APK ni se ejecutó en un celular. El 23 de diciembre se cambió a Java 17 y Retrofit 2.12.0 por exigencia del docente: el APK compila, `RedTest` pasa y la app consulta la API desde un celular con Android 14. Retrofit 2.12.0 pide OkHttp 3.14.9 y Gradle usa el 5.5.1 de esta tabla.
 
 | Pieza | Versión | Uso |
 |---|---|---|
@@ -405,12 +405,13 @@ Combinación comprobada el 22 de diciembre de 2026 con el Android Studio y el SD
 | Android Gradle Plugin | 9.5.3 | Ya incluye Kotlin: **no se agrega** el plugin `org.jetbrains.kotlin.android` |
 | Plugin `org.jetbrains.kotlin.plugin.compose` | 2.2.10 | Compilador de Compose |
 | `compileSdk` / `targetSdk` / `minSdk` | 37 / 36 / 26 | Android Studio puede proponer otro `targetSdk`: cámbialo a 36 |
+| `sourceCompatibility` / `targetCompatibility` | 17 | Exigido por el docente. Kotlin usa la misma versión |
 | `androidx.compose:compose-bom` | 2026.06.00 | Compose y Material 3 (1.4.0). **No uses 2026.12.00**: exige el SDK 37.1 |
 | `androidx.activity:activity-compose` | 1.13.1 | Actividad con Compose |
 | `androidx.lifecycle:lifecycle-runtime-compose` y `lifecycle-viewmodel-compose` | 2.11.1 | ViewModel y estados |
 | `androidx.navigation:navigation-compose` | 2.10.2 | Navegación |
 | `androidx.datastore:datastore-preferences` | 1.3.0 | Sesión y ajustes |
-| `com.squareup.retrofit2:retrofit` y `converter-gson` | 3.0.0 | Cliente de la API |
+| `com.squareup.retrofit2:retrofit` y `converter-gson` | 2.12.0 | Cliente de la API. **No subas a 3.x**: el docente exige Retrofit 2 |
 | `com.squareup.okhttp3:okhttp` y `logging-interceptor` | 5.5.1 | Interceptor y registro en Logcat |
 | `io.coil-kt.coil3:coil-compose` y `coil-network-okhttp` | 3.3.0 | Sprites. **No subas a 3.5 o más**: están compilados con Kotlin 2.4 o posterior |
 | `androidx.glance:glance-appwidget` y `glance-material3` | 1.2.0 | Solo para el widget opcional |

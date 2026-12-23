@@ -1,5 +1,7 @@
 # Spec 001 — PokéTienda: app Android de inventario
 
+**Versión 1.4** — 23 de diciembre de 2026. Cambio: el docente exige Java 17 y Retrofit 2 (*Requisitos no funcionales*).
+
 **Versión 1.3** — 23 de diciembre de 2026. Cambio: el indicador de carga es una Pokébola girando y no un `CircularProgressIndicator` (RF-46).
 
 **Versión 1.2** — 23 de diciembre de 2026. Cambio: la API y su base de datos se publican en Railway, no en AWS (D9).
@@ -277,6 +279,7 @@ El límite de 2 decimales lo pone la app; el backend no lo exige.
 ## Requisitos no funcionales
 
 - **Tecnología:** Kotlin, Jetpack Compose, Material 3, Retrofit, Gson, OkHttp, corrutinas, DataStore y Coil. Las versiones están en `plan.md`, sección 11.
+- **Restricciones del docente (obligatorias):** Java 17, con `sourceCompatibility` y `targetCompatibility` en `VERSION_17`, y Retrofit 2.x. No se usa Retrofit 3.
 - **Compatibilidad:** Android 8.0 (API 26) en adelante, solo en vertical y en teléfonos.
 - **`targetSdk 36`:** desde el 37, Android 17 exige pedir el permiso `ACCESS_LOCAL_NETWORK` para conectarse a una IP local. Con el 36 no hace falta.
 - **Idioma y formato:** español de México. Precios en pesos (`$299.90`).
