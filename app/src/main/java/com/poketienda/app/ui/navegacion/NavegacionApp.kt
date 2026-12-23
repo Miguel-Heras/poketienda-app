@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
@@ -26,17 +27,24 @@ import androidx.navigation.navArgument
 import com.poketienda.app.ContenedorApp
 import com.poketienda.app.data.sesion.EstadoSesion
 import com.poketienda.app.ui.componentes.Cargando
+import com.poketienda.app.ui.login.LoginPantalla
+import com.poketienda.app.ui.login.LoginViewModel
+import com.poketienda.app.ui.registro.RegistroPantalla
+import com.poketienda.app.ui.registro.RegistroViewModel
 import kotlinx.coroutines.launch
 
 /** Elige el grupo de pantallas según la sesión. Mientras se lee, no aparece el Login (RF-17). */
 @Composable
 fun NavegacionApp(sesion: EstadoSesion, contenedor: ContenedorApp) {
     val avisos = remember { SnackbarHostState() }
+    // Vive más que cada grupo: un aviso del Registro se sigue viendo al abrir Productos
+    val alcance = rememberCoroutineScope()
+    val avisar: (String) -> Unit = { mensaje -> alcance.launch { avisos.showSnackbar(mensaje) } }
     // Sin este fondo, al cambiar de pantalla se vería el de la ventana, que siempre es claro
     Surface(Modifier.fillMaxSize()) {
         when (sesion) {
             EstadoSesion.Cargando -> Cargando()
-            is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, avisos) }
+            is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, avisos, avisar) }
             is EstadoSesion.Activa -> Grupo { PantallasPrivadas(contenedor, avisos) }
         }
     }
@@ -52,9 +60,12 @@ private fun Grupo(contenido: @Composable () -> Unit) {
 }
 
 @Composable
-private fun PantallasPublicas(contenedor: ContenedorApp, avisos: SnackbarHostState) {
+private fun PantallasPublicas(
+    contenedor: ContenedorApp,
+    avisos: SnackbarHostState,
+    alConfirmar: (String) -> Unit,
+) {
     val navegador = rememberNavController()
-    val alcance = rememberCoroutineScope()
     NavHost(
         navController = navegador,
         startDestination = Rutas.LOGIN,
@@ -62,14 +73,25 @@ private fun PantallasPublicas(contenedor: ContenedorApp, avisos: SnackbarHostSta
         exitTransition = { fadeOut(tween(DURACION_MS)) },
     ) {
         composable(Rutas.LOGIN) {
-            LoginTemporal(
+            LoginPantalla(
+                viewModel = viewModel { LoginViewModel(contenedor.auth) },
                 avisos = avisos,
                 alRegistrarse = { navegador.abrir(Rutas.REGISTRO) },
-                alEntrarDePrueba = { alcance.launch { entrarDePrueba(contenedor.sesion) } },
             )
         }
-        composable(Rutas.REGISTRO) {
-            RegistroTemporal(avisos, alVolver = dropUnlessResumed { navegador.popBackStack() })
+        composable(Rutas.REGISTRO) { entrada ->
+            val entradaLogin = remember(entrada) { navegador.getBackStackEntry(Rutas.LOGIN) }
+            val login = viewModel(entradaLogin) { LoginViewModel(contenedor.auth) } // el que ya usa el Login
+            RegistroPantalla(
+                viewModel = viewModel { RegistroViewModel(contenedor.auth) },
+                avisos = avisos,
+                alVolver = dropUnlessResumed { navegador.popBackStack() },
+                alConfirmar = alConfirmar,
+                alFaltarEntrar = { correo ->
+                    login.prepararCon(correo)
+                    navegador.popBackStack(Rutas.LOGIN, inclusive = false)
+                },
+            )
         }
     }
 }

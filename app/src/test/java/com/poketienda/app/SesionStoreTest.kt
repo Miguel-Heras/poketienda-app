@@ -17,15 +17,15 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
+/** Guarda en memoria: abrir otro SesionStore con el mismo disco equivale a reabrir la app. */
+class DiscoFalso : DataStore<Preferences> {
+    override val data = MutableStateFlow(emptyPreferences())
+    override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
+        transform(data.value).also { data.value = it }
+}
+
 /** Sesión guardada, vencida y cerrada: RF-5 y RF-16 a RF-18. */
 class SesionStoreTest {
-
-    /** Guarda en memoria: abrir otro SesionStore con el mismo disco equivale a reabrir la app. */
-    private class DiscoFalso : DataStore<Preferences> {
-        override val data = MutableStateFlow(emptyPreferences())
-        override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
-            transform(data.value).also { data.value = it }
-    }
 
     private class DiscoDanado : DataStore<Preferences> {
         override val data: Flow<Preferences> = flow { throw IOException() }

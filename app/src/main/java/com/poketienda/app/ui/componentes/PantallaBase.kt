@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.poketienda.app.R
 import com.poketienda.app.ui.tema.TemaPokeTienda
 import com.poketienda.app.ui.tema.esOscuro
+import com.poketienda.app.ui.tema.fondoBarra
 
 /**
  * Estructura de todas las pantallas (RF-50). Sin [titulo] no hay barra superior, como en el Login;
@@ -54,7 +55,6 @@ fun PantallaBase(
     contenido: @Composable (PaddingValues) -> Unit,
 ) {
     val colores = MaterialTheme.colorScheme
-    val fondoBarra = if (colores.esOscuro) colores.primaryContainer else colores.primary
     val textoBarra = if (colores.esOscuro) colores.onPrimaryContainer else colores.onPrimary
 
     IconosBarraDeEstado(blancos = titulo != null || colores.esOscuro)
@@ -73,8 +73,8 @@ fun PantallaBase(
                     },
                     actions = acciones,
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = fondoBarra,
-                        scrolledContainerColor = fondoBarra,
+                        containerColor = colores.fondoBarra,
+                        scrolledContainerColor = colores.fondoBarra,
                         navigationIconContentColor = textoBarra,
                         titleContentColor = textoBarra,
                         actionIconContentColor = textoBarra,
