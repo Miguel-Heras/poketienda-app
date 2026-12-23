@@ -1,0 +1,9 @@
+# Plantilla de local.properties, que nunca se sube al repositorio.
+# Android Studio crea ese archivo con la línea sdk.dir: no la borres, solo agrega API_BASE_URL.
+#
+# La URL empieza con http:// o https://, termina en / y no lleva /api.
+# No uses localhost ni 127.0.0.1: en el celular apuntan al propio celular.
+#   Railway:                   https://TU-SERVICIO.up.railway.app/
+#   Backend local, celular:    http://IP-DE-TU-COMPUTADORA:8080/
+#   Backend local, emulador:   http://10.0.2.2:8080/
+API_BASE_URL=https://TU-SERVICIO.up.railway.app/
