@@ -1,0 +1,22 @@
+<!-- Dibujo propio. No se tiñe: lleva los colores de la paleta (plan.md, sección 7) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6,48a42,42 0,1 0,84 0a42,42 0,1 0,-84 0z" />
+    <path
+        android:fillColor="#B3261E"
+        android:pathData="M6,48A42,42 0,0 1,90 48z" />
+    <path
+        android:pathData="M6,48a42,42 0,1 0,84 0a42,42 0,1 0,-84 0zM6,48h84"
+        android:strokeWidth="6"
+        android:strokeColor="#201A19" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,48a11,11 0,1 0,22 0a11,11 0,1 0,-22 0z"
+        android:strokeWidth="6"
+        android:strokeColor="#201A19" />
+</vector>

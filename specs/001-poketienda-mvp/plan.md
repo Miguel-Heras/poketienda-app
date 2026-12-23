@@ -187,6 +187,10 @@ Todas las rutas empiezan por `api/`, **sin barra inicial**, porque la URL base t
 | `surfaceVariant` | `#F5DDDA` | `#534341` | `#534341` | `#D8C2BF` |
 | `error` | `#8C1D18` | `#FFFFFF` | `#F2B8B5` | `#601410` |
 
+- **Barra superior:** roja en los dos temas. En claro usa `primary` con texto blanco; en oscuro, `primaryContainer`.
+- **Tonos que la tabla no define** (tarjetas, diálogos, barra inferior y bordes): se mezclan `surface`, `surfaceVariant` y `onSurfaceVariant`, porque los que trae Material son morados.
+- **Tarjetas:** esquinas de 16 dp, definidas una sola vez en `Tema.kt`.
+
 Espaciados: 16 dp en los bordes, 12 dp entre tarjetas y 8 dp dentro de ellas.
 
 ## 8. Decisiones técnicas

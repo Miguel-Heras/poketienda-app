@@ -44,7 +44,7 @@ Bloquea a todas las pantallas.
 | T-07 | Retrofit, DTO, interceptor y traducción de errores | RF-4, RF-5, RF-49 | T-06 | `data/red/` | `RedTest` pasa. Pasó el 23/12 (10 pruebas). PR #1. | ✅ |
 | T-08 | `SesionStore` y lectura de `exp` | RF-16 a RF-18 | T-05 | `data/sesion/` | `JwtTest` pasa y la sesión sigue ahí al reabrir la app. Pasó el 23/12: `JwtTest` y `SesionStoreTest` (10 pruebas) y la sesión en un celular con Android 14. Falta el PR. | 🔄 |
 | T-09 | Vector Drawables e ícono de la app | RF-51 | T-05 | `res/drawable/` | Están todos los de `docs/recursos-graficos.md`. Pasó el 23/12 (24 vectores). Falta el PR. | 🔄 |
-| T-10 | Tema y componentes compartidos | RF-46, RF-47, RF-51, RF-52 | T-09 | `ui/tema/`, `ui/componentes/` | Cada componente tiene su `@Preview` en claro y oscuro. | ⬜ |
+| T-10 | Tema y componentes compartidos | RF-46, RF-47, RF-51, RF-52 | T-09 | `ui/tema/`, `ui/componentes/` | Cada componente tiene su `@Preview` en claro y oscuro. Pasó el 23/12, revisado también en un celular. Falta el PR. | 🔄 |
 | T-11 | Navegación, barra inferior y `ContenedorApp` | RF-17, RF-45, RF-50 | T-08, T-10 | `ui/navegacion/`, `MainActivity.kt`, `PokeTiendaApp.kt` | Se navega entre pantallas vacías y Atrás no regresa a una pantalla privada. | ⬜ |
 
 ## Fase 2 · Pantallas
