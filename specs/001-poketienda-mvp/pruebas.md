@@ -38,25 +38,25 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF01-01 | Correcto | 1. Cambiar `API_BASE_URL` en `local.properties`. 2. Compilar. 3. Buscar `http` en `app/src/main/java`. | La app usa la URL nueva y no hay ninguna URL de la API en el código. | ⬜ |
 | CP-RF02-01 | Error | Compilar tres veces: sin `API_BASE_URL`, sin `/` final y con `http://localhost:8080/`. | Las tres se detienen con un mensaje que dice cómo corregirlo. | ✅ 23/12 |
 | CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ |
-| CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ⬜ |
+| CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ✅ 23/12 |
 | CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ |
-| CP-RF06-01 | Correcto | Abrir el Login con internet, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ⬜ |
+| CP-RF06-01 | Correcto | Abrir el Login con internet, apagar el Wi-Fi, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ✅ 23/12 |
 | CP-RF07-01 | Límite | Agregar temporalmente `delay(8_000)` al listar en `ProductoRepositorio` y abrir Productos. | A los 5 segundos aparece "El servidor está despertando…". Al final carga la lista. | ⬜ |
 
 ## 3. Login, registro y sesión (RF-8 a RF-18)
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF08-01 | Correcto | Iniciar sesión con datos correctos. | Abre Productos. | ⬜ |
-| CP-RF09-01 | Error | Enviar vacío y luego con el correo `abc`. | Error bajo cada campo. No sale ninguna petición en Logcat. | ⬜ |
-| CP-RF10-01 | Error | Correo existente con contraseña incorrecta. | "Credenciales inválidas" en el Login. El correo sigue escrito y no aparece el aviso de sesión vencida. | ⬜ |
+| CP-RF08-01 | Correcto | Iniciar sesión con datos correctos. | Abre Productos. | ✅ 23/12 |
+| CP-RF09-01 | Error | Enviar vacío y luego con el correo `abc`. | Error bajo cada campo. No sale ninguna petición en Logcat. | ✅ 23/12 |
+| CP-RF10-01 | Error | Correo existente con contraseña incorrecta. | "Credenciales inválidas" en el Login. El correo sigue escrito y no aparece el aviso de sesión vencida. | ✅ 23/12 |
 | CP-RF11-01 | Error | Fallar la contraseña 11 veces. | "Demasiados intentos fallidos. Intenta de nuevo en unos minutos". | ⬜ |
-| CP-RF12-01 | Correcto | Abrir Registro, escribir la contraseña y tocar el ojo. | La contraseña se muestra y se oculta. | ⬜ |
-| CP-RF13-01 | Correcto | Registrar una cuenta nueva. | Entra directo a Productos. En Perfil aparece como Vendedor. | ⬜ |
-| CP-RF14-01 | Error | Registrar con nombre de solo espacios, correo `abc` y contraseña de 7 caracteres. | Un error bajo cada campo. No se envía nada. | ⬜ |
-| CP-RF15-01 | Error | Registrar un correo existente, escrito en mayúsculas. | "El email ya está registrado". Los datos siguen escritos. | ⬜ |
-| CP-RF16-01 | Correcto | Iniciar sesión, cerrar la app desde recientes y abrirla. | Entra directo a Productos y Perfil conserva los datos. | ⬜ |
-| CP-RF17-01 | Correcto | Repetir CP-RF16-01 mirando el arranque. | Se ve la pantalla de carga; el Login no aparece ni un instante. | ⬜ |
+| CP-RF12-01 | Correcto | Abrir Registro, escribir la contraseña y tocar el ojo. | La contraseña se muestra y se oculta. | ✅ 23/12 |
+| CP-RF13-01 | Correcto | Registrar una cuenta nueva. | Entra directo a Productos. En Perfil aparece como Vendedor. | ⬜ El 23/12 entró directo a Productos. Falta ver el rol en Perfil (T-14). |
+| CP-RF14-01 | Error | Registrar con nombre de solo espacios, correo `abc` y contraseña de 7 caracteres. | Un error bajo cada campo. No se envía nada. | ✅ 23/12 |
+| CP-RF15-01 | Error | Registrar un correo existente, escrito en mayúsculas. | "El email ya está registrado". Los datos siguen escritos. | ✅ 23/12 |
+| CP-RF16-01 | Correcto | Iniciar sesión, cerrar la app desde recientes y abrirla. | Entra directo a Productos y Perfil conserva los datos. | ⬜ El 23/12 entró directo a Productos. Falta Perfil (T-14). |
+| CP-RF17-01 | Correcto | Repetir CP-RF16-01 mirando el arranque. | Se ve la pantalla de carga; el Login no aparece ni un instante. | ✅ 23/12 |
 | CP-RF18-01 | Límite | Con sesión abierta, mandar la app a segundo plano, simular token vencido y volver. | Muestra el Login con el aviso de sesión vencida. | ⬜ |
 
 ## 4. Catálogo (RF-19 a RF-23)

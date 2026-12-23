@@ -1,5 +1,9 @@
 # Spec 001 — PokéTienda: app Android de inventario
 
+**Versión 1.4** — 23 de diciembre de 2026. Cambio: el docente exige Java 17 y Retrofit 2 (*Requisitos no funcionales*).
+
+**Versión 1.3** — 23 de diciembre de 2026. Cambio: el indicador de carga es una Pokébola girando y no un `CircularProgressIndicator` (RF-46).
+
 **Versión 1.2** — 23 de diciembre de 2026. Cambio: la API y su base de datos se publican en Railway, no en AWS (D9).
 
 **Versión 1.1** — 22 de diciembre de 2026. Cambios: el producto tiene descripción (D3), el token se queda en 1 hora (D2) y la API se publica en AWS.
@@ -127,7 +131,7 @@ Entre corchetes va la historia de la que sale cada requisito. EL SISTEMA es la a
 
 ### Comportamiento transversal
 
-- **RF-46 [Todas]:** EL SISTEMA maneja cuatro estados en cada pantalla que consulta la API: **Cargando** (`CircularProgressIndicator`), **Éxito**, **Vacío** (ícono, mensaje y botón) y **Error** (mensaje y botón **Reintentar**). En detalle y formularios, el estado vacío no aplica.
+- **RF-46 [Todas]:** EL SISTEMA maneja cuatro estados en cada pantalla que consulta la API: **Cargando** (una Pokébola girando), **Éxito**, **Vacío** (ícono, mensaje y botón) y **Error** (mensaje y botón **Reintentar**). En detalle y formularios, el estado vacío no aplica.
 - **RF-47 [Todas]:** MIENTRAS una petición de escritura está en curso, EL SISTEMA deshabilita su botón y muestra progreso, para evitar envíos duplicados.
 - **RF-48 [Todas]:** CUANDO se crea, edita o elimina algo, EL SISTEMA lo confirma con un `Snackbar`.
 - **RF-49 [Todas]:** EL SISTEMA muestra los errores según la tabla *Códigos de error*.
@@ -275,6 +279,7 @@ El límite de 2 decimales lo pone la app; el backend no lo exige.
 ## Requisitos no funcionales
 
 - **Tecnología:** Kotlin, Jetpack Compose, Material 3, Retrofit, Gson, OkHttp, corrutinas, DataStore y Coil. Las versiones están en `plan.md`, sección 11.
+- **Restricciones del docente (obligatorias):** Java 17, con `sourceCompatibility` y `targetCompatibility` en `VERSION_17`, y Retrofit 2.x. No se usa Retrofit 3.
 - **Compatibilidad:** Android 8.0 (API 26) en adelante, solo en vertical y en teléfonos.
 - **`targetSdk 36`:** desde el 37, Android 17 exige pedir el permiso `ACCESS_LOCAL_NETWORK` para conectarse a una IP local. Con el 36 no hace falta.
 - **Idioma y formato:** español de México. Precios en pesos (`$299.90`).
