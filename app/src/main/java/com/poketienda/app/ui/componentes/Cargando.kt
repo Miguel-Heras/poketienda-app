@@ -36,12 +36,22 @@ import kotlinx.coroutines.delay
 /** Estado de carga de una pantalla (RF-46). A los 5 segundos agrega el texto de RF-7. */
 @Composable
 fun Cargando(modifier: Modifier = Modifier) {
-    var tarda by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(5_000)
-        tarda = true
+    ContenidoCargando(tarda = tardaMucho(cargando = true), modifier)
+}
+
+const val TEXTO_DESPERTANDO = "El servidor está despertando. Espera un momento"
+
+/** Pasa a `true` cuando [cargando] lleva 5 segundos seguidos (RF-7). */
+@Composable
+fun tardaMucho(cargando: Boolean): Boolean {
+    var tarda by remember(cargando) { mutableStateOf(false) }
+    LaunchedEffect(cargando) {
+        if (cargando) {
+            delay(5_000)
+            tarda = true
+        }
     }
-    ContenidoCargando(tarda, modifier)
+    return tarda
 }
 
 @Composable
@@ -54,7 +64,7 @@ private fun ContenidoCargando(tarda: Boolean, modifier: Modifier = Modifier) {
         PokebolaGirando(tamano = 64.dp)
         if (tarda) {
             Text(
-                text = "El servidor está despertando. Espera un momento",
+                text = TEXTO_DESPERTANDO,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyLarge,

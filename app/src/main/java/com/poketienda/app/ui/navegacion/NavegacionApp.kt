@@ -12,11 +12,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
@@ -26,7 +26,8 @@ import androidx.navigation.navArgument
 import com.poketienda.app.ContenedorApp
 import com.poketienda.app.data.sesion.EstadoSesion
 import com.poketienda.app.ui.componentes.Cargando
-import kotlinx.coroutines.launch
+import com.poketienda.app.ui.login.LoginPantalla
+import com.poketienda.app.ui.login.LoginViewModel
 
 /** Elige el grupo de pantallas según la sesión. Mientras se lee, no aparece el Login (RF-17). */
 @Composable
@@ -54,7 +55,6 @@ private fun Grupo(contenido: @Composable () -> Unit) {
 @Composable
 private fun PantallasPublicas(contenedor: ContenedorApp, avisos: SnackbarHostState) {
     val navegador = rememberNavController()
-    val alcance = rememberCoroutineScope()
     NavHost(
         navController = navegador,
         startDestination = Rutas.LOGIN,
@@ -62,10 +62,10 @@ private fun PantallasPublicas(contenedor: ContenedorApp, avisos: SnackbarHostSta
         exitTransition = { fadeOut(tween(DURACION_MS)) },
     ) {
         composable(Rutas.LOGIN) {
-            LoginTemporal(
+            LoginPantalla(
+                viewModel = viewModel { LoginViewModel(contenedor.auth) },
                 avisos = avisos,
                 alRegistrarse = { navegador.abrir(Rutas.REGISTRO) },
-                alEntrarDePrueba = { alcance.launch { entrarDePrueba(contenedor.sesion) } },
             )
         }
         composable(Rutas.REGISTRO) {

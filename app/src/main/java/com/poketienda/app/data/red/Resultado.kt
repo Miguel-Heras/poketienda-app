@@ -16,6 +16,9 @@ sealed interface Resultado<out T> {
 const val SIN_CONEXION = 0
 const val TIEMPO_AGOTADO = -1
 
+/** Un 200 al que le falta lo indispensable, o que no se puede leer. */
+val RESPUESTA_INESPERADA = Resultado.Error(SIN_CONEXION, "El servidor respondió algo inesperado")
+
 /** Envuelve cada llamada a la API y traduce sus fallos según *Códigos de error* de la spec (RF-49). */
 suspend fun <T> llamarApi(bloque: suspend () -> T): Resultado<T> = try {
     Resultado.Exito(bloque())
@@ -26,7 +29,7 @@ suspend fun <T> llamarApi(bloque: suspend () -> T): Resultado<T> = try {
 } catch (e: IOException) {
     Resultado.Error(SIN_CONEXION, "No se pudo conectar al servidor")
 } catch (e: JsonParseException) {
-    Resultado.Error(SIN_CONEXION, "El servidor respondió algo inesperado")
+    RESPUESTA_INESPERADA
 }
 
 private data class CuerpoError(val mensaje: String?)

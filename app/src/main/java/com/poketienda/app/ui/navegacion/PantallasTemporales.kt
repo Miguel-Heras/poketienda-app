@@ -13,43 +13,17 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.poketienda.app.BuildConfig
 import com.poketienda.app.R
-import com.poketienda.app.data.sesion.SesionStore
-import com.poketienda.app.modelo.Usuario
 import com.poketienda.app.ui.componentes.BotonCarga
 import com.poketienda.app.ui.componentes.PantallaBase
-import java.util.Base64
 
-// TEMPORAL: pantallas vacías para probar la navegación (T-11). Cada tarea de T-12 a T-21 reemplaza
+// TEMPORAL: pantallas vacías para probar la navegación (T-11). Cada tarea de T-13 a T-22 reemplaza
 // la suya, y este archivo se borra con la última. Nada de aquí consulta la API.
-
-/**
- * Entra sin Login. Se quita en T-12 y solo aparece en la versión de depuración.
- * El token es inventado: la API lo rechaza con un 401. Vence en 1 hora, como los reales.
- */
-suspend fun entrarDePrueba(sesion: SesionStore) {
-    val exp = System.currentTimeMillis() / 1000 + 3600
-    val contenido = Base64.getUrlEncoder().withoutPadding().encodeToString("""{"exp":$exp}""".toByteArray())
-    sesion.guardar("prueba.$contenido.prueba", Usuario("prueba", "Usuario de prueba", "prueba@correo.com", "VENDEDOR"))
-}
-
-@Composable
-fun LoginTemporal(avisos: SnackbarHostState, alRegistrarse: () -> Unit, alEntrarDePrueba: () -> Unit) {
-    PantallaBase(titulo = null, avisos = avisos) { margenes ->
-        Centrado(margenes) {
-            Text("Login (T-12)")
-            TextButton(onClick = alRegistrarse) { Text("Crear una cuenta") }
-            if (BuildConfig.DEBUG) BotonCarga("Entrar de prueba", alEntrarDePrueba)
-        }
-    }
-}
 
 @Composable
 fun RegistroTemporal(avisos: SnackbarHostState, alVolver: () -> Unit) {

@@ -42,16 +42,16 @@ Bloquea a todas las pantallas.
 | T-05 | Proyecto en Android Studio (Empty Activity, `com.poketienda.app`), repositorio y `.gitignore` | — | — | Raíz, `gradle/libs.versions.toml` | Abre en el celular con las versiones de la sección 11 del plan; `local.properties` y `*.jks` están ignorados. | ✅ |
 | T-06 | `API_BASE_URL`, manifiesto y `local.properties.example` | RF-1 a RF-3 | T-05 | `app/build.gradle.kts`, `AndroidManifest.xml` | CP-RF01-01, CP-RF02-01 y CP-RF03-01 pasan. Pasó CP-RF02-01; los otros dos necesitan el Login (T-12). | 🔄 |
 | T-07 | Retrofit, DTO, interceptor y traducción de errores | RF-4, RF-5, RF-49 | T-06 | `data/red/` | `RedTest` pasa. Pasó el 23/12 (10 pruebas). PR #1. | ✅ |
-| T-08 | `SesionStore` y lectura de `exp` | RF-16 a RF-18 | T-05 | `data/sesion/` | `JwtTest` pasa y la sesión sigue ahí al reabrir la app. Pasó el 23/12: `JwtTest` y `SesionStoreTest` (10 pruebas) y la sesión en un celular con Android 14. Falta el PR. | 🔄 |
-| T-09 | Vector Drawables e ícono de la app | RF-51 | T-05 | `res/drawable/` | Están todos los de `docs/recursos-graficos.md`. Pasó el 23/12 (24 vectores). Falta el PR. | 🔄 |
-| T-10 | Tema y componentes compartidos | RF-46, RF-47, RF-51, RF-52 | T-09 | `ui/tema/`, `ui/componentes/` | Cada componente tiene su `@Preview` en claro y oscuro. Pasó el 23/12, revisado también en un celular. Falta el PR. | 🔄 |
-| T-11 | Navegación, barra inferior y `ContenedorApp` | RF-17, RF-45, RF-50 | T-08, T-10 | `ui/navegacion/`, `MainActivity.kt`, `PokeTiendaApp.kt` | Se navega entre pantallas vacías y Atrás no regresa a una pantalla privada. Pasó el 23/12 en un celular, con pantallas y sesión temporales. Falta el PR. | 🔄 |
+| T-08 | `SesionStore` y lectura de `exp` | RF-16 a RF-18 | T-05 | `data/sesion/` | `JwtTest` pasa y la sesión sigue ahí al reabrir la app. Pasó el 23/12: `JwtTest` y `SesionStoreTest` (10 pruebas) y la sesión en un celular con Android 14. PR #2. | ✅ |
+| T-09 | Vector Drawables e ícono de la app | RF-51 | T-05 | `res/drawable/` | Están todos los de `docs/recursos-graficos.md`. Pasó el 23/12 (24 vectores). PR #2. | ✅ |
+| T-10 | Tema y componentes compartidos | RF-46, RF-47, RF-51, RF-52 | T-09 | `ui/tema/`, `ui/componentes/` | Cada componente tiene su `@Preview` en claro y oscuro. Pasó el 23/12, revisado también en un celular. PR #2. | ✅ |
+| T-11 | Navegación, barra inferior y `ContenedorApp` | RF-17, RF-45, RF-50 | T-08, T-10 | `ui/navegacion/`, `MainActivity.kt`, `PokeTiendaApp.kt` | Se navega entre pantallas vacías y Atrás no regresa a una pantalla privada. Pasó el 23/12 en un celular, con pantallas y sesión temporales. PR #2. | ✅ |
 
 ## Fase 2 · Pantallas
 
 | ID | Tarea | Historia | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|---|
-| T-12 | Login con indicador del servidor | H1, H10 | RF-6 a RF-11 | T-07, T-11 | CP-RF06-01 a CP-RF11-01 pasan. | ⬜ |
+| T-12 | Login con indicador del servidor | H1, H10 | RF-6 a RF-11 | T-07, T-11 | CP-RF06-01 a CP-RF11-01 pasan. El 23/12 pasaron CP-RF06-01, CP-RF08-01, CP-RF09-01 y CP-RF10-01 en un celular. Faltan CP-RF11-01 y CP-RF07-01, que necesita la lista de productos (T-18). | 🔄 |
 | T-13 | Registro con entrada automática | H2 | RF-12 a RF-15 | T-12 | CP-RF12-01 a CP-RF15-01 pasan. | ⬜ |
 | T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. | ⬜ |
 | T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. | ⬜ |
