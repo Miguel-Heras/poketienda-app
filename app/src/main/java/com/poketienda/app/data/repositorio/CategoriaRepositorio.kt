@@ -59,8 +59,8 @@ class CategoriaRepositorio(private val api: CategoriaApi) {
     private fun enOrden(recibidas: List<CategoriaDto?>): List<Categoria> =
         recibidas.mapNotNull { it?.aModelo() }
             .sortedWith(compareBy(Collator.getInstance(Locale.forLanguageTag("es"))) { it.nombre })
-
-    // Sin id no se podría editar ni elegir en un producto
-    private fun CategoriaDto.aModelo(): Categoria? =
-        id?.let { Categoria(it, nombre.orEmpty(), descripcion.orEmpty(), codigoPasillo.orEmpty()) }
 }
+
+// Sin id no se podría editar ni elegir en un producto
+internal fun CategoriaDto.aModelo(): Categoria? =
+    id?.let { Categoria(it, nombre.orEmpty(), descripcion.orEmpty(), codigoPasillo.orEmpty()) }

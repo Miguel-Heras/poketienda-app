@@ -35,6 +35,8 @@ import com.poketienda.app.ui.login.LoginPantalla
 import com.poketienda.app.ui.login.LoginViewModel
 import com.poketienda.app.ui.perfil.PerfilPantalla
 import com.poketienda.app.ui.perfil.PerfilViewModel
+import com.poketienda.app.ui.productos.ProductosPantalla
+import com.poketienda.app.ui.productos.ProductosViewModel
 import com.poketienda.app.ui.registro.RegistroPantalla
 import com.poketienda.app.ui.registro.RegistroViewModel
 import kotlinx.coroutines.launch
@@ -125,8 +127,10 @@ private fun PantallasPrivadas(
         exitTransition = { if (entrePestanas()) ExitTransition.None else fadeOut(tween(DURACION_MS)) },
     ) {
         composable(Rutas.PRODUCTOS) {
-            ProductosTemporal(
+            ProductosPantalla(
+                viewModel = viewModel { ProductosViewModel(contenedor.productos, contenedor.categorias) },
                 avisos = avisos,
+                alAvisar = alAvisar,
                 barraInferior = { BarraInferior(Pestana.PRODUCTOS, navegador::irA) },
                 alAbrir = { id -> navegador.abrir(Rutas.detalle(id)) },
                 alAgregar = { navegador.abrir(Rutas.formulario()) },

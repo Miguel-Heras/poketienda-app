@@ -5,10 +5,12 @@ import android.content.Context
 import com.poketienda.app.data.red.AuthApi
 import com.poketienda.app.data.red.AuthInterceptor
 import com.poketienda.app.data.red.CategoriaApi
+import com.poketienda.app.data.red.ProductoApi
 import com.poketienda.app.data.red.SaludApi
 import com.poketienda.app.data.red.crearRetrofit
 import com.poketienda.app.data.repositorio.AuthRepositorio
 import com.poketienda.app.data.repositorio.CategoriaRepositorio
+import com.poketienda.app.data.repositorio.ProductoRepositorio
 import com.poketienda.app.data.sesion.SesionStore
 import com.poketienda.app.data.sesion.almacenSesion
 import kotlinx.coroutines.CoroutineScope
@@ -37,4 +39,6 @@ class ContenedorApp(contexto: Context) {
     )
 
     val categorias = CategoriaRepositorio(retrofit.create(CategoriaApi::class.java))
+
+    val productos = ProductoRepositorio(retrofit.create(ProductoApi::class.java))
 }
