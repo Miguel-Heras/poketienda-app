@@ -16,7 +16,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
-/** Productos: RF-19 y RF-22. */
+/** Productos: RF-19, RF-22, RF-24 y RF-27. */
 class ProductoRepositorioTest {
 
     private val servidor = MockWebServer()
@@ -32,7 +32,8 @@ class ProductoRepositorioTest {
     @After
     fun cerrar() = servidor.close()
 
-    private fun responder(cuerpo: String) = servidor.enqueue(MockResponse.Builder().code(200).body(cuerpo).build())
+    private fun responder(cuerpo: String, codigo: Int = 200) =
+        servidor.enqueue(MockResponse.Builder().code(codigo).body(cuerpo).build())
 
     @Test
     fun `convierte todos los campos y respeta el orden de la API`() = runBlocking {
@@ -79,5 +80,23 @@ class ProductoRepositorioTest {
 
         responder("""{"exito":true}""")
         assertEquals(RESPUESTA_INESPERADA, productos.listar())
+    }
+
+    @Test
+    fun `el detalle pide un solo producto y acepta que falten datos`() = runBlocking {
+        responder("""{"exito":true,"producto":{"_id":"p1","nombre":"Taza","precio":10,"stock":2,"categoriaId":null}}""")
+
+        assertEquals(Resultado.Exito(Producto("p1", "Taza", "", "", 10.0, 2)), productos.obtener("p1"))
+        val peticion = servidor.takeRequest()
+        assertEquals("GET /api/productos/obtenerUno/p1", "${peticion.method} ${peticion.url.encodedPath}")
+    }
+
+    @Test
+    fun `un producto borrado da el 404 de la API`() = runBlocking {
+        responder("""{"exito":false,"mensaje":"Producto no encontrado"}""", codigo = 404)
+        assertEquals(Resultado.Error(404, "Producto no encontrado"), productos.obtener("p1"))
+
+        responder("""{"exito":true}""")
+        assertEquals(RESPUESTA_INESPERADA, productos.obtener("p1"))
     }
 }

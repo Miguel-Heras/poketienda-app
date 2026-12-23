@@ -56,10 +56,10 @@ Bloquea a todas las pantallas.
 | T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. Pasaron el 23/12 en un celular. PR #5. | ✅ |
 | T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. El 23/12 pasó CP-RF18-01 en un celular. PR #5. Falta CP-RF05-01, que necesita guardar un producto (T-21). | 🔄 |
 | T-16 | Categorías: lista y alta | H8 | RF-37, RF-38, RF-41 | T-12 | CP-RF37-01 a CP-RF38-02 y CP-RF41-01 pasan. Pasaron el 23/12 en un celular. PR #6. | ✅ |
-| T-17 | Categorías: editar y eliminar según el rol | H8 | RF-39, RF-40, RF-42, RF-43 | T-16 | CP-RF39-01 a CP-RF40-02, CP-RF42-01 y CP-RF43-01 pasan. El 23/12 pasaron CP-RF39-01, CP-RF40-01 y CP-RF40-02 en un celular. PR #6. Faltan CP-RF42-01 y CP-RF43-01, que necesitan el detalle (T-20). | 🔄 |
-| T-18 | Catálogo: lista, recarga y estado vacío | H4 | RF-19, RF-21 a RF-23 | T-12 | CP-RF19-01 y CP-RF21-01 a CP-RF23-01 pasan. El 23/12 pasaron CP-RF19-01 y CP-RF21-01 a CP-RF22-02 en un celular. Falta CP-RF23-01, que necesita el formulario (T-21). | 🔄 |
-| T-19 | Catálogo: búsqueda y chips | H4 | RF-20 | T-18, T-16 | `FiltrosTest` y CP-RF20-01 pasan. Pasaron el 23/12, CP-RF20-01 en un celular. Falta el PR. | 🔄 |
-| T-20 | Detalle con datos de PokéAPI | H5 | RF-24, RF-25, RF-27 | T-18 | CP-RF24-01, CP-RF25-01 y CP-RF27-01 pasan. | ⬜ |
+| T-17 | Categorías: editar y eliminar según el rol | H8 | RF-39, RF-40, RF-42, RF-43 | T-16 | CP-RF39-01 a CP-RF40-02, CP-RF42-01 y CP-RF43-01 pasan. El 23/12 pasaron CP-RF39-01, CP-RF40-01 y CP-RF40-02 en un celular. PR #6. Faltan CP-RF42-01, que necesita crear un producto (T-21), y CP-RF43-01, que necesita eliminarlo (T-23). | 🔄 |
+| T-18 | Catálogo: lista, recarga y estado vacío | H4 | RF-19, RF-21 a RF-23 | T-12 | CP-RF19-01 y CP-RF21-01 a CP-RF23-01 pasan. El 23/12 pasaron CP-RF19-01 y CP-RF21-01 a CP-RF22-02 en un celular. PR #7. Falta CP-RF23-01, que necesita el formulario (T-21). | 🔄 |
+| T-19 | Catálogo: búsqueda y chips | H4 | RF-20 | T-18, T-16 | `FiltrosTest` y CP-RF20-01 pasan. Pasaron el 23/12, CP-RF20-01 en un celular. PR #7. | ✅ |
+| T-20 | Detalle con datos de PokéAPI | H5 | RF-24, RF-25, RF-27 | T-18 | CP-RF24-01, CP-RF25-01 y CP-RF27-01 pasan. Pasaron el 23/12 en un celular. El botón Eliminar solo avisa hasta T-23. Falta el PR. | 🔄 |
 | T-21 | Formulario: alta | H6 | RF-28 a RF-32, RF-34 a RF-36 | T-16, T-18 | `ValidacionesTest` y los casos de esos RF pasan. | ⬜ |
 | T-22 | Formulario: edición | H6 | RF-28, RF-29, RF-33 | T-20, T-21 | CP-RF28-01, CP-RF29-02 y CP-RF33-01 pasan. | ⬜ |
 | T-23 | Eliminar producto con confirmación | H7 | RF-26, RF-42 | T-20 | CP-RF26-01 y CP-RF42-01 pasan. | ⬜ |

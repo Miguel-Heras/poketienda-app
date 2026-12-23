@@ -75,11 +75,11 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF24-01 | Correcto | Tocar "Peluche de Pikachu". | Imagen grande, "Peluche oficial de 30 cm", `$299.90`, stock 15, Peluches, pasillo A1, Estante 3, pikachu, n.º 25 y tipo Eléctrico. | ⬜ |
-| CP-RF24-02 | Límite | Crear un producto sin descripción y abrir su detalle. | No aparece un hueco ni la palabra "null". | ⬜ |
-| CP-RF25-01 | Correcto | Abrir el mismo detalle como `ADMIN` y como `VENDEDOR`. | `ADMIN`: Editar y Eliminar. `VENDEDOR`: solo Editar. | ⬜ |
+| CP-RF24-01 | Correcto | Tocar "Peluche de Pikachu". | Imagen grande, "Peluche oficial de 30 cm", `$299.90`, stock 15, Peluches, pasillo A1, Estante 3, pikachu, n.º 25 y tipo Eléctrico. | ✅ 23/12 |
+| CP-RF24-02 | Límite | Crear un producto sin descripción y abrir su detalle. | No aparece un hueco ni la palabra "null". | ✅ 23/12 |
+| CP-RF25-01 | Correcto | Abrir el mismo detalle como `ADMIN` y como `VENDEDOR`. | `ADMIN`: Editar y Eliminar. `VENDEDOR`: solo Editar. | ✅ 23/12 |
 | CP-RF26-01 | Correcto | Como `ADMIN`, tocar Eliminar, cancelar, y luego eliminar y confirmar. | Cancelar no borra nada. Al confirmar regresa al catálogo sin el producto y muestra "Producto eliminado correctamente". | ⬜ |
-| CP-RF27-01 | Error | Ver la lista, borrar un producto desde Postman y tocar su tarjeta. | "Producto no encontrado" con botón para volver al catálogo. | ⬜ |
+| CP-RF27-01 | Error | Ver la lista, borrar un producto desde Postman y tocar su tarjeta. | "Producto no encontrado" con botón para volver al catálogo. | ✅ 23/12 |
 
 ## 6. Formulario de producto (RF-28 a RF-36)
 
@@ -108,7 +108,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ✅ 23/12 |
 | CP-RF40-02 | Error | Como `ADMIN`, eliminar una categoría con productos. | "No se puede eliminar la categoría porque tiene productos asociados". Sigue en la lista. | ✅ 23/12 |
 | CP-RF41-01 | Error | Crear "peluches" cuando ya existe "Peluches". | Mensaje del backend dentro de la hoja. Los datos siguen escritos. | ✅ 23/12 |
-| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías. Falta el detalle del producto (T-20). |
+| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías y en el detalle. Falta crear un producto (T-21). |
 | CP-RF43-01 | Error | Entrar como `ADMIN`, cambiar esa cuenta a `VENDEDOR` en la base y eliminar un producto. | Mensaje de permiso y "Si cambiaron tu rol, vuelve a iniciar sesión". La sesión sigue abierta. | ⬜ |
 
 ## 8. Perfil y comportamiento general (RF-44 a RF-52)

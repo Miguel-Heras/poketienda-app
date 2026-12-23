@@ -65,7 +65,7 @@ frontend/
         │       │   ├── navegacion/        Rutas.kt · NavegacionApp.kt · BarraInferior.kt
         │       │   ├── tema/              Color.kt · Tema.kt · Tipografia.kt
         │       │   ├── componentes/       PantallaBase · Cargando · EstadoVacio · EstadoError · DialogoConfirmar
-        │       │   │                      CampoTexto · BotonCarga · SpritePokemon · MensajesFormulario
+        │       │   │                      CampoTexto · BotonCarga · Dato · SpritePokemon · MensajesFormulario
         │       │   ├── login/             LoginPantalla · LoginViewModel · IndicadorServidor
         │       │   ├── registro/          RegistroPantalla · RegistroViewModel
         │       │   ├── productos/         ProductosPantalla · ProductosViewModel · TarjetaProducto

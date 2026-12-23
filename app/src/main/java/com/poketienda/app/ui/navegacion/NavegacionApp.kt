@@ -31,6 +31,8 @@ import com.poketienda.app.data.sesion.EstadoSesion
 import com.poketienda.app.ui.categorias.CategoriasPantalla
 import com.poketienda.app.ui.categorias.CategoriasViewModel
 import com.poketienda.app.ui.componentes.Cargando
+import com.poketienda.app.ui.detalle.DetallePantalla
+import com.poketienda.app.ui.detalle.DetalleViewModel
 import com.poketienda.app.ui.login.LoginPantalla
 import com.poketienda.app.ui.login.LoginViewModel
 import com.poketienda.app.ui.perfil.PerfilPantalla
@@ -138,11 +140,14 @@ private fun PantallasPrivadas(
         }
         composable(Rutas.DETALLE) { entrada ->
             val id = entrada.arguments?.getString("id").orEmpty()
-            DetalleTemporal(
-                id = id,
+            DetallePantalla(
+                viewModel = viewModel { DetalleViewModel(contenedor.productos, id) },
+                esAdmin = esAdmin,
                 avisos = avisos,
+                alAvisar = alAvisar,
                 alVolver = dropUnlessResumed { navegador.popBackStack() },
                 alEditar = { navegador.abrir(Rutas.formulario(id)) },
+                alEliminar = { alAvisar("Eliminar productos se agrega en T-23") }, // TEMPORAL: no llama a la API
             )
         }
         composable(Rutas.FORMULARIO, arguments = listOf(navArgument("id") { nullable = true })) { entrada ->

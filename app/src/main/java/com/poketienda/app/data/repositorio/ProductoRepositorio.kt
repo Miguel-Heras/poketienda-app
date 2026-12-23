@@ -16,6 +16,11 @@ class ProductoRepositorio(private val api: ProductoApi) {
             r.datos.productos?.let { lista -> Resultado.Exito(lista.mapNotNull { it?.aModelo() }) } ?: RESPUESTA_INESPERADA
     }
 
+    suspend fun obtener(id: String): Resultado<Producto> = when (val r = llamarApi { api.obtener(id) }) {
+        is Resultado.Error -> r
+        is Resultado.Exito -> r.datos.producto?.aModelo()?.let { Resultado.Exito(it) } ?: RESPUESTA_INESPERADA
+    }
+
     // Sin id no se podría abrir su detalle
     private fun ProductoDto.aModelo(): Producto? = id?.let {
         Producto(

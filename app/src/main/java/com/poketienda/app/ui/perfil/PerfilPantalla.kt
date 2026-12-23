@@ -1,6 +1,5 @@
 package com.poketienda.app.ui.perfil
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,9 +12,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -23,8 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -32,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.poketienda.app.R
 import com.poketienda.app.modelo.Usuario
 import com.poketienda.app.ui.componentes.BotonCarga
+import com.poketienda.app.ui.componentes.Dato
 import com.poketienda.app.ui.componentes.PantallaBase
 import com.poketienda.app.ui.tema.TemaPokeTienda
 import com.poketienda.app.util.inicial
@@ -92,17 +87,6 @@ private fun Inicial(nombre: String) {
             style = MaterialTheme.typography.displaySmall,
         )
     }
-}
-
-@Composable
-private fun Dato(etiqueta: String, valor: String, @DrawableRes icono: Int, detalle: String? = null) {
-    ListItem(
-        headlineContent = { Text(valor) },
-        overlineContent = { Text(etiqueta) },
-        supportingContent = detalle?.let { { Text(it) } },
-        leadingContent = { Icon(painterResource(icono), contentDescription = null) },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent), // se ve el fondo de la tarjeta
-    )
 }
 
 @Composable
