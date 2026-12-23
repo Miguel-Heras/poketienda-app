@@ -19,10 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.poketienda.app.R
-import com.poketienda.app.ui.componentes.BotonCarga
 import com.poketienda.app.ui.componentes.PantallaBase
 
-// TEMPORAL: pantallas vacías para probar la navegación (T-11). Cada tarea de T-14 a T-22 reemplaza
+// TEMPORAL: pantallas vacías para probar la navegación (T-11). Cada tarea de T-16 a T-22 reemplaza
 // la suya, y este archivo se borra con la última. Nada de aquí consulta la API.
 
 @Composable
@@ -79,16 +78,6 @@ fun FormularioTemporal(id: String?, avisos: SnackbarHostState, alVolver: () -> U
 fun CategoriasTemporal(avisos: SnackbarHostState, barraInferior: @Composable () -> Unit) {
     PantallaBase(titulo = "Categorías", avisos = avisos, barraInferior = barraInferior) { margenes ->
         Centrado(margenes) { Text("Categorías (T-16)") }
-    }
-}
-
-@Composable
-fun PerfilTemporal(avisos: SnackbarHostState, barraInferior: @Composable () -> Unit, alCerrarSesion: () -> Unit) {
-    PantallaBase(titulo = "Perfil", avisos = avisos, barraInferior = barraInferior) { margenes ->
-        Centrado(margenes) {
-            Text("Perfil (T-14)")
-            BotonCarga("Cerrar sesión", alCerrarSesion, icono = R.drawable.ic_cerrar_sesion)
-        }
     }
 }
 

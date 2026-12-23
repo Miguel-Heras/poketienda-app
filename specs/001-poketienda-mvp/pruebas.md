@@ -52,10 +52,10 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF10-01 | Error | Correo existente con contraseña incorrecta. | "Credenciales inválidas" en el Login. El correo sigue escrito y no aparece el aviso de sesión vencida. | ✅ 23/12 |
 | CP-RF11-01 | Error | Fallar la contraseña 11 veces. | "Demasiados intentos fallidos. Intenta de nuevo en unos minutos". | ⬜ |
 | CP-RF12-01 | Correcto | Abrir Registro, escribir la contraseña y tocar el ojo. | La contraseña se muestra y se oculta. | ✅ 23/12 |
-| CP-RF13-01 | Correcto | Registrar una cuenta nueva. | Entra directo a Productos. En Perfil aparece como Vendedor. | ⬜ El 23/12 entró directo a Productos. Falta ver el rol en Perfil (T-14). |
+| CP-RF13-01 | Correcto | Registrar una cuenta nueva. | Entra directo a Productos. En Perfil aparece como Vendedor. | ✅ 23/12 |
 | CP-RF14-01 | Error | Registrar con nombre de solo espacios, correo `abc` y contraseña de 7 caracteres. | Un error bajo cada campo. No se envía nada. | ✅ 23/12 |
 | CP-RF15-01 | Error | Registrar un correo existente, escrito en mayúsculas. | "El email ya está registrado". Los datos siguen escritos. | ✅ 23/12 |
-| CP-RF16-01 | Correcto | Iniciar sesión, cerrar la app desde recientes y abrirla. | Entra directo a Productos y Perfil conserva los datos. | ⬜ El 23/12 entró directo a Productos. Falta Perfil (T-14). |
+| CP-RF16-01 | Correcto | Iniciar sesión, cerrar la app desde recientes y abrirla. | Entra directo a Productos y Perfil conserva los datos. | ✅ 23/12 |
 | CP-RF17-01 | Correcto | Repetir CP-RF16-01 mirando el arranque. | Se ve la pantalla de carga; el Login no aparece ni un instante. | ✅ 23/12 |
 | CP-RF18-01 | Límite | Con sesión abierta, mandar la app a segundo plano, simular token vencido y volver. | Muestra el Login con el aviso de sesión vencida. | ⬜ |
 
@@ -115,8 +115,8 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF44-01 | Correcto | Abrir Perfil. | Nombre, correo, rol y explicación del rol. | ⬜ |
-| CP-RF45-01 | Correcto | Cerrar sesión, tocar Atrás y volver a abrir la app. | Login. Atrás sale de la app y al abrirla sigue en el Login. | ⬜ |
+| CP-RF44-01 | Correcto | Abrir Perfil. | Nombre, correo, rol y explicación del rol. | ✅ 23/12 |
+| CP-RF45-01 | Correcto | Cerrar sesión, tocar Atrás y volver a abrir la app. | Login. Atrás sale de la app y al abrirla sigue en el Login. | ✅ 23/12 |
 | CP-RF46-01 | Error | En modo avión, abrir Productos, un detalle, el formulario y Categorías. Quitar el modo avión y tocar Reintentar. | Mensaje y botón en cada pantalla. Reintentar carga los datos. Ninguna se cierra. | ⬜ |
 | CP-RF47-01 | Límite | Tocar Guardar varias veces seguidas al crear un producto. | El botón se deshabilita con progreso y se crea un solo producto. | ⬜ |
 | CP-RF48-01 | Correcto | Crear, editar y eliminar un producto y una categoría. | Un Snackbar confirma cada acción. | ⬜ |

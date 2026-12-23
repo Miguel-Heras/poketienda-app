@@ -29,6 +29,8 @@ import com.poketienda.app.data.sesion.EstadoSesion
 import com.poketienda.app.ui.componentes.Cargando
 import com.poketienda.app.ui.login.LoginPantalla
 import com.poketienda.app.ui.login.LoginViewModel
+import com.poketienda.app.ui.perfil.PerfilPantalla
+import com.poketienda.app.ui.perfil.PerfilViewModel
 import com.poketienda.app.ui.registro.RegistroPantalla
 import com.poketienda.app.ui.registro.RegistroViewModel
 import kotlinx.coroutines.launch
@@ -134,10 +136,10 @@ private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostSta
             CategoriasTemporal(avisos, barraInferior = { BarraInferior(Pestana.CATEGORIAS, navegador::irA) })
         }
         composable(Rutas.PERFIL) {
-            PerfilTemporal(
+            PerfilPantalla(
+                viewModel = viewModel { PerfilViewModel(contenedor.sesion) },
                 avisos = avisos,
                 barraInferior = { BarraInferior(Pestana.PERFIL, navegador::irA) },
-                alCerrarSesion = contenedor.sesion::cerrar,
             )
         }
     }

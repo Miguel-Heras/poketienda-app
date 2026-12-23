@@ -29,7 +29,7 @@ Icon(
 |---|---|---|
 | `ic_productos.xml` | inventory_2 | Barra inferior |
 | `ic_categorias.xml` | category | Barra inferior, tarjeta de producto |
-| `ic_perfil.xml` | person | Barra inferior, registro |
+| `ic_perfil.xml` | person | Barra inferior, Registro, Perfil |
 | `ic_atras.xml` | arrow_back | Barra superior de pantallas secundarias |
 | `ic_agregar.xml` | add | Botones flotantes, estados vacíos |
 | `ic_editar.xml` | edit | Detalle, Categorías |
