@@ -11,7 +11,7 @@ Pantallas: Login, Registro, Productos, Detalle, Formulario de producto, Categor�
 | Documento | Para qué |
 |---|---|
 | `docs/constitution.md` | Principios no negociables |
-| `specs/001-poketienda-mvp/spec.md` | Requisitos RF-1 a RF-54 (EARS), contrato de datos y errores |
+| `specs/001-poketienda-mvp/spec.md` | Requisitos RF-1 a RF-55 (EARS), contrato de datos y errores |
 | `specs/001-poketienda-mvp/plan.md` | Arquitectura, carpetas, código base de red y versiones |
 | `specs/001-poketienda-mvp/tasks.md` | Tareas T-xx con su condición "Hecho cuando" |
 | `specs/001-poketienda-mvp/pruebas.md` | Casos de prueba por RF |

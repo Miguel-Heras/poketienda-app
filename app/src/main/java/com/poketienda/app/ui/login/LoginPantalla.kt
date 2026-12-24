@@ -17,6 +17,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,8 +27,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -92,6 +97,7 @@ private fun ContenidoLogin(
                     .background(MaterialTheme.colorScheme.fondoBarra, RoundedCornerShape(28.dp)),
             )
             Text("PokéTienda", style = MaterialTheme.typography.headlineMedium)
+            if (ui.sesionVencida) AvisoSesionVencida()
             CampoTexto(
                 valor = ui.email,
                 alCambiar = alCambiarEmail,
@@ -124,6 +130,19 @@ private fun ContenidoLogin(
 }
 
 @Composable
+private fun AvisoSesionVencida() {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { liveRegion = LiveRegionMode.Polite }, // TalkBack lo lee al aparecer
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Text("Tu sesión expiró. Inicia sesión de nuevo", Modifier.padding(16.dp), textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
 private fun VistaPrevia(ui: LoginUi) = TemaPokeTienda {
     ContenidoLogin(ui, remember { SnackbarHostState() }, {}, {}, {}, {}, {})
 }
@@ -131,6 +150,11 @@ private fun VistaPrevia(ui: LoginUi) = TemaPokeTienda {
 @PreviewLightDark
 @Composable
 private fun LoginVista() = VistaPrevia(LoginUi(servidor = EstadoServidor.CONECTADO))
+
+@PreviewLightDark
+@Composable
+private fun LoginSesionVencidaVista() =
+    VistaPrevia(LoginUi(servidor = EstadoServidor.CONECTADO, sesionVencida = true))
 
 @PreviewLightDark
 @Composable

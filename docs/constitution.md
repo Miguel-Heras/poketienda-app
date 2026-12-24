@@ -3,7 +3,7 @@
 Principios no negociables del proyecto. Todo documento, tarea y línea de código los respeta. Si una decisión choca con alguno, gana la constitución. Para cambiar un principio, se hace en un commit propio que explique el motivo.
 
 ## 1. Primero la especificación, después el código
-Nada se programa sin un requisito en `specs/001-poketienda-mvp/spec.md`. Cada pantalla, botón o validación sale de un RF (RF-1 a RF-54). Si falta un requisito o algo es ambiguo, primero se actualiza la spec y luego se programa.
+Nada se programa sin un requisito en `specs/001-poketienda-mvp/spec.md`. Cada pantalla, botón o validación sale de un RF (RF-1 a RF-55). Si falta un requisito o algo es ambiguo, primero se actualiza la spec y luego se programa.
 
 ## 2. Trazabilidad completa
 Todo cambio se puede seguir de punta a punta: **RF → historia (H1–H11) → tarea (T-xx) → commit y Pull Request → prueba (CP-RFxx)**. Ningún commit va sin su tarea y ninguna tarea se cierra sin su prueba.

@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -15,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -26,9 +29,19 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.poketienda.app.ContenedorApp
 import com.poketienda.app.data.sesion.EstadoSesion
+import com.poketienda.app.ui.categorias.CategoriasPantalla
+import com.poketienda.app.ui.categorias.CategoriasViewModel
 import com.poketienda.app.ui.componentes.Cargando
+import com.poketienda.app.ui.detalle.DetallePantalla
+import com.poketienda.app.ui.detalle.DetalleViewModel
+import com.poketienda.app.ui.formulario.FormularioPantalla
+import com.poketienda.app.ui.formulario.FormularioViewModel
 import com.poketienda.app.ui.login.LoginPantalla
 import com.poketienda.app.ui.login.LoginViewModel
+import com.poketienda.app.ui.perfil.PerfilPantalla
+import com.poketienda.app.ui.perfil.PerfilViewModel
+import com.poketienda.app.ui.productos.ProductosPantalla
+import com.poketienda.app.ui.productos.ProductosViewModel
 import com.poketienda.app.ui.registro.RegistroPantalla
 import com.poketienda.app.ui.registro.RegistroViewModel
 import kotlinx.coroutines.launch
@@ -39,13 +52,18 @@ fun NavegacionApp(sesion: EstadoSesion, contenedor: ContenedorApp) {
     val avisos = remember { SnackbarHostState() }
     // Vive más que cada grupo: un aviso del Registro se sigue viendo al abrir Productos
     val alcance = rememberCoroutineScope()
-    val avisar: (String) -> Unit = { mensaje -> alcance.launch { avisos.showSnackbar(mensaje) } }
+    val avisar: (String) -> Unit = { mensaje ->
+        avisos.currentSnackbarData?.dismiss() // el aviso nuevo no espera a que termine el anterior
+        // Un mensaje largo, como el de RF-43, no se alcanza a leer en 4 segundos
+        val duracion = if (mensaje.length > 50) SnackbarDuration.Long else SnackbarDuration.Short
+        alcance.launch { avisos.showSnackbar(mensaje, duration = duracion) }
+    }
     // Sin este fondo, al cambiar de pantalla se vería el de la ventana, que siempre es claro
     Surface(Modifier.fillMaxSize()) {
         when (sesion) {
             EstadoSesion.Cargando -> Cargando()
-            is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, avisos, avisar) }
-            is EstadoSesion.Activa -> Grupo { PantallasPrivadas(contenedor, avisos) }
+            is EstadoSesion.SinSesion -> Grupo { PantallasPublicas(contenedor, sesion.vencida, avisos, avisar) }
+            is EstadoSesion.Activa -> Grupo { PantallasPrivadas(contenedor, sesion.usuario.esAdmin, avisos, avisar) }
         }
     }
 }
@@ -62,10 +80,12 @@ private fun Grupo(contenido: @Composable () -> Unit) {
 @Composable
 private fun PantallasPublicas(
     contenedor: ContenedorApp,
+    sesionVencida: Boolean,
     avisos: SnackbarHostState,
     alConfirmar: (String) -> Unit,
 ) {
     val navegador = rememberNavController()
+    val crearLogin: CreationExtras.() -> LoginViewModel = { LoginViewModel(contenedor.auth, sesionVencida) }
     NavHost(
         navController = navegador,
         startDestination = Rutas.LOGIN,
@@ -74,14 +94,14 @@ private fun PantallasPublicas(
     ) {
         composable(Rutas.LOGIN) {
             LoginPantalla(
-                viewModel = viewModel { LoginViewModel(contenedor.auth) },
+                viewModel = viewModel(initializer = crearLogin),
                 avisos = avisos,
                 alRegistrarse = { navegador.abrir(Rutas.REGISTRO) },
             )
         }
         composable(Rutas.REGISTRO) { entrada ->
             val entradaLogin = remember(entrada) { navegador.getBackStackEntry(Rutas.LOGIN) }
-            val login = viewModel(entradaLogin) { LoginViewModel(contenedor.auth) } // el que ya usa el Login
+            val login = viewModel(entradaLogin, initializer = crearLogin) // el que ya usa el Login
             RegistroPantalla(
                 viewModel = viewModel { RegistroViewModel(contenedor.auth) },
                 avisos = avisos,
@@ -97,7 +117,12 @@ private fun PantallasPublicas(
 }
 
 @Composable
-private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostState) {
+private fun PantallasPrivadas(
+    contenedor: ContenedorApp,
+    esAdmin: Boolean,
+    avisos: SnackbarHostState,
+    alAvisar: (String) -> Unit,
+) {
     val navegador = rememberNavController()
     NavHost(
         navController = navegador,
@@ -107,8 +132,10 @@ private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostSta
         exitTransition = { if (entrePestanas()) ExitTransition.None else fadeOut(tween(DURACION_MS)) },
     ) {
         composable(Rutas.PRODUCTOS) {
-            ProductosTemporal(
+            ProductosPantalla(
+                viewModel = viewModel { ProductosViewModel(contenedor.productos, contenedor.categorias) },
                 avisos = avisos,
+                alAvisar = alAvisar,
                 barraInferior = { BarraInferior(Pestana.PRODUCTOS, navegador::irA) },
                 alAbrir = { id -> navegador.abrir(Rutas.detalle(id)) },
                 alAgregar = { navegador.abrir(Rutas.formulario()) },
@@ -116,28 +143,53 @@ private fun PantallasPrivadas(contenedor: ContenedorApp, avisos: SnackbarHostSta
         }
         composable(Rutas.DETALLE) { entrada ->
             val id = entrada.arguments?.getString("id").orEmpty()
-            DetalleTemporal(
-                id = id,
+            DetallePantalla(
+                viewModel = viewModel { DetalleViewModel(contenedor.productos, id) },
+                esAdmin = esAdmin,
                 avisos = avisos,
+                alAvisar = alAvisar,
                 alVolver = dropUnlessResumed { navegador.popBackStack() },
                 alEditar = { navegador.abrir(Rutas.formulario(id)) },
+                alEliminar = { mensaje ->
+                    alAvisar(mensaje)
+                    navegador.popBackStack(Rutas.PRODUCTOS, inclusive = false)
+                },
             )
         }
         composable(Rutas.FORMULARIO, arguments = listOf(navArgument("id") { nullable = true })) { entrada ->
-            FormularioTemporal(
-                id = entrada.arguments?.getString("id"),
+            val id = entrada.arguments?.getString("id")
+            FormularioPantalla(
+                viewModel = viewModel {
+                    FormularioViewModel(contenedor.productos, contenedor.categorias, createSavedStateHandle(), id)
+                },
                 avisos = avisos,
                 alVolver = dropUnlessResumed { navegador.popBackStack() },
+                alTerminar = { mensaje ->
+                    alAvisar(mensaje)
+                    navegador.popBackStack(Rutas.FORMULARIO, inclusive = true) // al catálogo, o al detalle si editaba
+                },
+                alIrACatalogo = dropUnlessResumed { navegador.popBackStack(Rutas.PRODUCTOS, inclusive = false) },
+                alIrACategorias = dropUnlessResumed {
+                    // Si quedara en el historial, la pestaña Productos abriría el formulario y no el catálogo
+                    navegador.popBackStack(Rutas.PRODUCTOS, inclusive = false)
+                    navegador.irA(Pestana.CATEGORIAS)
+                },
             )
         }
         composable(Rutas.CATEGORIAS) {
-            CategoriasTemporal(avisos, barraInferior = { BarraInferior(Pestana.CATEGORIAS, navegador::irA) })
+            CategoriasPantalla(
+                viewModel = viewModel { CategoriasViewModel(contenedor.categorias) },
+                esAdmin = esAdmin,
+                avisos = avisos,
+                alAvisar = alAvisar,
+                barraInferior = { BarraInferior(Pestana.CATEGORIAS, navegador::irA) },
+            )
         }
         composable(Rutas.PERFIL) {
-            PerfilTemporal(
+            PerfilPantalla(
+                viewModel = viewModel { PerfilViewModel(contenedor.sesion) },
                 avisos = avisos,
                 barraInferior = { BarraInferior(Pestana.PERFIL, navegador::irA) },
-                alCerrarSesion = contenedor.sesion::cerrar,
             )
         }
     }

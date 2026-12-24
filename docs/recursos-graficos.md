@@ -29,7 +29,7 @@ Icon(
 |---|---|---|
 | `ic_productos.xml` | inventory_2 | Barra inferior |
 | `ic_categorias.xml` | category | Barra inferior, tarjeta de producto |
-| `ic_perfil.xml` | person | Barra inferior, registro |
+| `ic_perfil.xml` | person | Barra inferior, Registro, Perfil |
 | `ic_atras.xml` | arrow_back | Barra superior de pantallas secundarias |
 | `ic_agregar.xml` | add | Botones flotantes, estados vacíos |
 | `ic_editar.xml` | edit | Detalle, Categorías |
@@ -48,6 +48,17 @@ Icon(
 | `ic_tema.xml` | dark_mode | Perfil (opcional) |
 
 `ic_atras` necesita `android:autoMirrored="true"` en `<vector>`, para idiomas que se leen de derecha a izquierda. Android Studio lo agrega si marcas **Enable auto mirroring**.
+
+## Íconos por categoría (opcional, RF-55)
+
+Se agregan en T-31, junto con los que hagan falta para las categorías que tenga la tienda en ese momento.
+
+| Archivo | Material | Se usa si el nombre contiene |
+|---|---|---|
+| `ic_cat_peluches.xml` | toys | peluche |
+| `ic_cat_cartas.xml` | style | carta |
+| `ic_cat_ropa.xml` | checkroom | ropa |
+| `ic_categorias.xml` | category | Cualquier otro (el general, que ya existe) |
 
 ## Ilustraciones
 
