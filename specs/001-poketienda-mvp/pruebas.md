@@ -39,7 +39,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF02-01 | Error | Compilar tres veces: sin `API_BASE_URL`, sin `/` final y con `http://localhost:8080/`. | Las tres se detienen con un mensaje que dice cómo corregirlo. | ✅ 23/12 |
 | CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ |
 | CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ✅ 23/12 |
-| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ Necesita el formulario (T-21). |
+| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ El formulario ya está (T-21). Falta ejecutarlo con una cuenta desechable. |
 | CP-RF06-01 | Correcto | Abrir el Login con internet, apagar el Wi-Fi, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ✅ 23/12 |
 | CP-RF07-01 | Límite | Agregar temporalmente `delay(8_000)` al listar en `ProductoRepositorio` y abrir Productos. | A los 5 segundos aparece "El servidor está despertando…". Al final carga la lista. | ⬜ |
 
@@ -69,7 +69,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF21-02 | Error | Con la lista cargada, activar el modo avión y deslizar hacia abajo. | La lista sigue visible y un Snackbar dice "No se pudo conectar al servidor". | ✅ 23/12 |
 | CP-RF22-01 | Límite | Abrir Productos sin ningún producto en la base. | "Aún no hay productos" con botón que abre el formulario. | ✅ 23/12 |
 | CP-RF22-02 | Límite | Buscar `zzzz`. | "Sin resultados" con botón para limpiar los filtros. | ✅ 23/12 |
-| CP-RF23-01 | Correcto | Tocar el botón flotante. | Abre el formulario vacío. | ⬜ |
+| CP-RF23-01 | Correcto | Tocar el botón flotante. | Abre el formulario vacío. | ✅ 23/12 |
 
 ## 5. Detalle y eliminación (RF-24 a RF-27)
 
@@ -86,14 +86,14 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
 | CP-RF28-01 | Correcto | Tocar Editar en un detalle. | Se abre el mismo formulario con todos los datos cargados. | ⬜ |
-| CP-RF29-01 | Correcto | Abrir el selector de categoría. | Muestra las mismas categorías que la pantalla Categorías. | ⬜ |
+| CP-RF29-01 | Correcto | Abrir el selector de categoría. | Muestra las mismas categorías que la pantalla Categorías. | ✅ 23/12 |
 | CP-RF29-02 | Límite | Desactivar desde Postman (`{"activo": false}`) la categoría de un producto, editar su stock y guardar. | El selector conserva la categoría y se guarda sin error. | ⬜ |
-| CP-RF30-01 | Correcto | Tocar especie, precio y stock. | Teclado sin autocorrección, decimal y numérico. | ⬜ |
-| CP-RF31-01 | Error | Enviar vacío; luego con precio `0`, precio `1.999`, stock `1.5` y especie `flabébé`. | Error bajo cada campo. No se envía nada. | ⬜ |
-| CP-RF32-01 | Correcto | Crear el producto de prueba escribiendo `299,90` como precio. | Regresa al catálogo con el producto y su imagen, y muestra "Producto creado correctamente". | ⬜ |
+| CP-RF30-01 | Correcto | Tocar especie, precio y stock. | Teclado sin autocorrección, decimal y numérico. | ✅ 23/12 |
+| CP-RF31-01 | Error | Enviar vacío; luego con precio `0`, precio `1.999`, stock `1.5` y especie `flabébé`. | Error bajo cada campo. No se envía nada. | ✅ 23/12 |
+| CP-RF32-01 | Correcto | Crear el producto de prueba escribiendo `299,90` como precio. | Regresa al catálogo con el producto y su imagen, y muestra "Producto creado correctamente". | ✅ 23/12 |
 | CP-RF33-01 | Correcto | Editar un producto: mirar Guardar sin cambios, cambiar solo el stock y guardar. | Guardar empieza deshabilitado. Solo cambia el stock y muestra "Producto actualizado correctamente". | ⬜ |
 | CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ⬜ |
-| CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ⬜ |
+| CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ✅ 23/12 |
 | CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ |
 | CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ⬜ |
 
@@ -108,7 +108,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ✅ 23/12 |
 | CP-RF40-02 | Error | Como `ADMIN`, eliminar una categoría con productos. | "No se puede eliminar la categoría porque tiene productos asociados". Sigue en la lista. | ✅ 23/12 |
 | CP-RF41-01 | Error | Crear "peluches" cuando ya existe "Peluches". | Mensaje del backend dentro de la hoja. Los datos siguen escritos. | ✅ 23/12 |
-| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías y en el detalle. Falta crear un producto (T-21). |
+| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías y en el detalle. Falta crear un producto como `VENDEDOR`. |
 | CP-RF43-01 | Error | Entrar como `ADMIN`, cambiar esa cuenta a `VENDEDOR` en la base y eliminar un producto. | Mensaje de permiso y "Si cambiaron tu rol, vuelve a iniciar sesión". La sesión sigue abierta. | ⬜ |
 
 ## 8. Perfil y comportamiento general (RF-44 a RF-52)
@@ -118,7 +118,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF44-01 | Correcto | Abrir Perfil. | Nombre, correo, rol y explicación del rol. | ✅ 23/12 |
 | CP-RF45-01 | Correcto | Cerrar sesión, tocar Atrás y volver a abrir la app. | Login. Atrás sale de la app y al abrirla sigue en el Login. | ✅ 23/12 |
 | CP-RF46-01 | Error | En modo avión, abrir Productos, un detalle, el formulario y Categorías. Quitar el modo avión y tocar Reintentar. | Mensaje y botón en cada pantalla. Reintentar carga los datos. Ninguna se cierra. | ⬜ |
-| CP-RF47-01 | Límite | Tocar Guardar varias veces seguidas al crear un producto. | El botón se deshabilita con progreso y se crea un solo producto. | ⬜ |
+| CP-RF47-01 | Límite | Tocar Guardar varias veces seguidas al crear un producto. | El botón se deshabilita con progreso y se crea un solo producto. | ✅ 23/12 |
 | CP-RF48-01 | Correcto | Crear, editar y eliminar un producto y una categoría. | Un Snackbar confirma cada acción. | ⬜ |
 | CP-RF49-01 | Error | En Railway, **Settings → Networking**, cambiar el puerto del dominio a uno que la API no use (por ejemplo, `9999`), recargar Productos y restaurarlo. | "El servidor no está disponible. Intenta de nuevo en un momento". No aparece HTML. | ⬜ |
 | CP-RF50-01 | Correcto | Recorrer todas las pantallas. | Barra inferior solo en las tres principales; flecha atrás en las secundarias. Al cambiar de pestaña se conserva la posición. | ⬜ |

@@ -4,19 +4,22 @@ import com.poketienda.app.data.red.AuthInterceptor
 import com.poketienda.app.data.red.ProductoApi
 import com.poketienda.app.data.red.RESPUESTA_INESPERADA
 import com.poketienda.app.data.red.Resultado
+import com.poketienda.app.data.red.TIEMPO_AGOTADO
 import com.poketienda.app.data.red.crearRetrofit
 import com.poketienda.app.data.repositorio.ProductoRepositorio
 import com.poketienda.app.modelo.Categoria
 import com.poketienda.app.modelo.Producto
+import java.net.SocketTimeoutException
 import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
+import okhttp3.Interceptor
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
-/** Productos: RF-19, RF-22, RF-24 y RF-27. */
+/** Productos: RF-19, RF-22, RF-24, RF-27, RF-32, RF-34 y RF-36. */
 class ProductoRepositorioTest {
 
     private val servidor = MockWebServer()
@@ -89,6 +92,46 @@ class ProductoRepositorioTest {
         assertEquals(Resultado.Exito(Producto("p1", "Taza", "", "", 10.0, 2)), productos.obtener("p1"))
         val peticion = servidor.takeRequest()
         assertEquals("GET /api/productos/obtenerUno/p1", "${peticion.method} ${peticion.url.encodedPath}")
+    }
+
+    private suspend fun crear(repositorio: ProductoRepositorio = productos, descripcion: String = "  ") =
+        repositorio.crear(" Taza ", descripcion, " Pikachu ", "c1", " Estante 1 ", 299.9, 0)
+
+    @Test
+    fun `el alta limpia los textos y no envia una descripcion en blanco`() = runBlocking {
+        repeat(2) { responder("""{"exito":true,"mensaje":"Producto creado correctamente"}""", codigo = 201) }
+
+        assertEquals(Resultado.Exito("Producto creado correctamente"), crear())
+        val peticion = servidor.takeRequest()
+        assertEquals("POST /api/productos/alta", "${peticion.method} ${peticion.url.encodedPath}")
+        assertEquals(
+            """{"nombre":"Taza","pokemonEspecie":"pikachu","categoriaId":"c1","ubicacion":"Estante 1","precio":299.9,"stock":0}""",
+            peticion.body?.utf8(),
+        )
+
+        crear(descripcion = " Azul ")
+        assertEquals(true, servidor.takeRequest().body?.utf8()?.contains(""""descripcion":"Azul""""))
+    }
+
+    @Test
+    fun `un alta rechazada da el mensaje de la API`() = runBlocking {
+        for ((codigo, mensaje) in listOf(400 to "El Pokémon especificado no existe", 503 to "PokéAPI no está disponible")) {
+            responder("""{"exito":false,"mensaje":"$mensaje"}""", codigo)
+            assertEquals(Resultado.Error(codigo, mensaje), crear())
+        }
+    }
+
+    @Test
+    fun `si se agota el tiempo del alta avisa que quiza se guardo y no la repite`() = runBlocking {
+        var envios = 0
+        val sinRespuesta = Interceptor { envios++; throw SocketTimeoutException() }
+        val api = crearRetrofit("http://simulado.invalid/", sinRespuesta, depurar = false).create(ProductoApi::class.java)
+
+        assertEquals(
+            Resultado.Error(TIEMPO_AGOTADO, "No sabemos si se guardó. Revisa la lista antes de intentarlo de nuevo"),
+            crear(ProductoRepositorio(api)),
+        )
+        assertEquals(1, envios)
     }
 
     @Test

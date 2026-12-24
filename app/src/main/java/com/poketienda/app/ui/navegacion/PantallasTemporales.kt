@@ -13,14 +13,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.poketienda.app.ui.componentes.PantallaBase
 
-// TEMPORAL: formulario vacío para probar la navegación (T-11). T-21 lo reemplaza y borra este archivo.
+// TEMPORAL: ocupa el lugar de la edición (T-11). T-22 la reemplaza y borra este archivo.
 // Nada de aquí consulta la API.
 
 @Composable
-fun FormularioTemporal(id: String?, avisos: SnackbarHostState, alVolver: () -> Unit) {
-    val titulo = if (id == null) "Nuevo producto" else "Editar producto"
-    PantallaBase(titulo = titulo, avisos = avisos, alVolver = alVolver) { margenes ->
-        Centrado(margenes) { Text(if (id == null) "Alta (T-21)" else "Edición de $id (T-22)") }
+fun FormularioTemporal(id: String, avisos: SnackbarHostState, alVolver: () -> Unit) {
+    PantallaBase(titulo = "Editar producto", avisos = avisos, alVolver = alVolver) { margenes ->
+        Centrado(margenes) { Text("Edición de $id (T-22)") }
     }
 }
 
