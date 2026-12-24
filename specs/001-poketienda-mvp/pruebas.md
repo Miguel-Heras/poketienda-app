@@ -39,7 +39,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF02-01 | Error | Compilar tres veces: sin `API_BASE_URL`, sin `/` final y con `http://localhost:8080/`. | Las tres se detienen con un mensaje que dice cómo corregirlo. | ✅ 23/12 |
 | CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ |
 | CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ✅ 23/12 |
-| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ El formulario ya está (T-21). Falta ejecutarlo con una cuenta desechable. |
+| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ✅ 24/12, con una cuenta desechable que se borró de la base |
 | CP-RF06-01 | Correcto | Abrir el Login con internet, apagar el Wi-Fi, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ✅ 23/12 |
 | CP-RF07-01 | Límite | Agregar temporalmente `delay(8_000)` al listar en `ProductoRepositorio` y abrir Productos. | A los 5 segundos aparece "El servidor está despertando…". Al final carga la lista. | ✅ 24/12 |
 
@@ -121,7 +121,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF46-01 | Error | En modo avión, abrir Productos, un detalle, el formulario y Categorías. Quitar el modo avión y tocar Reintentar. | Mensaje y botón en cada pantalla. Reintentar carga los datos. Ninguna se cierra. | ✅ 24/12 |
 | CP-RF47-01 | Límite | Tocar Guardar varias veces seguidas al crear un producto. | El botón se deshabilita con progreso y se crea un solo producto. | ✅ 23/12 |
 | CP-RF48-01 | Correcto | Crear, editar y eliminar un producto y una categoría. | Un Snackbar confirma cada acción. | ✅ 24/12 |
-| CP-RF49-01 | Error | En Railway, **Settings → Networking**, cambiar el puerto del dominio a uno que la API no use (por ejemplo, `9999`), recargar Productos y restaurarlo. | "El servidor no está disponible. Intenta de nuevo en un momento". No aparece HTML. | ⬜ |
+| CP-RF49-01 | Error | En Railway, **Settings → Networking**, cambiar el puerto del dominio a uno que la API no use (por ejemplo, `9999`), recargar Productos y restaurarlo. | "El servidor no está disponible. Intenta de nuevo en un momento". No aparece HTML. | ✅ 24/12 |
 | CP-RF50-01 | Correcto | Recorrer todas las pantallas. | Barra inferior solo en las tres principales; flecha atrás en las secundarias. Al cambiar de pestaña se conserva la posición. | ✅ 24/12 |
 | CP-RF51-01 | Correcto | Sin internet y sin caché, ver una tarjeta; revisar `res/drawable`. | Aparece el vector de reemplazo. Todos los recursos de interfaz son `.xml`. | ✅ 24/12 |
 | CP-RF52-01 | Límite | Poner la letra del sistema al máximo y activar TalkBack. | No se corta ningún botón y TalkBack lee cada ícono que se puede tocar. | ✅ 24/12 |

@@ -54,7 +54,7 @@ Bloquea a todas las pantallas.
 | T-12 | Login con indicador del servidor | H1, H10 | RF-6 a RF-11 | T-07, T-11 | CP-RF06-01 a CP-RF11-01 pasan. El 23/12 pasaron CP-RF06-01, CP-RF08-01, CP-RF09-01 y CP-RF10-01 en un celular. PR #4. El 24/12 pasó CP-RF07-01. Falta CP-RF11-01. | 🔄 |
 | T-13 | Registro con entrada automática | H2 | RF-12 a RF-15 | T-12 | CP-RF12-01 a CP-RF15-01 pasan. Pasaron el 23/12 en un celular. PR #4. | ✅ |
 | T-14 | Perfil y cierre de sesión | H9 | RF-44, RF-45 | T-12 | CP-RF44-01 y CP-RF45-01 pasan. Pasaron el 23/12 en un celular. PR #5. | ✅ |
-| T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. El 23/12 pasó CP-RF18-01 en un celular. PR #5. Falta CP-RF05-01, que ya se puede ejecutar con el formulario de T-21. | 🔄 |
+| T-15 | Sesión vencida: al abrir, al volver y con un 401 | H3 | RF-5, RF-18 | T-12 | CP-RF05-01 y CP-RF18-01 pasan. El 23/12 pasó CP-RF18-01 en un celular. PR #5. El 24/12 pasó CP-RF05-01 en un celular con la API real. | ✅ |
 | T-16 | Categorías: lista y alta | H8 | RF-37, RF-38, RF-41 | T-12 | CP-RF37-01 a CP-RF38-02 y CP-RF41-01 pasan. Pasaron el 23/12 en un celular. PR #6. | ✅ |
 | T-17 | Categorías: editar y eliminar según el rol | H8 | RF-39, RF-40, RF-42, RF-43 | T-16 | CP-RF39-01 a CP-RF40-02, CP-RF42-01 y CP-RF43-01 pasan. El 23/12 pasaron CP-RF39-01, CP-RF40-01 y CP-RF40-02 en un celular, y el 24/12, CP-RF42-01 y CP-RF43-01. PR #6. | ✅ |
 | T-18 | Catálogo: lista, recarga y estado vacío | H4 | RF-19, RF-21 a RF-23 | T-12 | CP-RF19-01 y CP-RF21-01 a CP-RF23-01 pasan. Pasaron el 23/12 en un celular. PR #7. | ✅ |
@@ -68,7 +68,7 @@ Bloquea a todas las pantallas.
 
 | ID | Tarea | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|
-| T-24 | Revisar los cuatro estados en todas las pantallas, con y sin internet | RF-46 a RF-49 | Fase 2 | CP-RF46-01 a CP-RF49-01 pasan y ninguna pantalla se cierra. Ya pasaron CP-RF46-01 a CP-RF48-01. Falta CP-RF49-01. | 🔄 |
+| T-24 | Revisar los cuatro estados en todas las pantallas, con y sin internet | RF-46 a RF-49 | Fase 2 | CP-RF46-01 a CP-RF49-01 pasan y ninguna pantalla se cierra. Pasaron en un celular con la API real; el último, CP-RF49-01, el 24/12. | ✅ |
 | T-25 | Revisar textos largos, letra grande, tema oscuro y áreas táctiles | RF-51, RF-52 | Fase 2 | CP-RF51-01 y CP-RF52-01 pasan. Pasaron el 24/12 en un celular, y se revisaron todas las pantallas en tema oscuro. | ✅ |
 | T-26 | Ejecutar todos los casos y llenar la matriz | Todos | T-24, T-25 | `pruebas.md` no tiene casos pendientes de RF-1 a RF-52. | ⬜ |
 | T-27 | Actualizar el README con lo que quedó y sus capturas | — | T-26 | Otra persona instala la app solo con el README. | ⬜ |
