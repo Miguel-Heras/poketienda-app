@@ -75,11 +75,11 @@ El osito reemplaza a *toys*, que en Material es un cochecito. La tabla vive en `
 
 ## Ícono de la app
 
-Se crea con clic derecho en `res` → **New → Image Asset** (Launcher Icons), a partir de un vector propio.
+Es un dibujo propio: una bolsa blanca con una Pokébola, sobre fondo rojo. Son dos vectores, `ic_launcher_foreground.xml` y `ic_launcher_background.xml`, y el primero también se usa en el Login. La Pokébola está recortada en la bolsa, así que el mismo archivo sirve como ícono monocromático.
 
-Usa un dibujo original, por ejemplo una bolsa o una caja. El logotipo de Pokémon y la Poké Ball son marcas registradas; para un trabajo escolar los sprites de PokéAPI bastan.
+El logotipo de Pokémon y la Poké Ball son marcas registradas; para un trabajo escolar los sprites de PokéAPI bastan.
 
-**Excepción:** el indicador de carga sí tiene forma de Pokébola (`il_pokebola.xml`), por decisión del equipo el 23 de diciembre de 2026. Vale para este trabajo escolar; si la app se publicara, habría que cambiarlo.
+**Excepción:** dos gráficos sí tienen forma de Pokébola, por decisión del equipo: el indicador de carga (`il_pokebola.xml`), desde el 23 de diciembre de 2026, y el ícono de la app, desde el 24. Son dibujos propios y valen solo para este trabajo escolar; si la app se publicara, habría que cambiarlos.
 
 ## Sprites de Pokémon
 
