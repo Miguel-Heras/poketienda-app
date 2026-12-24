@@ -35,11 +35,11 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF01-01 | Correcto | 1. Cambiar `API_BASE_URL` en `local.properties`. 2. Compilar. 3. Buscar `http` en `app/src/main/java`. | La app usa la URL nueva y no hay ninguna URL de la API en el código. | ⬜ |
+| CP-RF01-01 | Correcto | 1. Cambiar `API_BASE_URL` en `local.properties`. 2. Compilar. 3. Buscar `http` en `app/src/main/java`. | La app usa la URL nueva y no hay ninguna URL de la API en el código. | ⬜ Comprobado: la URL sale de `local.properties`, la app se conecta con ella a Railway y no hay ninguna URL en el código (24/12). Falta cambiarla, compilar y ver que la app usa la nueva; necesita el backend local. La app se entrega con la API en Railway. |
 | CP-RF02-01 | Error | Compilar tres veces: sin `API_BASE_URL`, sin `/` final y con `http://localhost:8080/`. | Las tres se detienen con un mensaje que dice cómo corregirlo. | ✅ 23/12 |
-| CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ |
+| CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ Comprobado: el manifiesto tiene `INTERNET` y `usesCleartextTraffic="true"`, y el Login muestra *Conectado* con Railway, por HTTPS. Falta probarlo por HTTP con la IP de la computadora; necesita el backend local. La app se entrega con la API en Railway. |
 | CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ✅ 23/12 |
-| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ⬜ El formulario ya está (T-21). Falta ejecutarlo con una cuenta desechable. |
+| CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ✅ 24/12, con una cuenta desechable que se borró de la base |
 | CP-RF06-01 | Correcto | Abrir el Login con internet, apagar el Wi-Fi, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ✅ 23/12 |
 | CP-RF07-01 | Límite | Agregar temporalmente `delay(8_000)` al listar en `ProductoRepositorio` y abrir Productos. | A los 5 segundos aparece "El servidor está despertando…". Al final carga la lista. | ✅ 24/12 |
 
@@ -94,8 +94,8 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF33-01 | Correcto | Editar un producto: mirar Guardar sin cambios, cambiar solo el stock y guardar. | Guardar empieza deshabilitado. Solo cambia el stock y muestra "Producto actualizado correctamente". | ✅ 24/12 |
 | CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ✅ 24/12 |
 | CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ✅ 23/12 |
-| CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ |
-| CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ⬜ |
+| CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ Comprobado el 23/12 en un celular con una API simulada: sale el mensaje y el botón lleva a Categorías. Falta con una API real sin categorías; necesita el backend local con una base vacía. La app se entrega con la API en Railway. |
+| CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ✅ 24/12, con 50 ms solo para el alta. Se guardó dos veces a mano y cada una envió un solo `POST`: la app no reintentó. |
 | CP-RF36-02 | Error | 1. En modo avión, llenar un alta y guardar. 2. Quitar el modo avión, guardar y activarlo de inmediato, antes de que responda. | En el paso 1, "No se pudo conectar al servidor". En el 2, "No sabemos si se guardó…". Los datos siguen escritos. Después, revisar en la lista si el producto se creó. | ⬜ El 24/12 pasó el paso 1. Falta el 2. |
 
 ## 7. Categorías y permisos (RF-37 a RF-43)
@@ -121,10 +121,10 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF46-01 | Error | En modo avión, abrir Productos, un detalle, el formulario y Categorías. Quitar el modo avión y tocar Reintentar. | Mensaje y botón en cada pantalla. Reintentar carga los datos. Ninguna se cierra. | ✅ 24/12 |
 | CP-RF47-01 | Límite | Tocar Guardar varias veces seguidas al crear un producto. | El botón se deshabilita con progreso y se crea un solo producto. | ✅ 23/12 |
 | CP-RF48-01 | Correcto | Crear, editar y eliminar un producto y una categoría. | Un Snackbar confirma cada acción. | ✅ 24/12 |
-| CP-RF49-01 | Error | En Railway, **Settings → Networking**, cambiar el puerto del dominio a uno que la API no use (por ejemplo, `9999`), recargar Productos y restaurarlo. | "El servidor no está disponible. Intenta de nuevo en un momento". No aparece HTML. | ⬜ |
+| CP-RF49-01 | Error | En Railway, **Settings → Networking**, cambiar el puerto del dominio a uno que la API no use (por ejemplo, `9999`), recargar Productos y restaurarlo. | "El servidor no está disponible. Intenta de nuevo en un momento". No aparece HTML. | ✅ 24/12 |
 | CP-RF50-01 | Correcto | Recorrer todas las pantallas. | Barra inferior solo en las tres principales; flecha atrás en las secundarias. Al cambiar de pestaña se conserva la posición. | ✅ 24/12 |
 | CP-RF51-01 | Correcto | Sin internet y sin caché, ver una tarjeta; revisar `res/drawable`. | Aparece el vector de reemplazo. Todos los recursos de interfaz son `.xml`. | ✅ 24/12 |
-| CP-RF52-01 | Límite | Poner la letra del sistema al máximo y activar TalkBack. | No se corta ningún botón y TalkBack lee cada ícono que se puede tocar. | ⬜ |
+| CP-RF52-01 | Límite | Poner la letra del sistema al máximo y activar TalkBack. | No se corta ningún botón y TalkBack lee cada ícono que se puede tocar. | ✅ 24/12 |
 
 ## 9. Opcionales (RF-53 a RF-55)
 
@@ -142,26 +142,26 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 ## Matriz RF → prueba
 
-Llénala en T-26. Un RF pasa solo si pasan todos sus casos.
+Resultados al 24 de diciembre de 2026. Un RF pasa solo si pasan todos sus casos. La fecha es la del día en que se llenó la fila; la de cada caso está en su tabla.
 
 | RF | Casos | Resultado |
 |---|---|---|
-| RF-1 a RF-4 | CP-RF01-01, CP-RF02-01, CP-RF03-01, CP-RF04-01 | ⬜ |
-| RF-5 | CP-RF05-01, CP-RF04-01 | ⬜ |
-| RF-6, RF-7 | CP-RF06-01, CP-RF07-01 | ⬜ |
-| RF-8 a RF-11 | CP-RF08-01, CP-RF09-01, CP-RF10-01, CP-RF11-01 | ⬜ |
-| RF-12 a RF-15 | CP-RF12-01, CP-RF13-01, CP-RF14-01, CP-RF15-01 | ⬜ |
-| RF-16 a RF-18 | CP-RF16-01, CP-RF17-01, CP-RF18-01 | ⬜ |
-| RF-19, RF-20 | CP-RF19-01, CP-RF20-01 | ⬜ |
-| RF-21 | CP-RF21-01, CP-RF21-02 | ⬜ |
-| RF-22, RF-23 | CP-RF22-01, CP-RF22-02, CP-RF23-01 | ⬜ |
-| RF-24 a RF-27 | CP-RF24-01, CP-RF24-02, CP-RF25-01, CP-RF26-01, CP-RF27-01 | ⬜ |
-| RF-28 a RF-30 | CP-RF28-01, CP-RF29-01, CP-RF29-02, CP-RF30-01 | ⬜ |
-| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01, CP-RF36-02 | ⬜ |
-| RF-37 a RF-39 | CP-RF37-01, CP-RF38-01, CP-RF38-02, CP-RF39-01 | ⬜ |
-| RF-40, RF-41 | CP-RF40-01, CP-RF40-02, CP-RF41-01 | ⬜ |
-| RF-42, RF-43 | CP-RF42-01, CP-RF25-01, CP-RF43-01 | ⬜ |
-| RF-44, RF-45 | CP-RF44-01, CP-RF45-01 | ⬜ |
-| RF-46 a RF-49 | CP-RF46-01, CP-RF47-01, CP-RF48-01, CP-RF49-01 | ⬜ |
-| RF-50 a RF-52 | CP-RF50-01, CP-RF51-01, CP-RF52-01 | ⬜ |
-| RF-53 a RF-55 (opcionales) | CP-RF53-01, CP-RF54-01, CP-RF55-01 | ⬜ |
+| RF-1 a RF-4 | CP-RF01-01, CP-RF02-01, CP-RF03-01, CP-RF04-01 | ⬜ Pasan RF-2 y RF-4. No pasan todavía RF-1 y RF-3: faltan CP-RF01-01 y CP-RF03-01 |
+| RF-5 | CP-RF05-01, CP-RF04-01 | ✅ 24/12 |
+| RF-6, RF-7 | CP-RF06-01, CP-RF07-01 | ✅ 24/12 |
+| RF-8 a RF-11 | CP-RF08-01, CP-RF09-01, CP-RF10-01, CP-RF11-01 | ⬜ Pasan RF-8, RF-9 y RF-10. No pasa todavía RF-11: falta CP-RF11-01 |
+| RF-12 a RF-15 | CP-RF12-01, CP-RF13-01, CP-RF14-01, CP-RF15-01 | ✅ 24/12 |
+| RF-16 a RF-18 | CP-RF16-01, CP-RF17-01, CP-RF18-01 | ✅ 24/12 |
+| RF-19, RF-20 | CP-RF19-01, CP-RF20-01 | ✅ 24/12 |
+| RF-21 | CP-RF21-01, CP-RF21-02 | ✅ 24/12 |
+| RF-22, RF-23 | CP-RF22-01, CP-RF22-02, CP-RF23-01 | ✅ 24/12 |
+| RF-24 a RF-27 | CP-RF24-01, CP-RF24-02, CP-RF25-01, CP-RF26-01, CP-RF27-01 | ✅ 24/12 |
+| RF-28 a RF-30 | CP-RF28-01, CP-RF29-01, CP-RF29-02, CP-RF30-01 | ✅ 24/12 |
+| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01, CP-RF36-02 | ⬜ Pasan RF-31, RF-32, RF-33 y RF-34. No pasan todavía RF-35 y RF-36: faltan CP-RF35-01 y CP-RF36-02 |
+| RF-37 a RF-39 | CP-RF37-01, CP-RF38-01, CP-RF38-02, CP-RF39-01 | ✅ 24/12 |
+| RF-40, RF-41 | CP-RF40-01, CP-RF40-02, CP-RF41-01 | ✅ 24/12 |
+| RF-42, RF-43 | CP-RF42-01, CP-RF25-01, CP-RF43-01 | ✅ 24/12 |
+| RF-44, RF-45 | CP-RF44-01, CP-RF45-01 | ✅ 24/12 |
+| RF-46 a RF-49 | CP-RF46-01, CP-RF47-01, CP-RF48-01, CP-RF49-01 | ✅ 24/12 |
+| RF-50 a RF-52 | CP-RF50-01, CP-RF51-01, CP-RF52-01 | ✅ 24/12 |
+| RF-53 a RF-55 (opcionales) | CP-RF53-01, CP-RF54-01, CP-RF55-01 | ⬜ Pasan RF-53 y RF-55. No pasa todavía RF-54: falta CP-RF54-01 |
