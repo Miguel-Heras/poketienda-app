@@ -23,7 +23,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
-/** Productos: RF-19, RF-22, RF-24, RF-27, RF-29 y RF-32 a RF-36. */
+/** Productos: RF-19, RF-22, RF-24, RF-26, RF-27, RF-29, RF-32 a RF-36 y RF-43. */
 class ProductoRepositorioTest {
 
     private val servidor = MockWebServer()
@@ -202,6 +202,20 @@ class ProductoRepositorioTest {
                 productos.actualizar(original, "Taza", "Azul", "pikachu", "c2", "Estante 1", 299.9, 3),
             )
         }
+    }
+
+    @Test
+    fun `eliminar da el mensaje de la API y un 403 sugiere volver a entrar`() = runBlocking {
+        responder("""{"exito":true,"mensaje":"Producto eliminado correctamente"}""")
+        assertEquals(Resultado.Exito("Producto eliminado correctamente"), productos.eliminar("p1"))
+        val peticion = servidor.takeRequest()
+        assertEquals("DELETE /api/productos/eliminar/p1", "${peticion.method} ${peticion.url.encodedPath}")
+
+        responder("""{"exito":false,"mensaje":"No tienes permisos"}""", codigo = 403)
+        assertEquals(
+            Resultado.Error(403, "No tienes permisos. Si cambiaron tu rol, vuelve a iniciar sesión"),
+            productos.eliminar("p1"),
+        )
     }
 
     @Test

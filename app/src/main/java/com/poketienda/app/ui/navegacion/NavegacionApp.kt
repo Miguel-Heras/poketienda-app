@@ -150,7 +150,10 @@ private fun PantallasPrivadas(
                 alAvisar = alAvisar,
                 alVolver = dropUnlessResumed { navegador.popBackStack() },
                 alEditar = { navegador.abrir(Rutas.formulario(id)) },
-                alEliminar = { alAvisar("Eliminar productos se agrega en T-23") }, // TEMPORAL: no llama a la API
+                alEliminar = { mensaje ->
+                    alAvisar(mensaje)
+                    navegador.popBackStack(Rutas.PRODUCTOS, inclusive = false)
+                },
             )
         }
         composable(Rutas.FORMULARIO, arguments = listOf(navArgument("id") { nullable = true })) { entrada ->

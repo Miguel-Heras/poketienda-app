@@ -80,6 +80,12 @@ class ProductoRepositorio(private val api: ProductoApi) {
         }
     }
 
+    /** Devuelve el mensaje de la API. */
+    suspend fun eliminar(id: String): Resultado<String> = when (val r = llamarApi { api.eliminar(id) }) {
+        is Resultado.Error -> r.conSugerenciaDeRol()
+        is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Producto eliminado correctamente")
+    }
+
     // Sin id no se podría abrir su detalle
     private fun ProductoDto.aModelo(): Producto? = id?.let {
         Producto(
