@@ -39,6 +39,7 @@ import com.poketienda.app.ui.componentes.EstadoError
 import com.poketienda.app.ui.componentes.EstadoVacio
 import com.poketienda.app.ui.componentes.PantallaBase
 import com.poketienda.app.ui.tema.TemaPokeTienda
+import com.poketienda.app.util.iconoDeCategoria
 
 @Composable
 fun CategoriasPantalla(
@@ -161,7 +162,15 @@ private fun TarjetaCategoria(
 ) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(categoria.nombre, style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(iconoDeCategoria(categoria.nombre)), // RF-55
+                    contentDescription = null,
+                    modifier = Modifier.size(28.dp),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Text(categoria.nombre, style = MaterialTheme.typography.titleMedium)
+            }
             Text(categoria.descripcion, style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -203,6 +212,8 @@ private fun VistaPrevia(lista: EstadoUi<List<Categoria>>, esAdmin: Boolean = fal
 private val DE_MUESTRA = EstadoUi.Exito(
     listOf(
         Categoria("1", "Peluches", "Peluches oficiales de todos los tamaños", "A1"),
+        Categoria("3", "Cartas", "Cartas coleccionables", "B3"),
+        Categoria("4", "Ropa", "Playeras y gorras", "C1"),
         Categoria("2", "Tazas", "Tazas y vasos de cerámica con diseños de cada región, aptos para microondas", "B2"),
     ),
 )

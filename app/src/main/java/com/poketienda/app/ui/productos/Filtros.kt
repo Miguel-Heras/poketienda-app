@@ -1,7 +1,7 @@
 package com.poketienda.app.ui.productos
 
 import com.poketienda.app.modelo.Producto
-import java.text.Normalizer
+import com.poketienda.app.util.simplificado
 
 /** Lo que se busca en el catálogo ya cargado (RF-20). La búsqueda y la categoría se combinan. */
 data class Filtros(
@@ -17,9 +17,3 @@ data class Filtros(
         }
     }
 }
-
-private val ACENTOS = Regex("""\p{Mn}+""")
-
-/** Sin mayúsculas, acentos ni espacios en los extremos. */
-private fun String.simplificado(): String =
-    Normalizer.normalize(trim().lowercase(), Normalizer.Form.NFD).replace(ACENTOS, "")

@@ -45,7 +45,7 @@ Icon(
 | `ic_ubicacion.xml` | location_on | Detalle, Formulario, Categorías |
 | `ic_reintentar.xml` | refresh | Estado de error |
 | `ic_cerrar_sesion.xml` | logout | Perfil |
-| `ic_tema.xml` | dark_mode | Perfil (opcional) |
+| `ic_tema.xml` | dark_mode | Perfil |
 
 `ic_atras` necesita `android:autoMirrored="true"` en `<vector>`, para idiomas que se leen de derecha a izquierda. Android Studio lo agrega si marcas **Enable auto mirroring**.
 
@@ -55,10 +55,12 @@ Se agregan en T-31, junto con los que hagan falta para las categorías que tenga
 
 | Archivo | Material | Se usa si el nombre contiene |
 |---|---|---|
-| `ic_cat_peluches.xml` | toys | peluche |
+| `ic_cat_peluches.xml` | — (dibujo propio: un osito) | peluche |
 | `ic_cat_cartas.xml` | style | carta |
 | `ic_cat_ropa.xml` | checkroom | ropa |
 | `ic_categorias.xml` | category | Cualquier otro (el general, que ya existe) |
+
+El osito reemplaza a *toys*, que en Material es un cochecito. La tabla vive en `util/IconosCategoria.kt`: para otra categoría se agrega ahí una línea y su vector.
 
 ## Ilustraciones
 
@@ -73,11 +75,11 @@ Se agregan en T-31, junto con los que hagan falta para las categorías que tenga
 
 ## Ícono de la app
 
-Se crea con clic derecho en `res` → **New → Image Asset** (Launcher Icons), a partir de un vector propio.
+Es un dibujo propio: una bolsa blanca con una Pokébola, sobre fondo rojo. Son dos vectores, `ic_launcher_foreground.xml` y `ic_launcher_background.xml`, y el primero también se usa en el Login. La Pokébola está recortada en la bolsa, así que el mismo archivo sirve como ícono monocromático.
 
-Usa un dibujo original, por ejemplo una bolsa o una caja. El logotipo de Pokémon y la Poké Ball son marcas registradas; para un trabajo escolar los sprites de PokéAPI bastan.
+El logotipo de Pokémon y la Poké Ball son marcas registradas; para un trabajo escolar los sprites de PokéAPI bastan.
 
-**Excepción:** el indicador de carga sí tiene forma de Pokébola (`il_pokebola.xml`), por decisión del equipo el 23 de diciembre de 2026. Vale para este trabajo escolar; si la app se publicara, habría que cambiarlo.
+**Excepción:** dos gráficos sí tienen forma de Pokébola, por decisión del equipo: el indicador de carga (`il_pokebola.xml`), desde el 23 de diciembre de 2026, y el ícono de la app, desde el 24. Son dibujos propios y valen solo para este trabajo escolar; si la app se publicara, habría que cambiarlos.
 
 ## Sprites de Pokémon
 

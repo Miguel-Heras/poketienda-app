@@ -1,5 +1,6 @@
 package com.poketienda.app.ui.componentes
 
+import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -57,7 +58,7 @@ fun PantallaBase(
     val colores = MaterialTheme.colorScheme
     val textoBarra = if (colores.esOscuro) colores.onPrimaryContainer else colores.onPrimary
 
-    IconosBarraDeEstado(blancos = titulo != null || colores.esOscuro)
+    IconosDelSistema(blancosArriba = titulo != null || colores.esOscuro, blancosAbajo = colores.esOscuro)
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -91,14 +92,18 @@ fun PantallaBase(
 
 /**
  * La hora y la batería se ven sobre la barra roja: en tema claro, Android las pondría oscuras.
+ * Lo mismo pasa con los botones de abajo si el tema elegido en Perfil no es el del celular (RF-53).
  * Lo decide la pantalla que queda al frente, también si se cancela el gesto de Atrás.
  */
 @Composable
-private fun IconosBarraDeEstado(blancos: Boolean) {
+private fun IconosDelSistema(blancosArriba: Boolean, blancosAbajo: Boolean) {
     val ventana = LocalActivity.current?.window ?: return // en la vista previa no hay actividad
     val vista = LocalView.current
-    LifecycleResumeEffect(blancos) {
-        WindowCompat.getInsetsController(ventana, vista).isAppearanceLightStatusBars = !blancos
+    LifecycleResumeEffect(blancosArriba, blancosAbajo) {
+        val barras = WindowCompat.getInsetsController(ventana, vista)
+        barras.isAppearanceLightStatusBars = !blancosArriba
+        // Antes de Android 10, la barra de abajo lleva un fondo que no cambia con el tema de la app
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) barras.isAppearanceLightNavigationBars = !blancosAbajo
         onPauseOrDispose { }
     }
 }

@@ -1,4 +1,4 @@
-<!-- Dibujo propio: una bolsa con un rayo recortado. Al estar recortado, también sirve como ícono monocromático -->
+<!-- Dibujo propio: una bolsa con una Pokébola recortada. Al estar recortada, también sirve como ícono monocromático -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -11,5 +11,8 @@
     <path
         android:fillColor="#FFFFFF"
         android:fillType="evenOdd"
-        android:pathData="M38.5,43H69.5A3,3 0,0 1,72.5 45.8L74.3,72.7A4,4 0,0 1,70.3 77H37.7A4,4 0,0 1,33.7 72.7L35.5,45.8A3,3 0,0 1,38.5 43ZM56.5,48.5L45.5,62H53L51.5,72L62.5,58H55Z" />
+        android:pathData="M38.5,43H69.5A3,3 0,0 1,72.5 45.8L74.3,72.7A4,4 0,0 1,70.3 77H37.7A4,4 0,0 1,33.7 72.7L35.5,45.8A3,3 0,0 1,38.5 43ZM40,60a14,14 0,1 0,28 0a14,14 0,1 0,-28 0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43.02,61.6A11.1,11.1 0,0 0,64.98 61.6H60.09A6.3,6.3 0,0 1,47.91 61.6ZM43.02,58.4A11.1,11.1 0,0 1,64.98 58.4H60.09A6.3,6.3 0,0 0,47.91 58.4ZM50.6,60a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0Z" />
 </vector>

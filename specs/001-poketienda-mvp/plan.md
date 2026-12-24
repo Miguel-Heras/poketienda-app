@@ -57,9 +57,9 @@ frontend/
         │       ├── MainActivity.kt        Tema, sesión y navegación
         │       ├── data/
         │       │   ├── red/               Api.kt (interfaces y DTO) · ClienteApi.kt · AuthInterceptor.kt · Resultado.kt
-        │       │   ├── sesion/            SesionStore.kt · Jwt.kt
+        │       │   ├── sesion/            SesionStore.kt · AjustesStore.kt · Jwt.kt
         │       │   └── repositorio/       AuthRepositorio · ProductoRepositorio · CategoriaRepositorio
-        │       ├── modelo/                Usuario · Producto · Categoria
+        │       ├── modelo/                Usuario · Producto · Categoria · Tema
         │       ├── ui/
         │       │   ├── EstadoUi.kt
         │       │   ├── navegacion/        Rutas.kt · NavegacionApp.kt · BarraInferior.kt
@@ -74,7 +74,7 @@ frontend/
         │       │   ├── formulario/        FormularioPantalla · FormularioViewModel · SelectorCategoria
         │       │   ├── categorias/        CategoriasPantalla · CategoriasViewModel · HojaCategoria
         │       │   └── perfil/            PerfilPantalla · PerfilViewModel
-        │       ├── util/                  Validaciones.kt · Formato.kt · TiposPokemon.kt
+        │       ├── util/                  Validaciones.kt · Formato.kt · TiposPokemon.kt · IconosCategoria.kt
         │       └── widget/                Opcional (RF-54)
         └── test/java/com/poketienda/app/  Pruebas unitarias
 ```
@@ -170,9 +170,9 @@ Todas las rutas empiezan por `api/`, **sin barra inicial**, porque la URL base t
 
 **Formulario:** una columna con siete campos; la descripción es opcional y crece hasta 4 líneas. El selector de categoría es un `ExposedDropdownMenuBox`. El `ViewModel` guarda lo escrito en `SavedStateHandle` para no perderlo si Android cierra la app en segundo plano. El precio acepta coma y se convierte a punto antes de enviarse. Al terminar, un alta regresa al catálogo y una edición, al detalle, que se vuelve a cargar.
 
-**Categorías:** tarjetas con nombre, descripción y pasillo. El `ADMIN` ve en cada una los botones Editar y Eliminar. Alta y edición comparten `HojaCategoria` (`ModalBottomSheet`), que no se puede cerrar mientras guarda.
+**Categorías:** tarjetas con ícono según el nombre (RF-55), nombre, descripción y pasillo. El `ADMIN` ve en cada una los botones Editar y Eliminar. Alta y edición comparten `HojaCategoria` (`ModalBottomSheet`), que no se puede cerrar mientras guarda.
 
-**Perfil:** inicial del nombre en un círculo, datos, explicación del rol, tema (opcional) y Cerrar sesión.
+**Perfil:** inicial del nombre en un círculo, datos, explicación del rol, tema (del sistema, claro u oscuro) y Cerrar sesión. El tema se aplica al tocarlo y lo guarda `AjustesStore`; `MainActivity` espera a leerlo antes de dibujar, para que la app no parpadee con otro tema.
 
 **Paleta (`Color.kt`)**, con contraste de texto comprobado de 5.5:1 o más en ambos temas:
 
@@ -453,6 +453,7 @@ No se agregan otras dependencias sin anotarlas aquí con su motivo.
 | `RedTest` | El token viaja en las rutas protegidas; el 401 del login no cierra la sesión y los demás sí; una edición envía solo los cambios; un alta sin respuesta no se envía dos veces; se distingue no haber conectado de una conexión cortada; el HTML de la plataforma y la falta de conexión dan un mensaje claro |
 | `JwtTest` | Token vigente, vencido y dañado |
 | `SesionStoreTest` | La sesión sigue ahí al reabrir la app; una vencida se borra y avisa; un 401 atrasado no cierra la sesión nueva; un fallo del disco no cierra la app |
+| `AjustesStoreTest` | El tema elegido sigue ahí al reabrir la app; sin elegir nada, o si el disco falla, sigue al sistema |
 | `ValidacionesTest` | Cada regla de la tabla de validaciones de la spec |
 | `FiltrosTest` | Búsqueda sin acentos ni mayúsculas, combinada con la categoría |
 

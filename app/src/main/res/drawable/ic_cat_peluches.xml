@@ -1,0 +1,14 @@
+<!-- Dibujo propio: un osito de peluche -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <path
+        android:pathData="M200,500a280,260 0,1 0,560 0a280,260 0,1 0,-560 0ZM224,372A110,110 0,1 1,388 262M736,372A110,110 0,1 0,572 262"
+        android:strokeWidth="80"
+        android:strokeColor="#FF000000" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M332,470a44,44 0,1 0,88 0a44,44 0,1 0,-88 0ZM540,470a44,44 0,1 0,88 0a44,44 0,1 0,-88 0ZM400,590a80,60 0,1 0,160 0a80,60 0,1 0,-160 0Z" />
+</vector>
