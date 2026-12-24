@@ -187,7 +187,7 @@ private fun PantallasPrivadas(
         }
         composable(Rutas.PERFIL) {
             PerfilPantalla(
-                viewModel = viewModel { PerfilViewModel(contenedor.sesion) },
+                viewModel = viewModel { PerfilViewModel(contenedor.sesion, contenedor.ajustes) },
                 avisos = avisos,
                 barraInferior = { BarraInferior(Pestana.PERFIL, navegador::irA) },
             )
