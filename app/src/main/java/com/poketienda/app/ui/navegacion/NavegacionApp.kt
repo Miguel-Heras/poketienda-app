@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
@@ -31,6 +32,10 @@ import com.poketienda.app.data.sesion.EstadoSesion
 import com.poketienda.app.ui.categorias.CategoriasPantalla
 import com.poketienda.app.ui.categorias.CategoriasViewModel
 import com.poketienda.app.ui.componentes.Cargando
+import com.poketienda.app.ui.detalle.DetallePantalla
+import com.poketienda.app.ui.detalle.DetalleViewModel
+import com.poketienda.app.ui.formulario.FormularioPantalla
+import com.poketienda.app.ui.formulario.FormularioViewModel
 import com.poketienda.app.ui.login.LoginPantalla
 import com.poketienda.app.ui.login.LoginViewModel
 import com.poketienda.app.ui.perfil.PerfilPantalla
@@ -138,19 +143,39 @@ private fun PantallasPrivadas(
         }
         composable(Rutas.DETALLE) { entrada ->
             val id = entrada.arguments?.getString("id").orEmpty()
-            DetalleTemporal(
-                id = id,
+            DetallePantalla(
+                viewModel = viewModel { DetalleViewModel(contenedor.productos, id) },
+                esAdmin = esAdmin,
                 avisos = avisos,
+                alAvisar = alAvisar,
                 alVolver = dropUnlessResumed { navegador.popBackStack() },
                 alEditar = { navegador.abrir(Rutas.formulario(id)) },
+                alEliminar = { alAvisar("Eliminar productos se agrega en T-23") }, // TEMPORAL: no llama a la API
             )
         }
         composable(Rutas.FORMULARIO, arguments = listOf(navArgument("id") { nullable = true })) { entrada ->
-            FormularioTemporal(
-                id = entrada.arguments?.getString("id"),
-                avisos = avisos,
-                alVolver = dropUnlessResumed { navegador.popBackStack() },
-            )
+            val id = entrada.arguments?.getString("id")
+            val alVolver = dropUnlessResumed { navegador.popBackStack() }
+            if (id != null) {
+                FormularioTemporal(id, avisos, alVolver)
+            } else {
+                FormularioPantalla(
+                    viewModel = viewModel {
+                        FormularioViewModel(contenedor.productos, contenedor.categorias, createSavedStateHandle())
+                    },
+                    avisos = avisos,
+                    alVolver = alVolver,
+                    alTerminar = { mensaje ->
+                        alAvisar(mensaje)
+                        navegador.popBackStack(Rutas.FORMULARIO, inclusive = true)
+                    },
+                    alIrACategorias = dropUnlessResumed {
+                        // Si quedara en el historial, la pestaña Productos abriría el formulario y no el catálogo
+                        navegador.popBackStack(Rutas.FORMULARIO, inclusive = true)
+                        navegador.irA(Pestana.CATEGORIAS)
+                    },
+                )
+            }
         }
         composable(Rutas.CATEGORIAS) {
             CategoriasPantalla(

@@ -2,10 +2,13 @@ package com.poketienda.app.data.repositorio
 
 import com.poketienda.app.data.red.ProductoApi
 import com.poketienda.app.data.red.ProductoDto
+import com.poketienda.app.data.red.ProductoPeticion
 import com.poketienda.app.data.red.RESPUESTA_INESPERADA
 import com.poketienda.app.data.red.Resultado
+import com.poketienda.app.data.red.TIEMPO_AGOTADO
 import com.poketienda.app.data.red.llamarApi
 import com.poketienda.app.modelo.Producto
+import com.poketienda.app.util.Validaciones
 
 class ProductoRepositorio(private val api: ProductoApi) {
 
@@ -14,6 +17,39 @@ class ProductoRepositorio(private val api: ProductoApi) {
         is Resultado.Error -> r
         is Resultado.Exito ->
             r.datos.productos?.let { lista -> Resultado.Exito(lista.mapNotNull { it?.aModelo() }) } ?: RESPUESTA_INESPERADA
+    }
+
+    suspend fun obtener(id: String): Resultado<Producto> = when (val r = llamarApi { api.obtener(id) }) {
+        is Resultado.Error -> r
+        is Resultado.Exito -> r.datos.producto?.aModelo()?.let { Resultado.Exito(it) } ?: RESPUESTA_INESPERADA
+    }
+
+    /** Devuelve el mensaje de la API. Una descripción en blanco no se envía. */
+    suspend fun crear(
+        nombre: String,
+        descripcion: String,
+        especie: String,
+        categoriaId: String,
+        ubicacion: String,
+        precio: Double,
+        stock: Int,
+    ): Resultado<String> {
+        val datos = ProductoPeticion(
+            nombre = nombre.trim(),
+            descripcion = descripcion.trim().ifEmpty { null },
+            pokemonEspecie = Validaciones.aEspecie(especie),
+            categoriaId = categoriaId,
+            ubicacion = ubicacion.trim(),
+            precio = precio,
+            stock = stock,
+        )
+        return when (val r = llamarApi { api.crear(datos) }) {
+            is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Producto creado correctamente")
+            // El backend acepta productos repetidos: reintentar a ciegas podría duplicarlo (RF-36)
+            is Resultado.Error ->
+                if (r.codigo == TIEMPO_AGOTADO) r.copy(mensaje = "No sabemos si se guardó. Revisa la lista antes de intentarlo de nuevo")
+                else r
+        }
     }
 
     // Sin id no se podría abrir su detalle
