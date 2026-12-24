@@ -2,7 +2,7 @@
 
 Guía para la tarea T-03: publicar `poketienda-api-sdd` y su base de datos MongoDB en **Railway**, y obtener la URL HTTPS que usará la app.
 
-> **Estado:** las 62 pruebas del backend pasan, y la conexión y el ajuste de los índices se probaron con MongoDB 8.2 en local. Los pasos dentro de Railway salen de su documentación, consultada el 23 de diciembre de 2026, y **todavía no se han ejecutado**; anota aquí cualquier diferencia que encuentres.
+> **Estado (24 de diciembre de 2026):** la API y MongoDB ya están publicadas y funcionando en Railway. Pasaron CP-NUBE-01 (la API responde con datos móviles y la base está conectada) y CP-NUBE-03 (rechaza categorías repetidas). **Falta CP-NUBE-02**, que comprueba el límite de intentos por red y el valor de `TRUST_PROXY`. Las 62 pruebas del backend pasan. Si algún paso de la guía ya no coincide con Railway, anota aquí la diferencia.
 
 ## Por qué Railway
 
