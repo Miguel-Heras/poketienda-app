@@ -55,10 +55,12 @@ Se agregan en T-31, junto con los que hagan falta para las categorías que tenga
 
 | Archivo | Material | Se usa si el nombre contiene |
 |---|---|---|
-| `ic_cat_peluches.xml` | toys | peluche |
+| `ic_cat_peluches.xml` | — (dibujo propio: un osito) | peluche |
 | `ic_cat_cartas.xml` | style | carta |
 | `ic_cat_ropa.xml` | checkroom | ropa |
 | `ic_categorias.xml` | category | Cualquier otro (el general, que ya existe) |
+
+El osito reemplaza a *toys*, que en Material es un cochecito. La tabla vive en `util/IconosCategoria.kt`: para otra categoría se agrega ahí una línea y su vector.
 
 ## Ilustraciones
 

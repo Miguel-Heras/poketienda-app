@@ -30,7 +30,7 @@ Tareas de `spec.md` y `plan.md`, en orden de trabajo. Si algo aquí contradice l
 | T-00 | Documentos SDD: constitución, spec, plan, tareas, pruebas, guion y README | — | — | Los archivos `.md` existen y los revisaste. | 🔄 |
 | T-01 | **Backend, D1 y D3:** variable `TRUST_PROXY` y campo `descripcion` | RF-24 | — | `npm test` pasa en el backend y el cambio está en `main` con su PR. 62 pruebas pasan; PR #7 y #8. | ✅ |
 | T-02 | Decidir la duración del token, la descripción del producto y la nube | RF-16, RF-24 | T-00 | Escrito en *Decisiones sobre el backend*: 1 hora, campo opcional y Railway. | ✅ |
-| T-03 | Crear la base MongoDB y publicar la API en Railway (`docs/despliegue-railway.md`) | — | T-01 | CP-NUBE-01 a CP-NUBE-03 pasan con la URL pública. | ⬜ |
+| T-03 | Crear la base MongoDB y publicar la API en Railway (`docs/despliegue-railway.md`) | — | T-01 | CP-NUBE-01 a CP-NUBE-03 pasan con la URL pública. El 24/12 pasó CP-NUBE-03. Faltan CP-NUBE-01 y CP-NUBE-02. | 🔄 |
 | T-04 | Crear la cuenta `ADMIN` y una `VENDEDOR` en la base de la nube | — | T-03 | Las dos inician sesión desde Postman y cada una tiene su rol. | ⬜ |
 
 ## Fase 1 · Base del proyecto
@@ -60,9 +60,9 @@ Bloquea a todas las pantallas.
 | T-18 | Catálogo: lista, recarga y estado vacío | H4 | RF-19, RF-21 a RF-23 | T-12 | CP-RF19-01 y CP-RF21-01 a CP-RF23-01 pasan. Pasaron el 23/12 en un celular. PR #7. | ✅ |
 | T-19 | Catálogo: búsqueda y chips | H4 | RF-20 | T-18, T-16 | `FiltrosTest` y CP-RF20-01 pasan. Pasaron el 23/12, CP-RF20-01 en un celular. PR #7. | ✅ |
 | T-20 | Detalle con datos de PokéAPI | H5 | RF-24, RF-25, RF-27 | T-18 | CP-RF24-01, CP-RF25-01 y CP-RF27-01 pasan. Pasaron el 23/12 en un celular. PR #8. | ✅ |
-| T-21 | Formulario: alta | H6 | RF-28 a RF-32, RF-34 a RF-36 | T-16, T-18 | `ValidacionesTest` y los casos de esos RF pasan. El 23/12 pasaron `ValidacionesTest` y, en un celular con la API real, CP-RF29-01, CP-RF30-01, CP-RF31-01, CP-RF32-01 y CP-RF34-01. PR #8. El 24/12 se amplió RF-36 a la conexión cortada. Faltan CP-RF35-01, que necesita una base sin categorías, CP-RF36-01, que necesita bajar `readTimeout`, y el paso 2 de CP-RF36-02 (cortar la conexión). | 🔄 |
-| T-22 | Formulario: edición | H6 | RF-28, RF-29, RF-33 | T-20, T-21 | CP-RF28-01, CP-RF29-02 y CP-RF33-01 pasan. Pasaron el 24/12 en un celular con la API real, igual que CP-RF33-02. Falta el PR. | 🔄 |
-| T-23 | Eliminar producto con confirmación | H7 | RF-26, RF-42 | T-20 | CP-RF26-01 y CP-RF42-01 pasan. Pasaron el 24/12 en un celular con la API real. Falta el PR. | 🔄 |
+| T-21 | Formulario: alta | H6 | RF-28 a RF-32, RF-34 a RF-36 | T-16, T-18 | `ValidacionesTest` y los casos de esos RF pasan. El 23/12 pasaron `ValidacionesTest` y, en un celular con la API real, CP-RF29-01, CP-RF30-01, CP-RF31-01, CP-RF32-01 y CP-RF34-01. PR #8. El 24/12 se amplió RF-36 a la conexión cortada (PR #9). Faltan CP-RF35-01, que necesita una base sin categorías, CP-RF36-01, que necesita bajar `readTimeout`, y el paso 2 de CP-RF36-02 (cortar la conexión). | 🔄 |
+| T-22 | Formulario: edición | H6 | RF-28, RF-29, RF-33 | T-20, T-21 | CP-RF28-01, CP-RF29-02 y CP-RF33-01 pasan. Pasaron el 24/12 en un celular con la API real, igual que CP-RF33-02. PR #9. | ✅ |
+| T-23 | Eliminar producto con confirmación | H7 | RF-26, RF-42 | T-20 | CP-RF26-01 y CP-RF42-01 pasan. Pasaron el 24/12 en un celular con la API real. PR #9. | ✅ |
 
 ## Fase 3 · Integración y cierre
 
@@ -82,7 +82,7 @@ Solo si T-26 está terminada. **Excepción:** T-31 va después de T-23.
 |---|---|---|---|---|---|
 | T-29 | Interruptor de tema en Perfil | RF-53 | T-14 | CP-RF53-01 pasa. | ⬜ |
 | T-30 | Widget con Jetpack Glance | RF-54 | T-18 | CP-RF54-01 pasa. | ⬜ |
-| T-31 | Ícono de cada categoría según su nombre | RF-55 | T-17, T-23 | CP-RF55-01 pasa. | ⬜ |
+| T-31 | Ícono de cada categoría según su nombre | RF-55 | T-17, T-23 | CP-RF55-01 pasa. Pasó el 24/12 en un celular con la API real, igual que `IconosCategoriaTest`. Falta el PR. | 🔄 |
 
 ---
 

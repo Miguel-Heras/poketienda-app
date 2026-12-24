@@ -29,7 +29,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 |---|---|---|---|
 | CP-NUBE-01 | Con datos móviles, abrir `https://TU-URL/api/health` en el navegador del celular. | 200 con `"status":"OK"` y `"dbEstado":"conectado"`. En Railway, `"dbTipo":"Local"` es normal. | ⬜ |
 | CP-NUBE-02 | 1. Desde la computadora por Wi-Fi, enviar 10 logins con contraseña incorrecta. 2. Desde el celular con datos móviles, iniciar sesión con datos correctos. 3. Desde la computadora, repetir el login con la cabecera `X-Forwarded-For: 203.0.113.7`. | La computadora recibe 429 en el intento 11 y también en el paso 3. El celular entra sin problema. Si algo no coincide, revisa `TRUST_PROXY` en `docs/despliegue-railway.md`. | ⬜ |
-| CP-NUBE-03 | Con sesión iniciada en Postman, crear la categoría `Prueba` y después `prueba`. Al terminar, borrar la que se creó con una cuenta `ADMIN`. | La primera responde 201 y la segunda, 400. Si las dos se crean, falta el paso 2 de `docs/despliegue-railway.md`. | ⬜ |
+| CP-NUBE-03 | Con sesión iniciada en Postman, crear la categoría `Prueba` y después `prueba`. Al terminar, borrar la que se creó con una cuenta `ADMIN`. | La primera responde 201 y la segunda, 400. Si las dos se crean, falta el paso 2 de `docs/despliegue-railway.md`. | ✅ 24/12, desde la app y con `Varios` y `varios` |
 
 ## 2. Conexión y seguridad (RF-1 a RF-7)
 
@@ -120,7 +120,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF45-01 | Correcto | Cerrar sesión, tocar Atrás y volver a abrir la app. | Login. Atrás sale de la app y al abrirla sigue en el Login. | ✅ 23/12 |
 | CP-RF46-01 | Error | En modo avión, abrir Productos, un detalle, el formulario y Categorías. Quitar el modo avión y tocar Reintentar. | Mensaje y botón en cada pantalla. Reintentar carga los datos. Ninguna se cierra. | ⬜ |
 | CP-RF47-01 | Límite | Tocar Guardar varias veces seguidas al crear un producto. | El botón se deshabilita con progreso y se crea un solo producto. | ✅ 23/12 |
-| CP-RF48-01 | Correcto | Crear, editar y eliminar un producto y una categoría. | Un Snackbar confirma cada acción. | ⬜ |
+| CP-RF48-01 | Correcto | Crear, editar y eliminar un producto y una categoría. | Un Snackbar confirma cada acción. | ✅ 24/12 |
 | CP-RF49-01 | Error | En Railway, **Settings → Networking**, cambiar el puerto del dominio a uno que la API no use (por ejemplo, `9999`), recargar Productos y restaurarlo. | "El servidor no está disponible. Intenta de nuevo en un momento". No aparece HTML. | ⬜ |
 | CP-RF50-01 | Correcto | Recorrer todas las pantallas. | Barra inferior solo en las tres principales; flecha atrás en las secundarias. Al cambiar de pestaña se conserva la posición. | ⬜ |
 | CP-RF51-01 | Correcto | Sin internet y sin caché, ver una tarjeta; revisar `res/drawable`. | Aparece el vector de reemplazo. Todos los recursos de interfaz son `.xml`. | ⬜ |
@@ -132,7 +132,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 |---|---|---|---|
 | CP-RF53-01 | Elegir tema oscuro, cerrar sesión y reabrir la app. | El tema oscuro se conserva. Con "Del sistema" sigue al celular. | ⬜ |
 | CP-RF54-01 | Agregar el widget, crear un producto y tocar el acceso para agregar. | El conteo se actualiza y se abre el formulario, o el Login si no hay sesión. | ⬜ |
-| CP-RF55-01 | Ver en Categorías "Peluches", "CARTAS", "Ropa" y "Varios". | Las tres primeras tienen su propio ícono, sin importar mayúsculas ni acentos. "Varios" tiene el general. | ⬜ |
+| CP-RF55-01 | Ver en Categorías "Peluches", "CARTAS", "Ropa" y "Varios". | Las tres primeras tienen su propio ícono, sin importar mayúsculas ni acentos. "Varios" tiene el general. | ✅ 24/12 |
 
 ## Defectos
 
