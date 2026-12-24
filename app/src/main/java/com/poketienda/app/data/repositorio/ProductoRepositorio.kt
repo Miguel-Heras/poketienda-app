@@ -1,5 +1,6 @@
 package com.poketienda.app.data.repositorio
 
+import com.poketienda.app.data.red.CONEXION_CORTADA
 import com.poketienda.app.data.red.ProductoApi
 import com.poketienda.app.data.red.ProductoDto
 import com.poketienda.app.data.red.ProductoPeticion
@@ -47,9 +48,42 @@ class ProductoRepositorio(private val api: ProductoApi) {
             is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Producto creado correctamente")
             // El backend acepta productos repetidos: reintentar a ciegas podría duplicarlo (RF-36)
             is Resultado.Error ->
-                if (r.codigo == TIEMPO_AGOTADO) r.copy(mensaje = "No sabemos si se guardó. Revisa la lista antes de intentarlo de nuevo")
+                if (r.codigo == TIEMPO_AGOTADO || r.codigo == CONEXION_CORTADA)
+                    r.copy(mensaje = "No sabemos si se guardó. Revisa la lista antes de intentarlo de nuevo")
                 else r
         }
+    }
+
+    /** Envía solo los campos distintos de los de [original] (RF-33). Devuelve el mensaje de la API. */
+    suspend fun actualizar(
+        original: Producto,
+        nombre: String,
+        descripcion: String,
+        especie: String,
+        categoriaId: String,
+        ubicacion: String,
+        precio: Double,
+        stock: Int,
+    ): Resultado<String> {
+        val cambios = ProductoPeticion(
+            nombre = nombre.trim().takeIf { it != original.nombre },
+            descripcion = descripcion.trim().takeIf { it != original.descripcion }, // "" la borra
+            pokemonEspecie = Validaciones.aEspecie(especie).takeIf { it != original.especie },
+            categoriaId = categoriaId.takeIf { it != original.categoria?.id },
+            ubicacion = ubicacion.trim().takeIf { it != original.ubicacion },
+            precio = precio.takeIf { it != original.precio },
+            stock = stock.takeIf { it != original.stock },
+        )
+        return when (val r = llamarApi { api.actualizar(original.id, cambios) }) {
+            is Resultado.Error -> r
+            is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Producto actualizado correctamente")
+        }
+    }
+
+    /** Devuelve el mensaje de la API. */
+    suspend fun eliminar(id: String): Resultado<String> = when (val r = llamarApi { api.eliminar(id) }) {
+        is Resultado.Error -> r.conSugerenciaDeRol()
+        is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Producto eliminado correctamente")
     }
 
     // Sin id no se podría abrir su detalle

@@ -78,24 +78,25 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF24-01 | Correcto | Tocar "Peluche de Pikachu". | Imagen grande, "Peluche oficial de 30 cm", `$299.90`, stock 15, Peluches, pasillo A1, Estante 3, pikachu, n.º 25 y tipo Eléctrico. | ✅ 23/12 |
 | CP-RF24-02 | Límite | Crear un producto sin descripción y abrir su detalle. | No aparece un hueco ni la palabra "null". | ✅ 23/12 |
 | CP-RF25-01 | Correcto | Abrir el mismo detalle como `ADMIN` y como `VENDEDOR`. | `ADMIN`: Editar y Eliminar. `VENDEDOR`: solo Editar. | ✅ 23/12 |
-| CP-RF26-01 | Correcto | Como `ADMIN`, tocar Eliminar, cancelar, y luego eliminar y confirmar. | Cancelar no borra nada. Al confirmar regresa al catálogo sin el producto y muestra "Producto eliminado correctamente". | ⬜ |
+| CP-RF26-01 | Correcto | Como `ADMIN`, tocar Eliminar, cancelar, y luego eliminar y confirmar. | Cancelar no borra nada. Al confirmar regresa al catálogo sin el producto y muestra "Producto eliminado correctamente". | ✅ 24/12 |
 | CP-RF27-01 | Error | Ver la lista, borrar un producto desde Postman y tocar su tarjeta. | "Producto no encontrado" con botón para volver al catálogo. | ✅ 23/12 |
 
 ## 6. Formulario de producto (RF-28 a RF-36)
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF28-01 | Correcto | Tocar Editar en un detalle. | Se abre el mismo formulario con todos los datos cargados. | ⬜ |
+| CP-RF28-01 | Correcto | Tocar Editar en un detalle. | Se abre el mismo formulario con todos los datos cargados. | ✅ 24/12 |
 | CP-RF29-01 | Correcto | Abrir el selector de categoría. | Muestra las mismas categorías que la pantalla Categorías. | ✅ 23/12 |
-| CP-RF29-02 | Límite | Desactivar desde Postman (`{"activo": false}`) la categoría de un producto, editar su stock y guardar. | El selector conserva la categoría y se guarda sin error. | ⬜ |
+| CP-RF29-02 | Límite | Desactivar desde Postman (`{"activo": false}`) la categoría de un producto, editar su stock y guardar. | El selector conserva la categoría y se guarda sin error. | ✅ 24/12 |
 | CP-RF30-01 | Correcto | Tocar especie, precio y stock. | Teclado sin autocorrección, decimal y numérico. | ✅ 23/12 |
 | CP-RF31-01 | Error | Enviar vacío; luego con precio `0`, precio `1.999`, stock `1.5` y especie `flabébé`. | Error bajo cada campo. No se envía nada. | ✅ 23/12 |
 | CP-RF32-01 | Correcto | Crear el producto de prueba escribiendo `299,90` como precio. | Regresa al catálogo con el producto y su imagen, y muestra "Producto creado correctamente". | ✅ 23/12 |
-| CP-RF33-01 | Correcto | Editar un producto: mirar Guardar sin cambios, cambiar solo el stock y guardar. | Guardar empieza deshabilitado. Solo cambia el stock y muestra "Producto actualizado correctamente". | ⬜ |
-| CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ⬜ |
+| CP-RF33-01 | Correcto | Editar un producto: mirar Guardar sin cambios, cambiar solo el stock y guardar. | Guardar empieza deshabilitado. Solo cambia el stock y muestra "Producto actualizado correctamente". | ✅ 24/12 |
+| CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ✅ 24/12 |
 | CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ✅ 23/12 |
 | CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ |
 | CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ⬜ |
+| CP-RF36-02 | Error | 1. En modo avión, llenar un alta y guardar. 2. Quitar el modo avión, guardar y activarlo de inmediato, antes de que responda. | En el paso 1, "No se pudo conectar al servidor". En el 2, "No sabemos si se guardó…". Los datos siguen escritos. Después, revisar en la lista si el producto se creó. | ⬜ El 24/12 pasó el paso 1. Falta el 2. |
 
 ## 7. Categorías y permisos (RF-37 a RF-43)
 
@@ -108,8 +109,8 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF40-01 | Correcto | Como `ADMIN`, eliminar una categoría sin productos. | Pide confirmación, desaparece y muestra "Categoría eliminada correctamente". | ✅ 23/12 |
 | CP-RF40-02 | Error | Como `ADMIN`, eliminar una categoría con productos. | "No se puede eliminar la categoría porque tiene productos asociados". Sigue en la lista. | ✅ 23/12 |
 | CP-RF41-01 | Error | Crear "peluches" cuando ya existe "Peluches". | Mensaje del backend dentro de la hoja. Los datos siguen escritos. | ✅ 23/12 |
-| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ⬜ El 23/12 pasó en Categorías y en el detalle. Falta crear un producto como `VENDEDOR`. |
-| CP-RF43-01 | Error | Entrar como `ADMIN`, cambiar esa cuenta a `VENDEDOR` en la base y eliminar un producto. | Mensaje de permiso y "Si cambiaron tu rol, vuelve a iniciar sesión". La sesión sigue abierta. | ⬜ |
+| CP-RF42-01 | Correcto | Recorrer la app como `VENDEDOR`. | No ve Eliminar producto, Editar categoría ni Eliminar categoría. Sí puede crear categorías y productos. | ✅ 24/12 |
+| CP-RF43-01 | Error | Entrar como `ADMIN`, cambiar esa cuenta a `VENDEDOR` en la base y eliminar un producto. | Mensaje de permiso y "Si cambiaron tu rol, vuelve a iniciar sesión". La sesión sigue abierta. | ✅ 24/12 |
 
 ## 8. Perfil y comportamiento general (RF-44 a RF-52)
 
@@ -156,7 +157,7 @@ Llénala en T-26. Un RF pasa solo si pasan todos sus casos.
 | RF-22, RF-23 | CP-RF22-01, CP-RF22-02, CP-RF23-01 | ⬜ |
 | RF-24 a RF-27 | CP-RF24-01, CP-RF24-02, CP-RF25-01, CP-RF26-01, CP-RF27-01 | ⬜ |
 | RF-28 a RF-30 | CP-RF28-01, CP-RF29-01, CP-RF29-02, CP-RF30-01 | ⬜ |
-| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01 | ⬜ |
+| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01, CP-RF36-02 | ⬜ |
 | RF-37 a RF-39 | CP-RF37-01, CP-RF38-01, CP-RF38-02, CP-RF39-01 | ⬜ |
 | RF-40, RF-41 | CP-RF40-01, CP-RF40-02, CP-RF41-01 | ⬜ |
 | RF-42, RF-43 | CP-RF42-01, CP-RF25-01, CP-RF43-01 | ⬜ |

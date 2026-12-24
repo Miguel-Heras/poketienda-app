@@ -40,6 +40,7 @@ import com.poketienda.app.ui.EstadoUi
 import com.poketienda.app.ui.componentes.BotonCarga
 import com.poketienda.app.ui.componentes.Cargando
 import com.poketienda.app.ui.componentes.Dato
+import com.poketienda.app.ui.componentes.DialogoConfirmar
 import com.poketienda.app.ui.componentes.EstadoError
 import com.poketienda.app.ui.componentes.EstadoVacio
 import com.poketienda.app.ui.componentes.PantallaBase
@@ -48,6 +49,7 @@ import com.poketienda.app.ui.tema.TemaPokeTienda
 import com.poketienda.app.util.enPesos
 import com.poketienda.app.util.tipoEnEspanol
 
+/** [alEliminar] recibe el mensaje de la API cuando el producto ya se borró. */
 @Composable
 fun DetallePantalla(
     viewModel: DetalleViewModel,
@@ -56,7 +58,7 @@ fun DetallePantalla(
     alAvisar: (String) -> Unit,
     alVolver: () -> Unit,
     alEditar: () -> Unit,
-    alEliminar: () -> Unit,
+    alEliminar: (String) -> Unit,
 ) {
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     LifecycleStartEffect(viewModel) {
@@ -69,14 +71,26 @@ fun DetallePantalla(
             viewModel.avisoMostrado()
         }
     }
+    LaunchedEffect(ui.eliminado) { ui.eliminado?.let(alEliminar) }
     ContenidoDetalle(
         estado = ui.producto,
         avisos = avisos,
         alVolver = alVolver,
         alReintentar = viewModel::cargar,
         alEditar = alEditar,
-        alEliminar = if (esAdmin) alEliminar else null, // RF-42: un vendedor no lo ve
+        alEliminar = if (esAdmin) viewModel::pedirEliminar else null, // RF-42: un vendedor no lo ve
     )
+    val producto = (ui.producto as? EstadoUi.Exito)?.datos
+    if (ui.confirmando && producto != null) {
+        DialogoConfirmar(
+            titulo = "Eliminar producto",
+            mensaje = "Se eliminará \"${producto.nombre}\". Esta acción no se puede deshacer.",
+            textoConfirmar = "Eliminar",
+            alConfirmar = viewModel::eliminar,
+            alCancelar = viewModel::cancelarEliminar,
+            cargando = ui.eliminando,
+        )
+    }
 }
 
 @Composable

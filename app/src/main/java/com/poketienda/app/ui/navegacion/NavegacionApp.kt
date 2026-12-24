@@ -150,32 +150,31 @@ private fun PantallasPrivadas(
                 alAvisar = alAvisar,
                 alVolver = dropUnlessResumed { navegador.popBackStack() },
                 alEditar = { navegador.abrir(Rutas.formulario(id)) },
-                alEliminar = { alAvisar("Eliminar productos se agrega en T-23") }, // TEMPORAL: no llama a la API
+                alEliminar = { mensaje ->
+                    alAvisar(mensaje)
+                    navegador.popBackStack(Rutas.PRODUCTOS, inclusive = false)
+                },
             )
         }
         composable(Rutas.FORMULARIO, arguments = listOf(navArgument("id") { nullable = true })) { entrada ->
             val id = entrada.arguments?.getString("id")
-            val alVolver = dropUnlessResumed { navegador.popBackStack() }
-            if (id != null) {
-                FormularioTemporal(id, avisos, alVolver)
-            } else {
-                FormularioPantalla(
-                    viewModel = viewModel {
-                        FormularioViewModel(contenedor.productos, contenedor.categorias, createSavedStateHandle())
-                    },
-                    avisos = avisos,
-                    alVolver = alVolver,
-                    alTerminar = { mensaje ->
-                        alAvisar(mensaje)
-                        navegador.popBackStack(Rutas.FORMULARIO, inclusive = true)
-                    },
-                    alIrACategorias = dropUnlessResumed {
-                        // Si quedara en el historial, la pestaña Productos abriría el formulario y no el catálogo
-                        navegador.popBackStack(Rutas.FORMULARIO, inclusive = true)
-                        navegador.irA(Pestana.CATEGORIAS)
-                    },
-                )
-            }
+            FormularioPantalla(
+                viewModel = viewModel {
+                    FormularioViewModel(contenedor.productos, contenedor.categorias, createSavedStateHandle(), id)
+                },
+                avisos = avisos,
+                alVolver = dropUnlessResumed { navegador.popBackStack() },
+                alTerminar = { mensaje ->
+                    alAvisar(mensaje)
+                    navegador.popBackStack(Rutas.FORMULARIO, inclusive = true) // al catálogo, o al detalle si editaba
+                },
+                alIrACatalogo = dropUnlessResumed { navegador.popBackStack(Rutas.PRODUCTOS, inclusive = false) },
+                alIrACategorias = dropUnlessResumed {
+                    // Si quedara en el historial, la pestaña Productos abriría el formulario y no el catálogo
+                    navegador.popBackStack(Rutas.PRODUCTOS, inclusive = false)
+                    navegador.irA(Pestana.CATEGORIAS)
+                },
+            )
         }
         composable(Rutas.CATEGORIAS) {
             CategoriasPantalla(
