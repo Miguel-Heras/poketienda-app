@@ -338,6 +338,6 @@ Diferencias entre lo que pide la tarea y lo que hacía el backend, y qué se dec
 | **D6** | `dbEstado` se fija al arrancar y no cambia si MongoDB se cae después. | El indicador del Login solo confirma que la API responde. | ✅ Sin cambios |
 | **D7** | Algunos mensajes de validación llegan en inglés (`Path "nombre" is required.`). | La validación previa de la app evita que aparezcan. | ✅ Sin cambios |
 | **D8** | El límite de login se guarda en memoria. En Railway, la cuenta vuelve a cero cuando la API se reinicia, despierta o se publica otra versión. | Se acepta para el MVP: sigue frenando intentos repetidos, aunque el límite no es exacto. | ✅ Sin cambios |
-| **D9** | La base de datos va en Railway, con 0.5 GB de disco. MongoDB no crea índices con menos de 500 MB libres, y sin ellos la API acepta categorías repetidas. | Se baja ese mínimo a 50 MB en MongoDB (`docs/despliegue-railway.md`, paso 2). El backend no cambia. | ⬜ Probado en local. Falta aplicarlo en Railway y confirmarlo con CP-NUBE-03 |
+| **D9** | La base de datos va en Railway, con 0.5 GB de disco. MongoDB no crea índices con menos de 500 MB libres, y sin ellos la API acepta categorías repetidas. | Se baja ese mínimo a 50 MB en MongoDB (`docs/despliegue-railway.md`, paso 2). El backend no cambia. | ✅ Confirmado en Railway con CP-NUBE-03 el 24/12 |
 
 **Pendiente:** la fecha de entrega.
