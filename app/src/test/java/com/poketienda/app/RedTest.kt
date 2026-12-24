@@ -2,6 +2,7 @@ package com.poketienda.app
 
 import com.poketienda.app.data.red.AuthApi
 import com.poketienda.app.data.red.AuthInterceptor
+import com.poketienda.app.data.red.CONEXION_CORTADA
 import com.poketienda.app.data.red.CategoriaApi
 import com.poketienda.app.data.red.CategoriaPeticion
 import com.poketienda.app.data.red.LoginPeticion
@@ -199,7 +200,7 @@ class RedTest {
         categorias.listar()
         val resultado = llamarApi { productos.crear(ProductoPeticion(nombre = "Peluche")) }
 
-        assertEquals(Resultado.Error(SIN_CONEXION, "No se pudo conectar al servidor"), resultado)
+        assertEquals(Resultado.Error(CONEXION_CORTADA, "No se pudo conectar al servidor"), resultado)
         assertEquals(2, servidor.requestCount)
     }
 

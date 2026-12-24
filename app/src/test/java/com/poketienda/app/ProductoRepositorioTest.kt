@@ -1,18 +1,22 @@
 package com.poketienda.app
 
 import com.poketienda.app.data.red.AuthInterceptor
+import com.poketienda.app.data.red.CONEXION_CORTADA
 import com.poketienda.app.data.red.ProductoApi
 import com.poketienda.app.data.red.RESPUESTA_INESPERADA
 import com.poketienda.app.data.red.Resultado
+import com.poketienda.app.data.red.SIN_CONEXION
 import com.poketienda.app.data.red.TIEMPO_AGOTADO
 import com.poketienda.app.data.red.crearRetrofit
 import com.poketienda.app.data.repositorio.ProductoRepositorio
 import com.poketienda.app.modelo.Categoria
 import com.poketienda.app.modelo.Producto
 import java.net.SocketTimeoutException
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
+import mockwebserver3.SocketEffect
 import okhttp3.Interceptor
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -132,6 +136,32 @@ class ProductoRepositorioTest {
             crear(ProductoRepositorio(api)),
         )
         assertEquals(1, envios)
+    }
+
+    @Test
+    fun `si la conexion se corta con el alta enviada avisa que quiza se guardo`() = runBlocking {
+        val dudoso = "No sabemos si se guardó. Revisa la lista antes de intentarlo de nuevo"
+        val respuesta = """{"exito":true,"mensaje":"Producto creado correctamente"}"""
+
+        // Antes de responder y a la mitad de la respuesta
+        servidor.enqueue(MockResponse.Builder().onResponseStart(SocketEffect.CloseSocket()).build())
+        servidor.enqueue(MockResponse.Builder().code(201).body(respuesta).onResponseBody(SocketEffect.CloseSocket()).build())
+        repeat(2) { assertEquals(Resultado.Error(CONEXION_CORTADA, dudoso), crear()) }
+
+        assertEquals(2, servidor.requestCount) // ninguna se repitió
+    }
+
+    @Test
+    fun `si nunca se conecto lo dice, porque es seguro que no se guardo`() = runBlocking {
+        val sinConexion = Resultado.Error(SIN_CONEXION, "No se pudo conectar al servidor")
+
+        servidor.close()
+        assertEquals(sinConexion, crear())
+
+        // Agotar el tiempo al conectar no es lo mismo que esperar la respuesta. 192.0.2.1 no existe (RFC 5737)
+        val pocoTiempo = Interceptor { it.withConnectTimeout(200, TimeUnit.MILLISECONDS).proceed(it.request()) }
+        val api = crearRetrofit("http://192.0.2.1/", pocoTiempo, depurar = false).create(ProductoApi::class.java)
+        assertEquals(sinConexion, crear(ProductoRepositorio(api)))
     }
 
     private val original = Producto(

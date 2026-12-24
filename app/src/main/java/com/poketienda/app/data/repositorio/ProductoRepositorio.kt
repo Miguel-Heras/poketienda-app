@@ -1,5 +1,6 @@
 package com.poketienda.app.data.repositorio
 
+import com.poketienda.app.data.red.CONEXION_CORTADA
 import com.poketienda.app.data.red.ProductoApi
 import com.poketienda.app.data.red.ProductoDto
 import com.poketienda.app.data.red.ProductoPeticion
@@ -47,7 +48,8 @@ class ProductoRepositorio(private val api: ProductoApi) {
             is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Producto creado correctamente")
             // El backend acepta productos repetidos: reintentar a ciegas podría duplicarlo (RF-36)
             is Resultado.Error ->
-                if (r.codigo == TIEMPO_AGOTADO) r.copy(mensaje = "No sabemos si se guardó. Revisa la lista antes de intentarlo de nuevo")
+                if (r.codigo == TIEMPO_AGOTADO || r.codigo == CONEXION_CORTADA)
+                    r.copy(mensaje = "No sabemos si se guardó. Revisa la lista antes de intentarlo de nuevo")
                 else r
         }
     }

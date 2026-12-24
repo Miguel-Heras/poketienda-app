@@ -283,6 +283,11 @@ class AuthInterceptor(
 **Cliente (`ClienteApi.kt`):** una sola instancia de Retrofit para toda la app.
 
 ```kotlin
+/** Acompaña a cada petición para saber si llegó a haber conexión (RF-36). */
+private class Envio {
+    @Volatile var conectado = false
+}
+
 fun crearRetrofit(baseUrl: String, auth: Interceptor, depurar: Boolean): Retrofit {
     val cliente = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
@@ -292,6 +297,18 @@ fun crearRetrofit(baseUrl: String, auth: Interceptor, depurar: Boolean): Retrofi
             // Si la conexión se corta, OkHttp repite la petición por su cuenta: un alta quedaría duplicada
             val esAlta = cadena.request().method == "POST"
             (if (esAlta) cadena.withRetryOnConnectionFailure(false) else cadena).proceed(cadena.request())
+        }
+        .addInterceptor { cadena ->
+            val envio = Envio()
+            try {
+                cadena.proceed(cadena.request().newBuilder().tag(Envio::class.java, envio).build())
+            } catch (e: IOException) {
+                throw if (envio.conectado) e else NuncaConecto(e)
+            }
+        }
+        .addNetworkInterceptor { cadena ->
+            cadena.request().tag(Envio::class.java)?.conectado = true // aquí solo se llega con la conexión abierta
+            cadena.proceed(cadena.request())
         }
         .apply {
             if (depurar) addInterceptor(HttpLoggingInterceptor().apply {
@@ -332,15 +349,20 @@ sealed interface Resultado<out T> {
 
 const val SIN_CONEXION = 0
 const val TIEMPO_AGOTADO = -1
+const val CONEXION_CORTADA = -2
+
+class NuncaConecto(causa: IOException) : IOException(causa)
 
 suspend fun <T> llamarApi(bloque: suspend () -> T): Resultado<T> = try {
     Resultado.Exito(bloque())
 } catch (e: HttpException) {
     Resultado.Error(e.code(), mensajeDelServidor(e) ?: mensajeGenerico(e.code()))
+} catch (e: NuncaConecto) {
+    Resultado.Error(SIN_CONEXION, "No se pudo conectar al servidor")
 } catch (e: SocketTimeoutException) {
     Resultado.Error(TIEMPO_AGOTADO, "El servidor tardó demasiado en responder")
 } catch (e: IOException) {
-    Resultado.Error(SIN_CONEXION, "No se pudo conectar al servidor")
+    Resultado.Error(CONEXION_CORTADA, "No se pudo conectar al servidor")
 } catch (e: JsonParseException) {
     Resultado.Error(SIN_CONEXION, "El servidor respondió algo inesperado")
 }
@@ -360,7 +382,8 @@ private fun mensajeGenerico(codigo: Int) =
 
 - El 401 fuera del login no se maneja en las pantallas: el interceptor ya cerró la sesión.
 - El 403 agrega la sugerencia de RF-43 en el repositorio.
-- `TIEMPO_AGOTADO` durante un alta de producto muestra el aviso de RF-36.
+- `TIEMPO_AGOTADO` y `CONEXION_CORTADA` durante un alta de producto muestran el aviso de RF-36. `SIN_CONEXION` no: la petición nunca salió.
+- El tipo de excepción no basta para distinguirlos: OkHttp lanza `SocketTimeoutException` si no logró conectar y también si la API no respondió. Por eso el cliente anota en `Envio` si hubo conexión.
 
 **Estados (`EstadoUi.kt`)**, RF-46:
 
@@ -427,7 +450,7 @@ No se agregan otras dependencias sin anotarlas aquí con su motivo.
 
 | Archivo | Qué comprueba |
 |---|---|
-| `RedTest` | El token viaja en las rutas protegidas; el 401 del login no cierra la sesión y los demás sí; una edición envía solo los cambios; un alta sin respuesta no se envía dos veces; el HTML de la plataforma y la falta de conexión dan un mensaje claro |
+| `RedTest` | El token viaja en las rutas protegidas; el 401 del login no cierra la sesión y los demás sí; una edición envía solo los cambios; un alta sin respuesta no se envía dos veces; se distingue no haber conectado de una conexión cortada; el HTML de la plataforma y la falta de conexión dan un mensaje claro |
 | `JwtTest` | Token vigente, vencido y dañado |
 | `SesionStoreTest` | La sesión sigue ahí al reabrir la app; una vencida se borra y avisa; un 401 atrasado no cierra la sesión nueva; un fallo del disco no cierra la app |
 | `ValidacionesTest` | Cada regla de la tabla de validaciones de la spec |

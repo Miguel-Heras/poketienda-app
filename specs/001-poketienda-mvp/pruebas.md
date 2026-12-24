@@ -96,6 +96,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ✅ 23/12 |
 | CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ |
 | CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ⬜ |
+| CP-RF36-02 | Error | 1. En modo avión, llenar un alta y guardar. 2. Quitar el modo avión, guardar y activarlo de inmediato, antes de que responda. | En el paso 1, "No se pudo conectar al servidor". En el 2, "No sabemos si se guardó…". Los datos siguen escritos. Después, revisar en la lista si el producto se creó. | ⬜ |
 
 ## 7. Categorías y permisos (RF-37 a RF-43)
 
@@ -156,7 +157,7 @@ Llénala en T-26. Un RF pasa solo si pasan todos sus casos.
 | RF-22, RF-23 | CP-RF22-01, CP-RF22-02, CP-RF23-01 | ⬜ |
 | RF-24 a RF-27 | CP-RF24-01, CP-RF24-02, CP-RF25-01, CP-RF26-01, CP-RF27-01 | ⬜ |
 | RF-28 a RF-30 | CP-RF28-01, CP-RF29-01, CP-RF29-02, CP-RF30-01 | ⬜ |
-| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01 | ⬜ |
+| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01, CP-RF36-02 | ⬜ |
 | RF-37 a RF-39 | CP-RF37-01, CP-RF38-01, CP-RF38-02, CP-RF39-01 | ⬜ |
 | RF-40, RF-41 | CP-RF40-01, CP-RF40-02, CP-RF41-01 | ⬜ |
 | RF-42, RF-43 | CP-RF42-01, CP-RF25-01, CP-RF43-01 | ⬜ |
