@@ -142,26 +142,26 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 ## Matriz RF → prueba
 
-Llénala en T-26. Un RF pasa solo si pasan todos sus casos.
+Resultados al 24 de diciembre de 2026. Un RF pasa solo si pasan todos sus casos. La fecha es la del día en que se llenó la fila; la de cada caso está en su tabla.
 
 | RF | Casos | Resultado |
 |---|---|---|
-| RF-1 a RF-4 | CP-RF01-01, CP-RF02-01, CP-RF03-01, CP-RF04-01 | ⬜ |
-| RF-5 | CP-RF05-01, CP-RF04-01 | ⬜ |
-| RF-6, RF-7 | CP-RF06-01, CP-RF07-01 | ⬜ |
-| RF-8 a RF-11 | CP-RF08-01, CP-RF09-01, CP-RF10-01, CP-RF11-01 | ⬜ |
-| RF-12 a RF-15 | CP-RF12-01, CP-RF13-01, CP-RF14-01, CP-RF15-01 | ⬜ |
-| RF-16 a RF-18 | CP-RF16-01, CP-RF17-01, CP-RF18-01 | ⬜ |
-| RF-19, RF-20 | CP-RF19-01, CP-RF20-01 | ⬜ |
-| RF-21 | CP-RF21-01, CP-RF21-02 | ⬜ |
-| RF-22, RF-23 | CP-RF22-01, CP-RF22-02, CP-RF23-01 | ⬜ |
-| RF-24 a RF-27 | CP-RF24-01, CP-RF24-02, CP-RF25-01, CP-RF26-01, CP-RF27-01 | ⬜ |
-| RF-28 a RF-30 | CP-RF28-01, CP-RF29-01, CP-RF29-02, CP-RF30-01 | ⬜ |
-| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01, CP-RF36-02 | ⬜ |
-| RF-37 a RF-39 | CP-RF37-01, CP-RF38-01, CP-RF38-02, CP-RF39-01 | ⬜ |
-| RF-40, RF-41 | CP-RF40-01, CP-RF40-02, CP-RF41-01 | ⬜ |
-| RF-42, RF-43 | CP-RF42-01, CP-RF25-01, CP-RF43-01 | ⬜ |
-| RF-44, RF-45 | CP-RF44-01, CP-RF45-01 | ⬜ |
-| RF-46 a RF-49 | CP-RF46-01, CP-RF47-01, CP-RF48-01, CP-RF49-01 | ⬜ |
-| RF-50 a RF-52 | CP-RF50-01, CP-RF51-01, CP-RF52-01 | ⬜ |
-| RF-53 a RF-55 (opcionales) | CP-RF53-01, CP-RF54-01, CP-RF55-01 | ⬜ |
+| RF-1 a RF-4 | CP-RF01-01, CP-RF02-01, CP-RF03-01, CP-RF04-01 | ⬜ Pasan RF-2 y RF-4. No pasan todavía RF-1 y RF-3: faltan CP-RF01-01 y CP-RF03-01 |
+| RF-5 | CP-RF05-01, CP-RF04-01 | ✅ 24/12 |
+| RF-6, RF-7 | CP-RF06-01, CP-RF07-01 | ✅ 24/12 |
+| RF-8 a RF-11 | CP-RF08-01, CP-RF09-01, CP-RF10-01, CP-RF11-01 | ⬜ Pasan RF-8, RF-9 y RF-10. No pasa todavía RF-11: falta CP-RF11-01 |
+| RF-12 a RF-15 | CP-RF12-01, CP-RF13-01, CP-RF14-01, CP-RF15-01 | ✅ 24/12 |
+| RF-16 a RF-18 | CP-RF16-01, CP-RF17-01, CP-RF18-01 | ✅ 24/12 |
+| RF-19, RF-20 | CP-RF19-01, CP-RF20-01 | ✅ 24/12 |
+| RF-21 | CP-RF21-01, CP-RF21-02 | ✅ 24/12 |
+| RF-22, RF-23 | CP-RF22-01, CP-RF22-02, CP-RF23-01 | ✅ 24/12 |
+| RF-24 a RF-27 | CP-RF24-01, CP-RF24-02, CP-RF25-01, CP-RF26-01, CP-RF27-01 | ✅ 24/12 |
+| RF-28 a RF-30 | CP-RF28-01, CP-RF29-01, CP-RF29-02, CP-RF30-01 | ✅ 24/12 |
+| RF-31 a RF-36 | CP-RF31-01, CP-RF32-01, CP-RF33-01, CP-RF33-02, CP-RF34-01, CP-RF35-01, CP-RF36-01, CP-RF36-02 | ⬜ Pasan RF-31, RF-32, RF-33 y RF-34. No pasan todavía RF-35 y RF-36: faltan CP-RF35-01 y CP-RF36-02 |
+| RF-37 a RF-39 | CP-RF37-01, CP-RF38-01, CP-RF38-02, CP-RF39-01 | ✅ 24/12 |
+| RF-40, RF-41 | CP-RF40-01, CP-RF40-02, CP-RF41-01 | ✅ 24/12 |
+| RF-42, RF-43 | CP-RF42-01, CP-RF25-01, CP-RF43-01 | ✅ 24/12 |
+| RF-44, RF-45 | CP-RF44-01, CP-RF45-01 | ✅ 24/12 |
+| RF-46 a RF-49 | CP-RF46-01, CP-RF47-01, CP-RF48-01, CP-RF49-01 | ✅ 24/12 |
+| RF-50 a RF-52 | CP-RF50-01, CP-RF51-01, CP-RF52-01 | ✅ 24/12 |
+| RF-53 a RF-55 (opcionales) | CP-RF53-01, CP-RF54-01, CP-RF55-01 | ⬜ Pasan RF-53 y RF-55. No pasa todavía RF-54: falta CP-RF54-01 |
