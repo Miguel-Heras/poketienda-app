@@ -85,14 +85,14 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF28-01 | Correcto | Tocar Editar en un detalle. | Se abre el mismo formulario con todos los datos cargados. | ⬜ |
+| CP-RF28-01 | Correcto | Tocar Editar en un detalle. | Se abre el mismo formulario con todos los datos cargados. | ✅ 24/12 |
 | CP-RF29-01 | Correcto | Abrir el selector de categoría. | Muestra las mismas categorías que la pantalla Categorías. | ✅ 23/12 |
-| CP-RF29-02 | Límite | Desactivar desde Postman (`{"activo": false}`) la categoría de un producto, editar su stock y guardar. | El selector conserva la categoría y se guarda sin error. | ⬜ |
+| CP-RF29-02 | Límite | Desactivar desde Postman (`{"activo": false}`) la categoría de un producto, editar su stock y guardar. | El selector conserva la categoría y se guarda sin error. | ✅ 24/12 |
 | CP-RF30-01 | Correcto | Tocar especie, precio y stock. | Teclado sin autocorrección, decimal y numérico. | ✅ 23/12 |
 | CP-RF31-01 | Error | Enviar vacío; luego con precio `0`, precio `1.999`, stock `1.5` y especie `flabébé`. | Error bajo cada campo. No se envía nada. | ✅ 23/12 |
 | CP-RF32-01 | Correcto | Crear el producto de prueba escribiendo `299,90` como precio. | Regresa al catálogo con el producto y su imagen, y muestra "Producto creado correctamente". | ✅ 23/12 |
-| CP-RF33-01 | Correcto | Editar un producto: mirar Guardar sin cambios, cambiar solo el stock y guardar. | Guardar empieza deshabilitado. Solo cambia el stock y muestra "Producto actualizado correctamente". | ⬜ |
-| CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ⬜ |
+| CP-RF33-01 | Correcto | Editar un producto: mirar Guardar sin cambios, cambiar solo el stock y guardar. | Guardar empieza deshabilitado. Solo cambia el stock y muestra "Producto actualizado correctamente". | ✅ 24/12 |
+| CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ✅ 24/12 |
 | CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ✅ 23/12 |
 | CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ |
 | CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ⬜ |

@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.poketienda.app.R
 import com.poketienda.app.modelo.Categoria
+import com.poketienda.app.modelo.Producto
 import com.poketienda.app.ui.EstadoUi
 import com.poketienda.app.ui.componentes.AvisoDespertando
 import com.poketienda.app.ui.componentes.BotonCarga
@@ -45,13 +46,14 @@ import com.poketienda.app.ui.componentes.MensajeError
 import com.poketienda.app.ui.componentes.PantallaBase
 import com.poketienda.app.ui.tema.TemaPokeTienda
 
-/** [alTerminar] recibe el mensaje de la API cuando el producto ya se creó. */
+/** Alta y edición (RF-28). [alTerminar] recibe el mensaje de la API cuando el producto ya se guardó. */
 @Composable
 fun FormularioPantalla(
     viewModel: FormularioViewModel,
     avisos: SnackbarHostState,
     alVolver: () -> Unit,
     alTerminar: (String) -> Unit,
+    alIrACatalogo: () -> Unit,
     alIrACategorias: () -> Unit,
 ) {
     val ui by viewModel.ui.collectAsStateWithLifecycle()
@@ -59,7 +61,7 @@ fun FormularioPantalla(
         viewModel.cargar()
         onStopOrDispose {}
     }
-    LaunchedEffect(ui.creado) { ui.creado?.let(alTerminar) }
+    LaunchedEffect(ui.terminado) { ui.terminado?.let(alTerminar) }
     BackHandler(enabled = ui.enviando) {} // si saliera mientras guarda, no sabría si se guardó
     ContenidoFormulario(
         ui = ui,
@@ -68,6 +70,7 @@ fun FormularioPantalla(
         alCambiar = viewModel::cambiar,
         alGuardar = viewModel::guardar,
         alReintentar = viewModel::cargar,
+        alIrACatalogo = alIrACatalogo,
         alIrACategorias = alIrACategorias,
     )
 }
@@ -80,10 +83,23 @@ private fun ContenidoFormulario(
     alCambiar: (Campo, String) -> Unit,
     alGuardar: () -> Unit,
     alReintentar: () -> Unit,
+    alIrACatalogo: () -> Unit,
     alIrACategorias: () -> Unit,
 ) {
-    PantallaBase(titulo = "Nuevo producto", avisos = avisos, alVolver = alVolver) { margenes ->
+    val titulo = if (ui.esEdicion) "Editar producto" else "Nuevo producto"
+    PantallaBase(titulo = titulo, avisos = avisos, alVolver = alVolver) { margenes ->
         val modifier = Modifier.padding(margenes)
+        if (ui.noExiste) {
+            EstadoVacio(
+                ilustracion = R.drawable.il_sin_resultados,
+                mensaje = "Producto no encontrado",
+                textoBoton = "Volver al catálogo",
+                alTocar = alIrACatalogo,
+                modifier = modifier,
+                iconoBoton = R.drawable.ic_productos,
+            )
+            return@PantallaBase
+        }
         when (val categorias = ui.categorias) {
             EstadoUi.Cargando -> Cargando(modifier)
             is EstadoUi.Error -> EstadoError(categorias.mensaje, alReintentar, modifier)
@@ -191,26 +207,41 @@ private fun Campos(
         )
         AvisoDespertando(ui.enviando)
         Box(ubicar(null)) { MensajeError(ui.errorEnvio) }
-        BotonCarga("Guardar", guardar, Modifier.fillMaxWidth(), cargando = ui.enviando)
+        BotonCarga(
+            texto = "Guardar",
+            alTocar = guardar,
+            modifier = Modifier.fillMaxWidth(),
+            cargando = ui.enviando,
+            habilitado = ui.sePuedeGuardar,
+        )
     }
 }
 
 @Composable
 private fun VistaPrevia(ui: FormularioUi) = TemaPokeTienda {
-    ContenidoFormulario(ui, remember { SnackbarHostState() }, {}, { _, _ -> }, {}, {}, {})
+    ContenidoFormulario(ui, remember { SnackbarHostState() }, {}, { _, _ -> }, {}, {}, {}, {})
 }
 
 private val CATEGORIAS = EstadoUi.Exito(listOf(Categoria("c1", "Peluches", "", "A1")))
 
 @PreviewLightDark
 @Composable
-private fun FormularioVista() = VistaPrevia(FormularioUi(CATEGORIAS))
+private fun FormularioVista() = VistaPrevia(FormularioUi(categorias = CATEGORIAS))
 
 @PreviewLightDark
 @Composable
-private fun FormularioConErroresVista() =
-    VistaPrevia(FormularioUi(CATEGORIAS, mapOf(Campo.NOMBRE to "Peluche"), validarProducto(mapOf(Campo.NOMBRE to "Peluche"))))
+private fun FormularioConErroresVista() {
+    val campos = mapOf(Campo.NOMBRE to "Peluche")
+    VistaPrevia(FormularioUi(categorias = CATEGORIAS, campos = campos, errores = validarProducto(campos)))
+}
 
 @PreviewLightDark
 @Composable
-private fun FormularioSinCategoriasVista() = VistaPrevia(FormularioUi(EstadoUi.Vacio))
+private fun FormularioEdicionSinCambiosVista() {
+    val producto = Producto("1", "Peluche de Pikachu", "pikachu", "Estante 3", 299.9, 15, categoria = CATEGORIAS.datos.first())
+    VistaPrevia(FormularioUi(esEdicion = true, original = producto, categorias = CATEGORIAS, campos = camposDe(producto)))
+}
+
+@PreviewLightDark
+@Composable
+private fun FormularioSinCategoriasVista() = VistaPrevia(FormularioUi(categorias = EstadoUi.Vacio))

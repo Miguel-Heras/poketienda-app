@@ -168,7 +168,7 @@ Todas las rutas empiezan por `api/`, **sin barra inicial**, porque la URL base t
 
 **Detalle:** `Column` con desplazamiento: sprite grande, nombre, precio y descripción (si tiene); una tarjeta "Inventario" (stock, categoría, pasillo y ubicación) y otra "Datos de PokéAPI" (especie, número y tipo). Editar y Eliminar van abajo como botones con ícono y texto.
 
-**Formulario:** una columna con siete campos; la descripción es opcional y crece hasta 4 líneas. El selector de categoría es un `ExposedDropdownMenuBox`. El `ViewModel` guarda lo escrito en `SavedStateHandle` para no perderlo si Android cierra la app en segundo plano. El precio acepta coma y se convierte a punto antes de enviarse.
+**Formulario:** una columna con siete campos; la descripción es opcional y crece hasta 4 líneas. El selector de categoría es un `ExposedDropdownMenuBox`. El `ViewModel` guarda lo escrito en `SavedStateHandle` para no perderlo si Android cierra la app en segundo plano. El precio acepta coma y se convierte a punto antes de enviarse. Al terminar, un alta regresa al catálogo y una edición, al detalle, que se vuelve a cargar.
 
 **Categorías:** tarjetas con nombre, descripción y pasillo. El `ADMIN` ve en cada una los botones Editar y Eliminar. Alta y edición comparten `HojaCategoria` (`ModalBottomSheet`), que no se puede cerrar mientras guarda.
 

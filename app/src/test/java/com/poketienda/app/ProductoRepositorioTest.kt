@@ -19,7 +19,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
-/** Productos: RF-19, RF-22, RF-24, RF-27, RF-32, RF-34 y RF-36. */
+/** Productos: RF-19, RF-22, RF-24, RF-27, RF-29 y RF-32 a RF-36. */
 class ProductoRepositorioTest {
 
     private val servidor = MockWebServer()
@@ -132,6 +132,46 @@ class ProductoRepositorioTest {
             crear(ProductoRepositorio(api)),
         )
         assertEquals(1, envios)
+    }
+
+    private val original = Producto(
+        id = "p1", nombre = "Taza", especie = "pikachu", ubicacion = "Estante 1", precio = 299.9, stock = 3,
+        descripcion = "Azul", categoria = Categoria("c1", "Tazas", "", "A1"),
+    )
+
+    /** Guarda [editado] como edición de [original] y devuelve lo que se envió. */
+    private suspend fun enviado(editado: Producto): String? {
+        responder("""{"exito":true,"mensaje":"Producto actualizado correctamente"}""")
+        val resultado = productos.actualizar(
+            original, editado.nombre, editado.descripcion, editado.especie, editado.categoria?.id.orEmpty(),
+            editado.ubicacion, editado.precio, editado.stock,
+        )
+        assertEquals(Resultado.Exito("Producto actualizado correctamente"), resultado)
+        val peticion = servidor.takeRequest()
+        assertEquals("PUT /api/productos/actualizar/p1", "${peticion.method} ${peticion.url.encodedPath}")
+        return peticion.body?.utf8()
+    }
+
+    @Test
+    fun `una edicion envia solo los campos que cambiaron`() = runBlocking {
+        // Sin categoriaId: así se conserva una inactiva, que la API rechazaría (RF-29)
+        assertEquals("""{"stock":0}""", enviado(original.copy(nombre = " Taza ", especie = " Pikachu ", stock = 0)))
+        assertEquals("""{"descripcion":""}""", enviado(original.copy(descripcion = "  ")))
+        assertEquals(
+            """{"nombre":"Vaso","descripcion":"Rojo","pokemonEspecie":"eevee","categoriaId":"c2","ubicacion":"Estante 2","precio":10.0,"stock":5}""",
+            enviado(Producto("p1", "Vaso", "eevee", "Estante 2", 10.0, 5, "Rojo", Categoria("c2", "Vasos", "", ""))),
+        )
+    }
+
+    @Test
+    fun `una edicion rechazada da el mensaje de la API`() = runBlocking {
+        for ((codigo, mensaje) in listOf(400 to "La categoría especificada no existe", 404 to "Producto no encontrado")) {
+            responder("""{"exito":false,"mensaje":"$mensaje"}""", codigo)
+            assertEquals(
+                Resultado.Error(codigo, mensaje),
+                productos.actualizar(original, "Taza", "Azul", "pikachu", "c2", "Estante 1", 299.9, 3),
+            )
+        }
     }
 
     @Test

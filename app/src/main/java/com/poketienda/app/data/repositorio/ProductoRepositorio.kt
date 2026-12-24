@@ -52,6 +52,32 @@ class ProductoRepositorio(private val api: ProductoApi) {
         }
     }
 
+    /** Envía solo los campos distintos de los de [original] (RF-33). Devuelve el mensaje de la API. */
+    suspend fun actualizar(
+        original: Producto,
+        nombre: String,
+        descripcion: String,
+        especie: String,
+        categoriaId: String,
+        ubicacion: String,
+        precio: Double,
+        stock: Int,
+    ): Resultado<String> {
+        val cambios = ProductoPeticion(
+            nombre = nombre.trim().takeIf { it != original.nombre },
+            descripcion = descripcion.trim().takeIf { it != original.descripcion }, // "" la borra
+            pokemonEspecie = Validaciones.aEspecie(especie).takeIf { it != original.especie },
+            categoriaId = categoriaId.takeIf { it != original.categoria?.id },
+            ubicacion = ubicacion.trim().takeIf { it != original.ubicacion },
+            precio = precio.takeIf { it != original.precio },
+            stock = stock.takeIf { it != original.stock },
+        )
+        return when (val r = llamarApi { api.actualizar(original.id, cambios) }) {
+            is Resultado.Error -> r
+            is Resultado.Exito -> Resultado.Exito(r.datos.mensaje ?: "Producto actualizado correctamente")
+        }
+    }
+
     // Sin id no se podría abrir su detalle
     private fun ProductoDto.aModelo(): Producto? = id?.let {
         Producto(
