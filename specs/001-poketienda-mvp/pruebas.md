@@ -35,9 +35,9 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Tipo | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|
-| CP-RF01-01 | Correcto | 1. Cambiar `API_BASE_URL` en `local.properties`. 2. Compilar. 3. Buscar `http` en `app/src/main/java`. | La app usa la URL nueva y no hay ninguna URL de la API en el código. | ⬜ |
+| CP-RF01-01 | Correcto | 1. Cambiar `API_BASE_URL` en `local.properties`. 2. Compilar. 3. Buscar `http` en `app/src/main/java`. | La app usa la URL nueva y no hay ninguna URL de la API en el código. | ⬜ Comprobado: la URL sale de `local.properties`, la app se conecta con ella a Railway y no hay ninguna URL en el código (24/12). Falta cambiarla, compilar y ver que la app usa la nueva; necesita el backend local. La app se entrega con la API en Railway. |
 | CP-RF02-01 | Error | Compilar tres veces: sin `API_BASE_URL`, sin `/` final y con `http://localhost:8080/`. | Las tres se detienen con un mensaje que dice cómo corregirlo. | ✅ 23/12 |
-| CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ |
+| CP-RF03-01 | Correcto | Poner la IP local de la computadora (`http://192.168.x.x:8080/`) y abrir la app en la misma Wi-Fi. | El Login muestra *Conectado*. | ⬜ Comprobado: el manifiesto tiene `INTERNET` y `usesCleartextTraffic="true"`, y el Login muestra *Conectado* con Railway, por HTTPS. Falta probarlo por HTTP con la IP de la computadora; necesita el backend local. La app se entrega con la API en Railway. |
 | CP-RF04-01 | Correcto | Ejecutar `RedTest`. | El token va en las rutas protegidas y no va en `/api/auth/*`. | ✅ 23/12 |
 | CP-RF05-01 | Error | Con sesión abierta, simular un 401 y guardar un producto. | Vuelve al Login con "Tu sesión expiró. Inicia sesión de nuevo". Atrás no regresa al formulario. | ✅ 24/12, con una cuenta desechable que se borró de la base |
 | CP-RF06-01 | Correcto | Abrir el Login con internet, apagar el Wi-Fi, activar el modo avión y tocar el indicador. | Pasa de *Comprobando* a *Conectado* y luego a *Sin conexión*. | ✅ 23/12 |
@@ -94,7 +94,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF33-01 | Correcto | Editar un producto: mirar Guardar sin cambios, cambiar solo el stock y guardar. | Guardar empieza deshabilitado. Solo cambia el stock y muestra "Producto actualizado correctamente". | ✅ 24/12 |
 | CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ✅ 24/12 |
 | CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ✅ 23/12 |
-| CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ |
+| CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ Comprobado el 23/12 en un celular con una API simulada: sale el mensaje y el botón lleva a Categorías. Falta con una API real sin categorías; necesita el backend local con una base vacía. La app se entrega con la API en Railway. |
 | CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ✅ 24/12, con 50 ms solo para el alta. Se guardó dos veces a mano y cada una envió un solo `POST`: la app no reintentó. |
 | CP-RF36-02 | Error | 1. En modo avión, llenar un alta y guardar. 2. Quitar el modo avión, guardar y activarlo de inmediato, antes de que responda. | En el paso 1, "No se pudo conectar al servidor". En el 2, "No sabemos si se guardó…". Los datos siguen escritos. Después, revisar en la lista si el producto se creó. | ⬜ El 24/12 pasó el paso 1. Falta el 2. |
 
