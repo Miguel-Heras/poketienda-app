@@ -71,7 +71,7 @@ Bloquea a todas las pantallas.
 | T-24 | Revisar los cuatro estados en todas las pantallas, con y sin internet | RF-46 a RF-49 | Fase 2 | CP-RF46-01 a CP-RF49-01 pasan y ninguna pantalla se cierra. Pasaron en un celular con la API real; el último, CP-RF49-01, el 24/12. | ✅ |
 | T-25 | Revisar textos largos, letra grande, tema oscuro y áreas táctiles | RF-51, RF-52 | Fase 2 | CP-RF51-01 y CP-RF52-01 pasan. Pasaron el 24/12 en un celular, y se revisaron todas las pantallas en tema oscuro. | ✅ |
 | T-26 | Ejecutar todos los casos y llenar la matriz | Todos | T-24, T-25 | `pruebas.md` no tiene casos pendientes de RF-1 a RF-52. El 24/12 se llenó la matriz. Faltan CP-RF01-01, CP-RF03-01, CP-RF11-01, CP-RF35-01 y CP-RF36-02. | 🔄 |
-| T-27 | Actualizar el README con lo que quedó y sus capturas | — | T-26 | Otra persona instala la app solo con el README. | ⬜ |
+| T-27 | Actualizar el README con lo que quedó y sus capturas | — | T-26 | Otra persona instala la app solo con el README. El README y sus capturas están listos desde el 24/12. Falta que otra persona lo siga. | 🔄 |
 | T-28 | Ensayar la demo con el guion | — | T-26 | Flujo completo sin errores, con la API en la nube. | ⬜ |
 
 ## Fase 4 · Opcional (puntos extra)
