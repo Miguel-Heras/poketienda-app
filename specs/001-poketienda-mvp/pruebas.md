@@ -95,7 +95,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF33-02 | Límite | Editar un producto con descripción, borrarla y guardar. | El detalle ya no muestra descripción y los demás datos no cambian. | ✅ 24/12 |
 | CP-RF34-01 | Error | Crear un producto con la especie `noexiste`. | "El Pokémon especificado no existe en la PokéAPI oficial". Los datos siguen escritos. | ✅ 23/12 |
 | CP-RF35-01 | Límite | Sin categorías en la base, abrir el formulario de alta. | "Primero crea una categoría" con botón que lleva a Categorías. | ⬜ |
-| CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ⬜ |
+| CP-RF36-01 | Error | Bajar temporalmente `readTimeout` a 1 segundo y crear un producto. | "No sabemos si se guardó…". No se envía una segunda petición. | ✅ 24/12, con 50 ms solo para el alta. Se guardó dos veces a mano y cada una envió un solo `POST`: la app no reintentó. |
 | CP-RF36-02 | Error | 1. En modo avión, llenar un alta y guardar. 2. Quitar el modo avión, guardar y activarlo de inmediato, antes de que responda. | En el paso 1, "No se pudo conectar al servidor". En el 2, "No sabemos si se guardó…". Los datos siguen escritos. Después, revisar en la lista si el producto se creó. | ⬜ El 24/12 pasó el paso 1. Falta el 2. |
 
 ## 7. Categorías y permisos (RF-37 a RF-43)
@@ -124,7 +124,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 | CP-RF49-01 | Error | En Railway, **Settings → Networking**, cambiar el puerto del dominio a uno que la API no use (por ejemplo, `9999`), recargar Productos y restaurarlo. | "El servidor no está disponible. Intenta de nuevo en un momento". No aparece HTML. | ⬜ |
 | CP-RF50-01 | Correcto | Recorrer todas las pantallas. | Barra inferior solo en las tres principales; flecha atrás en las secundarias. Al cambiar de pestaña se conserva la posición. | ✅ 24/12 |
 | CP-RF51-01 | Correcto | Sin internet y sin caché, ver una tarjeta; revisar `res/drawable`. | Aparece el vector de reemplazo. Todos los recursos de interfaz son `.xml`. | ✅ 24/12 |
-| CP-RF52-01 | Límite | Poner la letra del sistema al máximo y activar TalkBack. | No se corta ningún botón y TalkBack lee cada ícono que se puede tocar. | ⬜ |
+| CP-RF52-01 | Límite | Poner la letra del sistema al máximo y activar TalkBack. | No se corta ningún botón y TalkBack lee cada ícono que se puede tocar. | ✅ 24/12 |
 
 ## 9. Opcionales (RF-53 a RF-55)
 

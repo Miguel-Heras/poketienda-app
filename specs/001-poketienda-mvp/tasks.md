@@ -60,7 +60,7 @@ Bloquea a todas las pantallas.
 | T-18 | Catálogo: lista, recarga y estado vacío | H4 | RF-19, RF-21 a RF-23 | T-12 | CP-RF19-01 y CP-RF21-01 a CP-RF23-01 pasan. Pasaron el 23/12 en un celular. PR #7. | ✅ |
 | T-19 | Catálogo: búsqueda y chips | H4 | RF-20 | T-18, T-16 | `FiltrosTest` y CP-RF20-01 pasan. Pasaron el 23/12, CP-RF20-01 en un celular. PR #7. | ✅ |
 | T-20 | Detalle con datos de PokéAPI | H5 | RF-24, RF-25, RF-27 | T-18 | CP-RF24-01, CP-RF25-01 y CP-RF27-01 pasan. Pasaron el 23/12 en un celular. PR #8. | ✅ |
-| T-21 | Formulario: alta | H6 | RF-28 a RF-32, RF-34 a RF-36 | T-16, T-18 | `ValidacionesTest` y los casos de esos RF pasan. El 23/12 pasaron `ValidacionesTest` y, en un celular con la API real, CP-RF29-01, CP-RF30-01, CP-RF31-01, CP-RF32-01 y CP-RF34-01. PR #8. El 24/12 se amplió RF-36 a la conexión cortada (PR #9). Faltan CP-RF35-01, que necesita una base sin categorías, CP-RF36-01, que necesita bajar `readTimeout`, y el paso 2 de CP-RF36-02 (cortar la conexión). | 🔄 |
+| T-21 | Formulario: alta | H6 | RF-28 a RF-32, RF-34 a RF-36 | T-16, T-18 | `ValidacionesTest` y los casos de esos RF pasan. El 23/12 pasaron `ValidacionesTest` y, en un celular con la API real, CP-RF29-01, CP-RF30-01, CP-RF31-01, CP-RF32-01 y CP-RF34-01. PR #8. El 24/12 se amplió RF-36 a la conexión cortada (PR #9). También pasó CP-RF36-01. Faltan CP-RF35-01, que necesita una base sin categorías, y el paso 2 de CP-RF36-02 (cortar la conexión). | 🔄 |
 | T-22 | Formulario: edición | H6 | RF-28, RF-29, RF-33 | T-20, T-21 | CP-RF28-01, CP-RF29-02 y CP-RF33-01 pasan. Pasaron el 24/12 en un celular con la API real, igual que CP-RF33-02. PR #9. | ✅ |
 | T-23 | Eliminar producto con confirmación | H7 | RF-26, RF-42 | T-20 | CP-RF26-01 y CP-RF42-01 pasan. Pasaron el 24/12 en un celular con la API real. PR #9. | ✅ |
 
@@ -69,7 +69,7 @@ Bloquea a todas las pantallas.
 | ID | Tarea | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|
 | T-24 | Revisar los cuatro estados en todas las pantallas, con y sin internet | RF-46 a RF-49 | Fase 2 | CP-RF46-01 a CP-RF49-01 pasan y ninguna pantalla se cierra. Ya pasaron CP-RF46-01 a CP-RF48-01. Falta CP-RF49-01. | 🔄 |
-| T-25 | Revisar textos largos, letra grande, tema oscuro y áreas táctiles | RF-51, RF-52 | Fase 2 | CP-RF51-01 y CP-RF52-01 pasan. El 24/12 pasó CP-RF51-01 y se revisaron todas las pantallas en tema oscuro. Falta CP-RF52-01. | 🔄 |
+| T-25 | Revisar textos largos, letra grande, tema oscuro y áreas táctiles | RF-51, RF-52 | Fase 2 | CP-RF51-01 y CP-RF52-01 pasan. Pasaron el 24/12 en un celular, y se revisaron todas las pantallas en tema oscuro. | ✅ |
 | T-26 | Ejecutar todos los casos y llenar la matriz | Todos | T-24, T-25 | `pruebas.md` no tiene casos pendientes de RF-1 a RF-52. | ⬜ |
 | T-27 | Actualizar el README con lo que quedó y sus capturas | — | T-26 | Otra persona instala la app solo con el README. | ⬜ |
 | T-28 | Ensayar la demo con el guion | — | T-26 | Flujo completo sin errores, con la API en la nube. | ⬜ |
@@ -80,7 +80,7 @@ Solo si T-26 está terminada. **Excepción:** T-31 va después de T-23.
 
 | ID | Tarea | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|
-| T-29 | Interruptor de tema en Perfil | RF-53 | T-14 | CP-RF53-01 pasa. Pasó el 24/12 en un celular con la API real, igual que `AjustesStoreTest`. Falta el PR. | 🔄 |
+| T-29 | Interruptor de tema en Perfil | RF-53 | T-14 | CP-RF53-01 pasa. Pasó el 24/12 en un celular con la API real, igual que `AjustesStoreTest`. PR #12. | ✅ |
 | T-30 | Widget con Jetpack Glance | RF-54 | T-18 | CP-RF54-01 pasa. | ⬜ |
 | T-31 | Ícono de cada categoría según su nombre | RF-55 | T-17, T-23 | CP-RF55-01 pasa. Pasó el 24/12 en un celular con la API real, igual que `IconosCategoriaTest`. PR #11. | ✅ |
 
