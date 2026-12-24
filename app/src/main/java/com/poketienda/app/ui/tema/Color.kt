@@ -73,7 +73,7 @@ private fun ColorScheme.conTonosDeLaPaleta(): ColorScheme {
     )
 }
 
-/** Mira el color y no el celular, porque el tema se podrá elegir en Perfil (RF-53). */
+/** Mira el color y no el celular, porque el tema se puede elegir en Perfil (RF-53). */
 val ColorScheme.esOscuro: Boolean get() = background.luminance() < 0.5f
 
 /** El rojo de la barra superior y del logotipo (plan.md, sección 7). */

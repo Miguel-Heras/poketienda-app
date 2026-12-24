@@ -130,7 +130,7 @@ Casos manuales de `spec.md`. Se ejecutan en un celular real contra la API en la 
 
 | Caso | Pasos | Resultado esperado | Estado |
 |---|---|---|---|
-| CP-RF53-01 | Elegir tema oscuro, cerrar sesión y reabrir la app. | El tema oscuro se conserva. Con "Del sistema" sigue al celular. | ⬜ |
+| CP-RF53-01 | Elegir tema oscuro, cerrar sesión y reabrir la app. | El tema oscuro se conserva. Con "Del sistema" sigue al celular. | ✅ 24/12 |
 | CP-RF54-01 | Agregar el widget, crear un producto y tocar el acceso para agregar. | El conteo se actualiza y se abre el formulario, o el Login si no hay sesión. | ⬜ |
 | CP-RF55-01 | Ver en Categorías "Peluches", "CARTAS", "Ropa" y "Varios". | Las tres primeras tienen su propio ícono, sin importar mayúsculas ni acentos. "Varios" tiene el general. | ✅ 24/12 |
 

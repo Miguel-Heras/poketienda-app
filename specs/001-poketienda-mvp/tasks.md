@@ -69,7 +69,7 @@ Bloquea a todas las pantallas.
 | ID | Tarea | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|
 | T-24 | Revisar los cuatro estados en todas las pantallas, con y sin internet | RF-46 a RF-49 | Fase 2 | CP-RF46-01 a CP-RF49-01 pasan y ninguna pantalla se cierra. Ya pasaron CP-RF46-01 a CP-RF48-01. Falta CP-RF49-01. | 🔄 |
-| T-25 | Revisar textos largos, letra grande, tema oscuro y áreas táctiles | RF-51, RF-52 | Fase 2 | CP-RF51-01 y CP-RF52-01 pasan. El 24/12 pasó CP-RF51-01. Falta CP-RF52-01. | 🔄 |
+| T-25 | Revisar textos largos, letra grande, tema oscuro y áreas táctiles | RF-51, RF-52 | Fase 2 | CP-RF51-01 y CP-RF52-01 pasan. El 24/12 pasó CP-RF51-01 y se revisaron todas las pantallas en tema oscuro. Falta CP-RF52-01. | 🔄 |
 | T-26 | Ejecutar todos los casos y llenar la matriz | Todos | T-24, T-25 | `pruebas.md` no tiene casos pendientes de RF-1 a RF-52. | ⬜ |
 | T-27 | Actualizar el README con lo que quedó y sus capturas | — | T-26 | Otra persona instala la app solo con el README. | ⬜ |
 | T-28 | Ensayar la demo con el guion | — | T-26 | Flujo completo sin errores, con la API en la nube. | ⬜ |
@@ -80,7 +80,7 @@ Solo si T-26 está terminada. **Excepción:** T-31 va después de T-23.
 
 | ID | Tarea | RF | Depende de | Hecho cuando | Estado |
 |---|---|---|---|---|---|
-| T-29 | Interruptor de tema en Perfil | RF-53 | T-14 | CP-RF53-01 pasa. | ⬜ |
+| T-29 | Interruptor de tema en Perfil | RF-53 | T-14 | CP-RF53-01 pasa. Pasó el 24/12 en un celular con la API real, igual que `AjustesStoreTest`. Falta el PR. | 🔄 |
 | T-30 | Widget con Jetpack Glance | RF-54 | T-18 | CP-RF54-01 pasa. | ⬜ |
 | T-31 | Ícono de cada categoría según su nombre | RF-55 | T-17, T-23 | CP-RF55-01 pasa. Pasó el 24/12 en un celular con la API real, igual que `IconosCategoriaTest`. PR #11. | ✅ |
 

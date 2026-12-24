@@ -11,7 +11,9 @@ import com.poketienda.app.data.red.crearRetrofit
 import com.poketienda.app.data.repositorio.AuthRepositorio
 import com.poketienda.app.data.repositorio.CategoriaRepositorio
 import com.poketienda.app.data.repositorio.ProductoRepositorio
+import com.poketienda.app.data.sesion.AjustesStore
 import com.poketienda.app.data.sesion.SesionStore
+import com.poketienda.app.data.sesion.almacenAjustes
 import com.poketienda.app.data.sesion.almacenSesion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,6 +27,8 @@ class PokeTiendaApp : Application() {
 /** Crea una sola instancia de cada pieza para toda la app (plan.md, sección 1). */
 class ContenedorApp(contexto: Context) {
     val sesion = SesionStore(contexto.almacenSesion, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+
+    val ajustes = AjustesStore(contexto.almacenAjustes, CoroutineScope(SupervisorJob() + Dispatchers.Default))
 
     private val retrofit: Retrofit = crearRetrofit(
         baseUrl = BuildConfig.API_BASE_URL,

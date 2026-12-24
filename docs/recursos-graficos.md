@@ -45,7 +45,7 @@ Icon(
 | `ic_ubicacion.xml` | location_on | Detalle, Formulario, Categorías |
 | `ic_reintentar.xml` | refresh | Estado de error |
 | `ic_cerrar_sesion.xml` | logout | Perfil |
-| `ic_tema.xml` | dark_mode | Perfil (opcional) |
+| `ic_tema.xml` | dark_mode | Perfil |
 
 `ic_atras` necesita `android:autoMirrored="true"` en `<vector>`, para idiomas que se leen de derecha a izquierda. Android Studio lo agrega si marcas **Enable auto mirroring**.
 
